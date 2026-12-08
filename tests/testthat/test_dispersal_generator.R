@@ -413,3 +413,45 @@ test_that("default values are correct", {
   expect_equal(dispersal_gen$temporal_correlation, 1)
   expect_equal(dispersal_gen$time_steps, 1)
 })
+
+test_that("distance_classes and dispersal_max_distance do not recurse when both unset", {
+  # Regression: these getters previously referenced each other, causing
+  # "evaluation nested too deeply: infinite recursion"
+  coordinates <- data.frame(x = rep(1:4, 4), y = rep(1:4, each = 4))
+  dispersal_gen <- DispersalGenerator$new(
+    region = Region$new(coordinates = coordinates, use_raster = FALSE)
+  )
+  expect_null(dispersal_gen$distance_classes)
+  expect_null(dispersal_gen$dispersal_max_distance)
+  expect_error(
+    dispersal_gen$calculate_distance_data(),
+    "requires region/coordinates and distance classes to be set first"
+  )
+  # Either one still determines the other once set
+  dispersal_gen$distance_classes <- seq(100, 400, 20)
+  expect_equal(dispersal_gen$dispersal_max_distance, 400)
+  dispersal_gen <- DispersalGenerator$new(
+    coordinates = coordinates, dispersal_max_distance = 300
+  )
+  expect_equal(max(dispersal_gen$distance_classes), 300)
+})
+
+test_that("static dispersal friction keeps all distances when none go out of range", {
+  # Regression: x[-integer(0)] dropped every distance when out_of_range was empty
+  coordinates <- data.frame(x = rep(1:4, 4), y = rep(1:4, each = 4))
+  distance_matrix <- fossil::earth.dist(coordinates, dist = FALSE) # km
+  dispersal_gen <- DispersalGenerator$new(
+    coordinates = coordinates, distance_classes = seq(100, 400, 20)
+  )
+  dispersal_gen$calculate_distance_data(distance_matrix = distance_matrix)
+  distance_data_base <- dispersal_gen$distance_data$base
+  dispersal_gen$distance_data <- NULL
+  # Single-layer conductance of all 1s: multipliers are 1, nothing leaves range
+  dispersal_gen$dispersal_friction <- DispersalFriction$new(
+    coordinates = coordinates,
+    conductance = array(1, c(16, 1))
+  )
+  dispersal_gen$calculate_distance_data(distance_matrix = distance_matrix)
+  expect_equal(nrow(dispersal_gen$distance_data$base), nrow(distance_data_base))
+  expect_equal(dispersal_gen$distance_data$base, distance_data_base)
+})

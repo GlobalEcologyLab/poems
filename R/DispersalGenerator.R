@@ -345,8 +345,10 @@ DispersalGenerator <- R6Class(
           out_of_range <- which(
             distances_within_range > max(self$distance_classes)
           )
-          distances_within_range <- distances_within_range[-out_of_range]
-          distance_data <- distance_data[-out_of_range, ]
+          if (length(out_of_range) > 0) {
+            distances_within_range <- distances_within_range[-out_of_range]
+            distance_data <- distance_data[-out_of_range, ]
+          }
         }
       }
 
@@ -1199,9 +1201,9 @@ DispersalGenerator <- R6Class(
         } else if (
           is.null(private$.dispersal_max_distance) &&
             is.null(self$generative_template$dispersal_max_distance) &&
-            is.numeric(self$distance_classes)
+            is.numeric(self$generative_template$distance_classes)
         ) {
-          max(self$distance_classes)
+          max(self$generative_template$distance_classes)
         } else {
           if (
             any(
@@ -1244,8 +1246,9 @@ DispersalGenerator <- R6Class(
               value,
               breaks = c(self$dispersal_function_data[, 1], Inf)
             ))
-            if (is.finite(dispersal_index))
+            if (is.finite(dispersal_index)) {
               self$dispersal_index <- dispersal_index
+            }
           } else if (
             any(
               names(self$dispersal_function_data) %in%
@@ -1264,8 +1267,9 @@ DispersalGenerator <- R6Class(
                 Inf
               )
             ))
-            if (is.finite(dispersal_index))
+            if (is.finite(dispersal_index)) {
               self$dispersal_index <- dispersal_index
+            }
           }
         }
       }
