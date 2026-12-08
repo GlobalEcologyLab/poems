@@ -23,7 +23,7 @@ Source:
 Fordham D, Haythorne S, Brown S, Buettel J, Brook B (2021). “poems: R
 package for simulating species' range dynamics using pattern-oriented
 validation.” *Methods in Ecology and Evolution*, **12**(12), 2364-2371.
-[doi:10.1111/2041-210X.13720](https://doi.org/10.1111/2041-210X.13720),
+[doi:10.1111/2041-210X.13720](https://doi.org/10.1111/2041-210X.13720).
 <https://besjournals.onlinelibrary.wiley.com/doi/abs/10.1111/2041-210X.13720>.
 
     @Article{poemspaper,

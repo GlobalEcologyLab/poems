@@ -12,6 +12,7 @@ Note that the examples are for a single stage matrix model.
 As before, We begin by loading the necessary packages.
 
 ``` r
+
 library(poems)
 library(raster)
 library(sf)
@@ -38,6 +39,7 @@ First, we’ll define our study region. For this example, we utilise a
 `raster::RasterLayer()` of Thylacine habitat suitability.
 
 ``` r
+
 # Region raster
 data(tasmania_raster)
 tasmania_raster
@@ -93,6 +95,7 @@ Now we can define our
 [`poems::Region`](https://globalecologylab.github.io/poems/reference/Region.md):
 
 ``` r
+
 # Tasmania study region (735 non-NA cells stored in the order shown) #
 region <- Region$new(template_raster = tasmania_raster)
 region$region_raster
@@ -146,6 +149,7 @@ simulator. In this example, we will use a *Generator* object later on to
 apply the HS scaling.
 
 ``` r
+
 # read in the land-use modifier
 data(tasmania_modifier)
 
@@ -160,6 +164,7 @@ plot(tasmania_modifier,
 plot of chunk unnamed-chunk-4
 
 ``` r
+
 
 # Habitat suitability
 data(thylacine_hs_raster)
@@ -184,6 +189,7 @@ the HS values yet. This means that our HS values are still static as
 shown by the plot below.
 
 ``` r
+
 # static HS for the moment
 ## capacity generator will make it temporally dynamic
 plot(hs_raster,
@@ -207,6 +213,7 @@ data is compacted for computational efficiency (with large-scale
 models).
 
 ``` r
+
 # Distance-based environmental correlation (via a compacted Cholesky decomposition)
 env_corr <- SpatialCorrelation$new(
   region = region,
@@ -225,6 +232,7 @@ wide-ranging species that occurs in varying habitats (e.g. red foxes in
 Australia).
 
 ``` r
+
 # allow growth rates to vary by region using IBRA regions
 # Tasmania study Interim Bioregionalisation of Australia (IBRA) bioregion cell distribution
 data(tasmania_ibra_raster)
@@ -242,6 +250,7 @@ plot(ibra_raster,
 plot of chunk unnamed-chunk-7
 
 ``` r
+
 
 data(tasmania_ibra_data)
 tasmania_ibra_data
@@ -299,6 +308,7 @@ plot of chunk unnamed-chunk-7
 
 ``` r
 
+
 rmax_regional <- ibra_raster
 
 # seed is set to keep example results constant
@@ -329,6 +339,7 @@ plot(rmax_regional,
 plot of chunk unnamed-chunk-7
 
 ``` r
+
 
 # set upper and lower growth rates per region
 ibra_rmax <- cbind(tasmania_ibra_data,
@@ -368,6 +379,7 @@ timesteps are sequential from 1, and are not defined by, for example,
 calendar years.
 
 ``` r
+
 # set up translocation locations and order
 intro_trans_ll <- sf_project(
   from = "EPSG:4326",
@@ -430,6 +442,7 @@ object, with a nested function that uses parameters from the model to
 make changes to the simulated populations.
 
 ``` r
+
 # User-defined translocation function (list-nested) and alias ####
 
 translocation <- list(
@@ -487,6 +500,7 @@ region. This allows us to sample across the range of values within each
 region.
 
 ``` r
+
 # Build a Rmax generator based on sampled IBRA Rmax range quantile
 rmax_gen <- Generator$new(
   description = "Rmax",
@@ -540,6 +554,7 @@ to pass `rmax_quantile` as a variable in a *LatinHypercubeSampler*
 class.
 
 ``` r
+
 # Test multiple quantiles
 test_rmax <- lapply(seq(0, 1, 0.1), function(i) {
   region$raster_from_values(rmax_gen$generate(input_values = list(rmax_quantile = i))$growth_rate_max)
@@ -572,6 +587,7 @@ This generator controls dispersal across our region based on mean
 dispersal distance and proportion of dispersers.
 
 ``` r
+
 # Dispersal generator ####
 # Set for veriable mean distance, max hard-coded at 150
 dispersal_gen <- DispersalGenerator$new(
@@ -612,6 +628,7 @@ appropriate. We can see in the plot below that as the proportion of
 dispersal decreases, so does the maximum dispersal distance.
 
 ``` r
+
 # plot dispersal curves for mean dispersal rates
 disp_fun <- function(p, b, distance) {
   p * exp(-distance / b)
@@ -663,6 +680,7 @@ disp_test <- lapply(1:nrow(disp_mat), function(i) {
 plot of chunk unnamed-chunk-13
 
 ``` r
+
 dev.off()
 #> pdf 
 #>   2
@@ -672,6 +690,7 @@ Now that we’re happy the curve follows the right form, we can generate
 some dispersal data to test our population model with.
 
 ``` r
+
 # Generate sampled dispersals for p = 0.35, b = 40 (km)
 sample_dispersal_data <- dispersal_gen$generate(
   input_values = list(dispersal_p = 0.35, dispersal_b = 40)
@@ -707,6 +726,7 @@ parameters to work.
 consistent with the `translocation` function.
 
 ``` r
+
 capacity_gen <- Generator$new(
   description = "capacity",
   spatial_correlation = env_corr,
@@ -783,6 +803,7 @@ Now we have defined our generator we can make some test data for the
 model
 
 ``` r
+
 # Generate example initial abundance and declining carrying capacity time-series
 generated_k <- capacity_gen$generate(input_values = list(
   max_dens = 100, q_thresh = 0.90,
@@ -817,6 +838,7 @@ plot of chunk unnamed-chunk-16
 
 ``` r
 
+
 # Plot the carrying capacity
 ## carrying capacity is forced to maximum theoretical value at first time step
 example_k <- region$raster_from_values(example_carrying_capacity)
@@ -849,6 +871,7 @@ Using the generators we’ve built we can now test if our simple
 population model works as expected.
 
 ``` r
+
 # Template model ####
 model_template <- PopulationModel$new(
   region = region,
@@ -899,6 +922,7 @@ the dispersal patterns of the populations from their initial
 introduction.
 
 ``` r
+
 abund_ras <- region$raster_from_values(results$abundance)
 abund_ras[[c(1, 6, 11)]]
 #> class      : RasterBrick 
@@ -932,6 +956,7 @@ run the template model again but with the `translocation` function
 turned off.
 
 ``` r
+
 model$set_attributes(
   initial_abundance = example_initial_abundance,
   carrying_capacity = example_carrying_capacity,
@@ -976,6 +1001,7 @@ run.
 And now we can plot the difference.
 
 ``` r
+
 plotmax <- round_any(max(abs(values(diff_ras)), na.rm = TRUE), 10, ceiling)
 plot(diff_ras[[c(1, 6, 11)]],
   zlim = c(-plotmax, plotmax),
@@ -1005,6 +1031,7 @@ thousands to tens of thousands, of samples.
 ### Define the latin-hypercube for sampling
 
 ``` r
+
 # Latin-hypercube sampler ####
 lhs_gen <- LatinHypercubeSampler$new()
 
@@ -1089,6 +1116,7 @@ simulation results to disk. It also maintains a log of each simulation’s
 success and any errors or warnings encountered.
 
 ``` r
+
 OUTPUT_DIR <- tempdir()
 model <- model_template$clone()
 model$set_attributes(params = list(
@@ -1135,6 +1163,7 @@ We can see from above that the `run_output$summary` shows that there
 were a number of simulations that didn’t complete successfully:
 
 ``` r
+
 run_output$summary
 #> [1] "10 of 10 sample models ran and saved results successfully with warnings"
 ```
@@ -1154,6 +1183,7 @@ latter.
 ### Extract results
 
 ``` r
+
 # Extract timeseries of abundance from each of the sims
 # Load our results (list) into a PopulationResults object
 p_results <- PopulationResults$new(results = run_output)
@@ -1215,6 +1245,7 @@ the abundances in the first time step are the same as the `trans_n`
 values from our latin-hypercube samples.
 
 ``` r
+
 identical(
   unlist(res_manager$summary_matrix_list$n[, 1]),
   unlist(sample_data$trans_n)
@@ -1228,6 +1259,7 @@ from these simulations, so now with a few more lines of code, we can
 generate averages of the simulations as rasters
 
 ``` r
+
 best_sims <- c(2:4, 8)
 dim(res_manager$summary_matrix_list$distr_pop[best_sims, ])
 #> [1]    4 8085

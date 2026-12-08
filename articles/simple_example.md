@@ -14,6 +14,7 @@ examine the outputs at every stage of the workflow.
 We begin by loading the *poems* package.
 
 ``` r
+
 library(poems)
 ```
 
@@ -51,6 +52,7 @@ First, we’ll define our study region (denoted U Island) with some
 longitude-latitude coordinates.
 
 ``` r
+
 # Demonstration example region (U Island)
 coordinates <- data.frame(
   x = rep(seq(177.01, 177.05, 0.01), 5),
@@ -76,6 +78,7 @@ data is compacted for computational efficiency (with large-scale
 models).
 
 ``` r
+
 # Distance-based environmental correlation (via a compacted Cholesky decomposition)
 env_corr <- SpatialCorrelation$new(region = region, amplitude = 0.4, breadth = 500)
 correlation <- env_corr$get_compact_decomposition(decimals = 2)
@@ -102,6 +105,7 @@ list-nested with a harvest rate parameter. We’ll also define an alias to
 the harvest rate so we can sample this parameter later.
 
 ``` r
+
 # User-defined harvest function (list-nested) and alias
 harvest <- list(
   rate = NA, # sample later
@@ -116,6 +120,7 @@ Finally, we can build our template model with these and other fixed
 parameters.
 
 ``` r
+
 # Population (simulation) model template for fixed parameters
 stage_matrix <- matrix(
   c(
@@ -160,6 +165,7 @@ Firstly, our initial abundance and carrying capacity generator utilizes
 an example (mock) habitat suitability for our defined study region.
 
 ``` r
+
 # Example habitat suitability
 example_hs <- c(0.8, 1, 0.7, 0.9, 0.6, 0.7, 0.8)
 example_hs_raster <- region$region_raster
@@ -184,6 +190,7 @@ be configured to read values from files or generate values via
 probabilistic distributions.
 
 ``` r
+
 # Initial abundance and carrying capacity generated via example habitat suitability
 capacity_gen <- Generator$new(
   description = "Capacity generator",
@@ -232,6 +239,7 @@ pre-calculated distance data and compacted for computational efficiency
 (with large-scale models).
 
 ``` r
+
 # Distance-based dispersal generator
 dispersal_gen <- DispersalGenerator$new(
   region = region,
@@ -272,6 +280,7 @@ generate 12 samples. We encourage the user to generate hundreds, or
 thousands, of samples.
 
 ``` r
+
 # Generate sampled values for variable model parameters via LHS
 lhs_gen <- LatinHypercubeSampler$new()
 lhs_gen$set_uniform_parameter("growth_rate_max", lower = 0.4, upper = 0.6, decimals = 2)
@@ -306,6 +315,7 @@ writing simulation results to disk. It also maintains a log of each
 simulation’s success and any errors or warnings encountered.
 
 ``` r
+
 # Create a simulation manager and run the sampled model simulations
 OUTPUT_DIR <- tempdir()
 sim_manager <- SimulationManager$new(
@@ -350,6 +360,7 @@ compare (or validate) these result metrics to (with) known or desired
 target patterns (in step 6).
 
 ``` r
+
 results_manager <- ResultsManager$new(
   simulation_manager = sim_manager,
   simulation_results = PopulationResults$new(),
@@ -374,48 +385,48 @@ dir(OUTPUT_DIR, "*.txt") # plus generation log
 #> [1] "generation_log.txt" "simulation_log.txt"
 results_manager$summary_metric_data
 #>    index trend_n total_h
-#> 1      1    0.00     512
-#> 2      2   -5.50     312
-#> 3      3   -2.12     475
-#> 4      4  -12.80     484
-#> 5      5   -1.00     285
-#> 6      6   -2.40     744
-#> 7      7   -2.20     217
-#> 8      8   -8.00     638
-#> 9      9   -6.40     553
-#> 10    10   -2.00     391
-#> 11    11    3.75     592
-#> 12    12   -1.00     621
+#> 1      1    0.00     490
+#> 2      2  -10.00     321
+#> 3      3   -1.43     494
+#> 4      4   -4.50     491
+#> 5      5   -0.67     277
+#> 6      6    5.88     705
+#> 7      7    5.50     223
+#> 8      8   -3.67     599
+#> 9      9   -3.50     539
+#> 10    10    4.00     410
+#> 11    11   -2.75     601
+#> 12    12   -5.57     597
 results_manager$summary_matrix_list
 #> $n
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
-#>  [1,]  486  487  546  547  514  551  531  514  525   461
-#>  [2,]  445  436  418  404  413  391  401  380  406   401
-#>  [3,]  516  512  492  478  441  474  475  487  499   481
-#>  [4,]  484  450  408  386  354  354  347  344  359   372
-#>  [5,]  472  457  458  451  433  417  453  448  451   485
-#>  [6,]  480  471  455  425  464  477  459  452  450   452
-#>  [7,]  434  404  406  392  393  417  427  418  381   407
-#>  [8,]  461  450  447  445  444  436  392  424  365   368
-#>  [9,]  407  464  417  398  417  417  383  383  360   385
-#> [10,]  512  433  425  478  438  484  432  480  417   467
-#> [11,]  485  474  443  449  477  507  512  464  473   483
-#> [12,]  378  374  346  358  321  327  336  368  341   377
+#>  [1,]  524  476  508  481  476  521  473  526  494   504
+#>  [2,]  489  467  459  397  386  386  418  405  398   388
+#>  [3,]  480  503  516  497  511  534  516  491  493   480
+#>  [4,]  438  425  384  380  373  385  366  378  372   373
+#>  [5,]  436  444  458  470  430  479  437  448  439   435
+#>  [6,]  439  405  414  413  438  434  450  425  486   452
+#>  [7,]  413  424  425  402  425  402  461  459  466   424
+#>  [8,]  464  409  395  390  377  384  393  369  414   391
+#>  [9,]  414  428  377  404  383  407  390  398  369   388
+#> [10,]  482  460  433  437  480  461  478  472  497   484
+#> [11,]  505  528  482  460  478  475  432  458  493   506
+#> [12,]  398  354  357  328  317  306  313  335  340   318
 #> 
 #> $h
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
-#>  [1,]   46   49   55   53   52   53   53   53   52    46
-#>  [2,]   34   34   32   30   31   30   31   30   31    29
-#>  [3,]   51   49   48   47   44   48   46   47   49    46
-#>  [4,]   61   56   51   49   44   44   44   43   44    48
-#>  [5,]   28   29   29   30   27   26   28   29   28    31
-#>  [6,]   79   77   72   68   76   79   74   72   74    73
-#>  [7,]   23   22   21   21   21   21   24   21   19    24
-#>  [8,]   69   68   68   66   68   64   59   63   56    57
-#>  [9,]   57   64   56   54   58   56   52   54   50    52
-#> [10,]   44   37   34   41   38   41   36   42   37    41
-#> [11,]   59   61   57   55   59   61   64   58   57    61
-#> [12,]   66   65   60   64   58   59   59   65   58    67
+#>  [1,]   51   47   49   47   47   52   45   52   49    51
+#>  [2,]   39   36   34   30   30   28   32   30   32    30
+#>  [3,]   48   49   53   48   51   53   51   47   47    47
+#>  [4,]   56   55   48   48   48   49   47   47   48    45
+#>  [5,]   26   29   30   29   28   28   26   28   27    26
+#>  [6,]   72   66   66   66   71   71   73   69   79    72
+#>  [7,]   22   22   20   21   23   21   24   24   23    23
+#>  [8,]   70   61   60   58   58   57   59   55   63    58
+#>  [9,]   56   61   50   56   52   54   54   54   49    53
+#> [10,]   43   41   38   39   43   40   40   39   42    45
+#> [11,]   63   68   60   56   58   58   53   58   62    65
+#> [12,]   70   64   65   57   55   54   52   59   62    59
 ```
 
 ### Step 6: Build a validator to select a model ensemble
@@ -438,6 +449,7 @@ package facilitates the use more complex spatio-temporal metrics and
 targets (demonstrated in more advanced vignettes).
 
 ``` r
+
 # Create a validator for selecting the 'best' example models
 validator <- Validator$new(
   simulation_parameters = sample_data,
@@ -452,10 +464,10 @@ suppressWarnings(validator$run(tolerance = 0.25, output_diagnostics = TRUE))
 dir(OUTPUT_DIR, "*.pdf") # plus validation diagnostics (see abc library documentation)
 #> [1] "validation_diagnostics.pdf"
 validator$selected_simulations # top 3 models (stable abundance and high harvest)
-#>   index    weight
-#> 1     1 0.7918003
-#> 2     3 0.0000000
-#> 3    12 0.8591125
+#>   index     weight
+#> 1     1 0.27229731
+#> 2     3 0.05387515
+#> 3    11 0.00000000
 ```
 
 We encourage the user to examine the generated diagnostics (PDF) output
@@ -465,6 +477,7 @@ uses two metrics/targets, we can visualize the congruence of the
 selected models with the targets via a simple plot.
 
 ``` r
+
 # Plot the simulation, targets, and selected metrics
 graphics::plot(
   x = results_manager$summary_metric_data$total_h,

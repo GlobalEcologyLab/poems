@@ -2,6 +2,8 @@
 
 ## version 1.4.0
 
+CRAN release: 2025-11-12
+
 The R package `qs` will be deprecated soon, so `poems` has updated its
 `qs` dependency to `qs2`. Please note that `qs2` is not
 backward-compatible, so `poems` will no longer be able to handle `qs`

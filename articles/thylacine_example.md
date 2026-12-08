@@ -27,6 +27,7 @@ samples generated, set the number of parallel cores available on your
 system, and set the simulation output directory.
 
 ``` r
+
 library(poems)
 DEMONSTRATION <- TRUE # load pre-run data rather than running simulations
 SAMPLES <- 20000
@@ -61,6 +62,7 @@ grid-cells for the majority of Tasmania, once inhabited by the
 and may be loaded via its variable name.
 
 ``` r
+
 # Raster of Tasmania (note: islands removed where there was no evidence of thylacine occupancy).
 data(tasmania_raster)
 raster::plot(tasmania_raster,
@@ -82,6 +84,7 @@ template for the *Region* object, which will set the occupiable cell
 indices in the order in which they are stored in the *raster*.
 
 ``` r
+
 # Tasmania study region (795 cells stored in the order shown)
 region <- Region$new(template_raster = tasmania_raster)
 raster::plot(region$region_raster,
@@ -110,6 +113,7 @@ package. Here we also collate lists of indices and the number of cells
 for each bioregion.
 
 ``` r
+
 # Tasmania study Interim Bioregionalisation of Australia (IBRA) bioregion cell distribution
 data(tasmania_ibra_raster)
 raster::plot(tasmania_ibra_raster,
@@ -123,6 +127,7 @@ raster::plot(tasmania_ibra_raster,
 plot of chunk unnamed-chunk-4
 
 ``` r
+
 data(tasmania_ibra_data)
 tasmania_ibra_data # examine
 #>   index key abbr                        name
@@ -179,6 +184,7 @@ function, it is convenient to partially skip ahead to step 2 (building
 generators) and build our dispersal generator.
 
 ``` r
+
 # Build the dispersal generator and calculate distance data
 dispersal_gen <- DispersalGenerator$new(
   region = region,
@@ -205,6 +211,7 @@ neighborhoods of adjacent cells for each grid-cell. At our defined
 spatial resolution, adjacent cells are within 14 km from each cell.
 
 ``` r
+
 # Define neighborhoods (of up to 9 adjacent cells) based on a 14 km range from each
 # grid cell for density dependence calculations (using a dispersal generator)
 distance_data <- dispersal_gen$distance_data[[1]]
@@ -235,6 +242,7 @@ prevent reproduction when a neighborhood has a single *thylacine*. We
 also define an alias to the Allee parameter so we can sample it later.
 
 ``` r
+
 # User-defined function for Ricker logistic density dependence via neighborhoods, with
 # Allee effects; also remove fecundities if single thylacine in a neighborhood
 density_dependence <- list(
@@ -306,6 +314,7 @@ densities. We define aliases for the harvest/bounty parameters so we can
 sample them later.
 
 ``` r
+
 # Harvest bounty (economic) model user-defined function adapted from Bulte et al. (2003).
 harvest <- list(
 
@@ -402,6 +411,7 @@ functions and their associated parameters, as well as other fixed model
 parameters.
 
 ``` r
+
 # Population (simulation) model template for fixed parameters
 model_template <- PopulationModel$new(
   region = region,
@@ -448,6 +458,7 @@ suitability was derived from a species distribution model (SDM) for the
 included with the *poems* package.
 
 ``` r
+
 # Initial thylacine habitat suitability
 data(thylacine_hs_raster)
 raster::plot(thylacine_hs_raster,
@@ -480,6 +491,7 @@ decline (in 7/9 IBRA bioregions), and the fraction of capacity for
 initial abundance (phi).
 
 ``` r
+
 # Build a carrying capacity generator model based on habitat suitability and sampled
 # initial capacity, initial fraction (phi), & decline rate per year in selected bioregions.
 capacity_gen <- Generator$new(
@@ -537,6 +549,7 @@ and examine plots of the output initial abundance and carrying capacity
 (final).
 
 ``` r
+
 # Generate example initial abundance and declining carrying capacity time-series
 generated_k <- capacity_gen$generate(input_values = list(
   k_init = 2800,
@@ -561,6 +574,7 @@ plot of chunk unnamed-chunk-12
 
 ``` r
 
+
 # Plot the example final carrying capacity
 example_final_raster <- region$region_raster
 example_final_raster[region$region_indices] <- example_carrying_capacity[, 80]
@@ -582,6 +596,7 @@ equivalent (simple) growth rate (*lambda* - 1) is that of a sampled
 input rate.
 
 ``` r
+
 # Build a stage matrix generator based on sampled growth rate
 stage_matrix_gen <- Generator$new(
   description = "stage matrix",
@@ -608,6 +623,7 @@ We can test our generator with an example (mid-value) sample input
 growth rate of 0.25 (*lambda* = 1.25).
 
 ``` r
+
 # Generate sampled stage matrix for growth rate: lambda = 1.25
 gen_stage_m <- stage_matrix_gen$generate(input_values = list(growth_r = 0.25))
 gen_stage_m # examine
@@ -629,6 +645,7 @@ We will now use it to generate some example dispersal data, based on our
 best estimates for the *p* and *b* parameters.
 
 ``` r
+
 # Generate sampled dispersals for p = 0.5, b = 7 (km)
 sample_dispersal_data <- dispersal_gen$generate(
   input_values = list(dispersal_p = 0.5, dispersal_b = 7)
@@ -654,6 +671,7 @@ template and setting our example parameters before running the
 population simulator.
 
 ``` r
+
 # Run the model with example parameters
 model <- model_template$clone()
 model$set_attributes(
@@ -690,6 +708,7 @@ sample each parameter from uniform distributions across parameter ranges
 derived from Bulte et al. (2003), and via model trial runs.
 
 ``` r
+
 # Create a LHS object
 lhs_gen <- LatinHypercubeSampler$new()
 
@@ -745,6 +764,7 @@ package provides example simulation summary data for all 20,000 samples
 (which is used in our model ensemble selection and validation).
 
 ``` r
+
 OUTPUT_DIR <- tempdir()
 # Build the simulation manager
 sim_manager <- SimulationManager$new(
@@ -810,6 +830,7 @@ abundance values. The Tasmania-wide extinction time is directly
 available from the results object.
 
 ``` r
+
 # Load our results (list) into a PopulationResults object
 p_results <- PopulationResults$new(
   results = results,
@@ -866,6 +887,7 @@ sample simulations, provided with the *poems* package prior to our
 validation and ensemble selection (in step 6).
 
 ``` r
+
 # Set targets for our summary metrics (used to calculate combined metric errors)
 slope_intervals <- c("1888-1894", "1895-1901", "1902-1909")
 targets <- list(
@@ -1031,6 +1053,7 @@ target confidence interval (CI) for our simulated total extinction dates
 for our full metrics set.
 
 ``` r
+
 # Demonstrate calculating RMSE metrics from matrices
 if (DEMONSTRATION) { # Calculate RMSE for bounty slopes
   bounty_slope_error2 <- sqrt(rowMeans((summary_matrix_list$bounty_slope -
@@ -1123,6 +1146,7 @@ configure this directory, because locating the default output directory
 generated via *tempdir()* can be tedious.
 
 ``` r
+
 # Create a validator for selecting the 'best' example models
 validator <- Validator$new(
   simulation_parameters = sample_data,
@@ -1197,6 +1221,7 @@ matrices also include cell extirpation dates, and a time-series and IBRA
 distribution of total bounty, which we will use later.
 
 ``` r
+
 # Load pre-generated example matrices
 if (DEMONSTRATION) {
   data(thylacine_example_matrices)
@@ -1256,6 +1281,7 @@ bounty. This inadequacy becomes clearer later, when we plot the total
 bounty across time for our model ensemble.
 
 ``` r
+
 # Plot the simulation, targets, and selected metrics for extirpation
 extirpation <- cbind(
   summary_matrix_list$ibra_extirpation,
@@ -1314,6 +1340,7 @@ two notable example parameters: density Allee effect and harvest
 catchability.
 
 ``` r
+
 # Allee effect
 hist(sample_data$density_allee,
   breaks = 30, main = "Model ensemble Allee effect",
@@ -1328,6 +1355,7 @@ legend("topright", c("All", "Selected"), fill = c("gray", "blue"), cex = 0.8)
 plot of chunk unnamed-chunk-25
 
 ``` r
+
 
 # Harvest catchability
 hist(sample_data$harvest_q,
@@ -1355,6 +1383,7 @@ examine one notable correlation between our selected model opportunistic
 harvest rate and our catchability parameter.
 
 ``` r
+
 plot(
   x = sample_data$harvest_ohr, y = sample_data$harvest_q, ylim = c(0, 0.0055),
   xlab = "Opportunistic harvest rate", ylab = "Bio-economic harvest catchability",
@@ -1402,6 +1431,7 @@ naming of the output files via the *results_filename_attributes*
 attribute of the simulation and results managers.
 
 ``` r
+
 # Run replicates of 10 for each selected model
 sample_data_rerun <- cbind(sample = 1:nrow(sample_data), sample_data)
 sample_data_rerun <- cbind(sample_data_rerun[rep(selected_indices, each = 10), ],
@@ -1507,6 +1537,7 @@ that simulations that persist are represented via an extirpation date of
 1968.
 
 ``` r
+
 # Bounty slope error
 bounty_slope_error <- summary_metric_data$bounty_slope_error
 hist(bounty_slope_error,
@@ -1531,6 +1562,7 @@ plot of chunk unnamed-chunk-28
 
 ``` r
 
+
 # IBRA extirpation error
 ibra_extirpation_error <- summary_metric_data$ibra_extirpation_error
 hist(bounty_slope_error,
@@ -1554,6 +1586,7 @@ legend("topright", c("All", "Target", "Selected", "Replicates"),
 plot of chunk unnamed-chunk-28
 
 ``` r
+
 
 # Extinction time
 extinction_time <- summary_metric_data$total_extinction
@@ -1604,6 +1637,7 @@ average of simulated bounty submitted for the selected ensemble and
 their replicates.
 
 ``` r
+
 # Compare weighted ensemble model to actual historical bounty time-series
 data(thylacine_bounty_record)
 selected_bounty <- summary_matrix_list$total_bounty
@@ -1630,6 +1664,7 @@ We can also compare our simulated total bounty submitted, both across
 IBRA bioregions and Tasmania-wide, to our historical bounty record.
 
 ``` r
+
 # Compare weighted ensemble model to actual historical bioregion bounty values
 selected_bounty <- cbind(
   summary_matrix_list$ibra_bounty,
@@ -1673,6 +1708,7 @@ As a final demonstration let’s see how we can use our ensemble to
 examine our simulated spatio-temporal extirpation pattern.
 
 ``` r
+
 # Calculate the weighted cell extirpation dates
 selected_extirp <- summary_matrix_list$extirpation
 weighted_extirpation <- colSums(selected_extirp * selected_weights / sum(selected_weights))

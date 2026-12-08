@@ -42,6 +42,7 @@ base classes.
 You can install poems from the CRAN repository:
 
 ``` r
+
 install.packages("poems")
 ```
 
@@ -49,6 +50,7 @@ Or you can install the development version of poems from
 [GitHub](https://github.com/) using:
 
 ``` r
+
 # install.packages("devtools")
 remotes::install_github("GlobalEcologyLab/poems")
 ```
@@ -69,6 +71,7 @@ The following simple example demonstrates how to run a single spatially
 explicit demographic population model using *poems*:
 
 ``` r
+
 library(poems)
 
 # Demonstration example region (U Island) and initial abundance
@@ -89,6 +92,7 @@ raster::plot(region$raster_from_values(initial_abundance),
 ![](reference/figures/README-example-1.png)
 
 ``` r
+
 
 # Set population model
 pop_model <- PopulationModel$new(
