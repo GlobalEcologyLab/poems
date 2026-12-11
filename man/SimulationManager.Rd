@@ -8,7 +8,7 @@
 simulations and saving results.
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # U Island example region
 coordinates <- data.frame(
   x = rep(seq(177.01, 177.05, 0.01), 5),
@@ -84,171 +84,179 @@ dir(tempdir(), "*.txt") # plus simulation log
 \dontshow{\}) # examplesIf}
 }
 \section{Super classes}{
-\code{\link[poems:GenericClass]{poems::GenericClass}} -> \code{\link[poems:GenericManager]{poems::GenericManager}} -> \code{SimulationManager}
+\code{\link[poems:GenericClass]{GenericClass}} -> \code{\link[poems:GenericManager]{GenericManager}} -> \code{SimulationManager}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
-}
-\if{html}{\out{</div>}}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Active bindings}{
-\if{html}{\out{<div class="r6-active-bindings">}}
-\describe{
-\item{\code{sample_data}}{A data frame of sampled parameters for each simulation/result.}
+  \if{html}{\out{<div class="r6-active-bindings">}}
+  \describe{
+    \item{\code{sample_data}}{A data frame of sampled parameters for each simulation/result.}
 
-\item{\code{model_template}}{A \code{\link{SimulationModel}} (or inherited class) object with parameters common to all simulations.}
+    \item{\code{model_template}}{A \code{\link{SimulationModel}} (or inherited class) object with parameters common to all simulations.}
 
-\item{\code{nested_model}}{A \code{\link{SimulationModel}} (or inherited class) object with empty sample parameters and a nested model template common to all simulations.}
+    \item{\code{nested_model}}{A \code{\link{SimulationModel}} (or inherited class) object with empty sample parameters and a nested model template common to all simulations.}
 
-\item{\code{generators}}{A list of generators (\code{\link{Generator}} or inherited class) objects for generating simulation model values.}
+    \item{\code{generators}}{A list of generators (\code{\link{Generator}} or inherited class) objects for generating simulation model values.}
 
-\item{\code{model_simulator}}{A \code{\link{ModelSimulator}} (or inherited class) object for running the simulations.}
+    \item{\code{model_simulator}}{A \code{\link{ModelSimulator}} (or inherited class) object for running the simulations.}
 
-\item{\code{parallel_cores}}{Number of cores for running the simulations in parallel.}
+    \item{\code{parallel_cores}}{Number of cores for running the simulations in parallel.}
 
-\item{\code{results_dir}}{Results directory path.}
+    \item{\code{results_dir}}{Results directory path.}
 
-\item{\code{results_ext}}{Result file extension (default is .RData).}
+    \item{\code{results_ext}}{Result file extension (default is .RData).}
 
-\item{\code{results_filename_attributes}}{A vector of: prefix (optional); attribute names (from the sample data frame); postfix (optional); utilized to construct results filenames.}
+    \item{\code{results_filename_attributes}}{A vector of: prefix (optional); attribute names (from the sample data frame); postfix (optional); utilized to construct results filenames.}
 
-\item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
+    \item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
 
-\item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-SimulationManager-new}{\code{SimulationManager$new()}}
-\item \href{#method-SimulationManager-run}{\code{SimulationManager$run()}}
-\item \href{#method-SimulationManager-set_model_sample}{\code{SimulationManager$set_model_sample()}}
-\item \href{#method-SimulationManager-check_sample_columns}{\code{SimulationManager$check_sample_columns()}}
-\item \href{#method-SimulationManager-log_simulation}{\code{SimulationManager$log_simulation()}}
-\item \href{#method-SimulationManager-clone}{\code{SimulationManager$clone()}}
+  \itemize{
+    \item \href{#method-SimulationManager-initialize}{\code{SimulationManager$new()}}
+    \item \href{#method-SimulationManager-run}{\code{SimulationManager$run()}}
+    \item \href{#method-SimulationManager-set_model_sample}{\code{SimulationManager$set_model_sample()}}
+    \item \href{#method-SimulationManager-check_sample_columns}{\code{SimulationManager$check_sample_columns()}}
+    \item \href{#method-SimulationManager-log_simulation}{\code{SimulationManager$log_simulation()}}
+    \item \href{#method-SimulationManager-clone}{\code{SimulationManager$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details open><summary>Inherited methods</summary>
+\if{html}{\out{<details open><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href='../../poems/html/GenericClass.html#method-GenericClass-new_clone'><code>poems::GenericClass$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_attribute'><code>poems::GenericManager$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_message_sample'><code>poems::GenericManager$get_message_sample()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_results_filename'><code>poems::GenericManager$get_results_filename()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href='../../poems/html/GenericClass.html#method-GenericClass-new_clone'><code>GenericClass$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_attribute'><code>GenericManager$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_message_sample'><code>GenericManager$get_message_sample()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href='../../poems/html/GenericManager.html#method-GenericManager-get_results_filename'><code>GenericManager$get_results_filename()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SimulationManager-new"></a>}}
-\if{latex}{\out{\hypertarget{method-SimulationManager-new}{}}}
-\subsection{Method \code{new()}}{
-Initialization method sets any included attributes (\emph{sample_data}, \emph{model_template}, \emph{generators}, \emph{model_simulator}, \emph{parallel_cores}, \emph{results_dir}, \emph{results_filename_attributes}) and attaches other attributes individually listed.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$new(model_template = NULL, ...)}\if{html}{\out{</div>}}
+\if{html}{\out{<a id="method-SimulationManager-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-SimulationManager-initialize}{}}}
+\subsection{\code{SimulationManager$new()}}{
+  Initialization method sets any included attributes (\emph{sample_data}, \emph{model_template}, \emph{generators}, \emph{model_simulator}, \emph{parallel_cores}, \emph{results_dir}, \emph{results_filename_attributes}) and attaches other attributes individually listed.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$new(model_template = NULL, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{model_template}}{A SimulationModel (or inherited class) object with parameters common to all simulations.}
+      \item{\code{...}}{Parameters listed individually.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{model_template}}{A SimulationModel (or inherited class) object with parameters common to all simulations.}
-
-\item{\code{...}}{Parameters listed individually.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SimulationManager-run"></a>}}
 \if{latex}{\out{\hypertarget{method-SimulationManager-run}{}}}
-\subsection{Method \code{run()}}{
-Runs the multiple population simulations (via the set function), stores the results, and creates/writes a simulation log.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$run(results_dir = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{SimulationManager$run()}}{
+  Runs the multiple population simulations (via the set function), stores the results, and creates/writes a simulation log.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$run(results_dir = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{results_dir}}{Results directory path (must be present if not already set within manager class object).}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Simulator log as a list.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{results_dir}}{Results directory path (must be present if not already set within manager class object).}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Simulator log as a list.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SimulationManager-set_model_sample"></a>}}
 \if{latex}{\out{\hypertarget{method-SimulationManager-set_model_sample}{}}}
-\subsection{Method \code{set_model_sample()}}{
-Sets the model sample attributes via the sample data frame and the generators.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$set_model_sample(model, sample_index)}\if{html}{\out{</div>}}
+\subsection{\code{SimulationManager$set_model_sample()}}{
+  Sets the model sample attributes via the sample data frame and the generators.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$set_model_sample(model, sample_index)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{model}}{\code{\link{SimulationModel}} (or inherited class) object (clone) to receive sample attributes.}
+      \item{\code{sample_index}}{Index of sample from data frame.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{model}}{\code{\link{SimulationModel}} (or inherited class) object (clone) to receive sample attributes.}
-
-\item{\code{sample_index}}{Index of sample from data frame.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SimulationManager-check_sample_columns"></a>}}
 \if{latex}{\out{\hypertarget{method-SimulationManager-check_sample_columns}{}}}
-\subsection{Method \code{check_sample_columns()}}{
-Checks that every column of the sample data is read by the nested model
+\subsection{\code{SimulationManager$check_sample_columns()}}{
+  Checks that every column of the sample data is read by the nested model
 (as an attribute or alias) or by a generator. Called by \code{run} before
 any simulations start. Reports (by default as an error) sample columns
 that nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with
 \code{options(poems.unused_attributes = "warn")} (or \code{"silent"}).
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$check_sample_columns()}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$check_sample_columns()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    \code{NULL} invisibly.
+  }
 }
 
-\subsection{Returns}{
-\code{NULL} invisibly.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SimulationManager-log_simulation"></a>}}
 \if{latex}{\out{\hypertarget{method-SimulationManager-log_simulation}{}}}
-\subsection{Method \code{log_simulation()}}{
-Summarizes the simulation log generated within the run method and writes it to a text file in the results directory.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$log_simulation(simulation_log)}\if{html}{\out{</div>}}
+\subsection{\code{SimulationManager$log_simulation()}}{
+  Summarizes the simulation log generated within the run method and writes it to a text file in the results directory.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$log_simulation(simulation_log)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{simulation_log}}{Nested list of simulation log entries generated via the run method.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{simulation_log}}{Nested list of simulation log entries generated via the run method.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SimulationManager-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-SimulationManager-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{SimulationManager$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SimulationManager$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

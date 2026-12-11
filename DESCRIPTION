@@ -16,7 +16,6 @@ License: GPL-3
 URL: https://github.com/GlobalEcologyLab/poems, https://globalecologylab.github.io/poems/
 BugReports: https://github.com/GlobalEcologyLab/poems/issues
 Encoding: UTF-8
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
 Imports:
     abc (>= 2.1),
@@ -71,3 +70,4 @@ Suggests:
     stringi,
     testthat
 VignetteBuilder: knitr, rmarkdown
+Config/roxygen2/version: 8.1.1

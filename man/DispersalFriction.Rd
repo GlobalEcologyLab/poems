@@ -18,7 +18,7 @@ landscape. In this example the resultant distance multiplier would be 5, thus
 reducing the effective dispersal range.
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 #' U Island example region
 coordinates <- data.frame(
   x = rep(seq(177.01, 177.05, 0.01), 5),
@@ -55,98 +55,99 @@ cbind(dispersal_indices,
 \dontshow{\}) # examplesIf}
 }
 \section{Super classes}{
-\code{\link[poems:GenericClass]{poems::GenericClass}} -> \code{\link[poems:GenericModel]{poems::GenericModel}} -> \code{\link[poems:SpatialModel]{poems::SpatialModel}} -> \code{DispersalFriction}
+\code{\link[poems:GenericClass]{GenericClass}} -> \code{\link[poems:GenericModel]{GenericModel}} -> \code{\link[poems:SpatialModel]{SpatialModel}} -> \code{DispersalFriction}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
-}
-\if{html}{\out{</div>}}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Active bindings}{
-\if{html}{\out{<div class="r6-active-bindings">}}
-\describe{
-\item{\code{model_attributes}}{A vector of model attribute names.}
+  \if{html}{\out{<div class="r6-active-bindings">}}
+  \describe{
+    \item{\code{model_attributes}}{A vector of model attribute names.}
 
-\item{\code{region}}{A \code{\link{Region}} (or inherited class) object specifying the study region.}
+    \item{\code{region}}{A \code{\link{Region}} (or inherited class) object specifying the study region.}
 
-\item{\code{coordinates}}{Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).}
+    \item{\code{coordinates}}{Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).}
 
-\item{\code{parallel_cores}}{Number of cores for running the simulations in parallel.}
+    \item{\code{parallel_cores}}{Number of cores for running the simulations in parallel.}
 
-\item{\code{write_to_dir}}{Directory path for storing distance multipliers when memory performance is an issue.}
+    \item{\code{write_to_dir}}{Directory path for storing distance multipliers when memory performance is an issue.}
 
-\item{\code{transition_directions}}{Number of transition directions or neighbors in which cells are connected: usually 4, 8 (default), or 16 (see \code{\link[gdistance:transition]{gdistance::transition}}).}
+    \item{\code{transition_directions}}{Number of transition directions or neighbors in which cells are connected: usually 4, 8 (default), or 16 (see \code{\link[gdistance:transition]{gdistance::transition}}).}
 
-\item{\code{conductance}}{Matrix/raster of conductance (inverse friction) values (range: 0 = barrier; 0 < some friction < 1; 1 = no friction) for each grid cell (rows/cells) at each simulation time step (columns/layers).}
+    \item{\code{conductance}}{Matrix/raster of conductance (inverse friction) values (range: 0 = barrier; 0 < some friction < 1; 1 = no friction) for each grid cell (rows/cells) at each simulation time step (columns/layers).}
 
-\item{\code{attribute_aliases}}{A list of alternative alias names for model attributes (form: \code{alias = "attribute"}) to be used with the set and get attributes methods.}
+    \item{\code{attribute_aliases}}{A list of alternative alias names for model attributes (form: \code{alias = "attribute"}) to be used with the set and get attributes methods.}
 
-\item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
+    \item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
 
-\item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-DispersalFriction-calculate_distance_multipliers}{\code{DispersalFriction$calculate_distance_multipliers()}}
-\item \href{#method-DispersalFriction-clone}{\code{DispersalFriction$clone()}}
+  \itemize{
+    \item \href{#method-DispersalFriction-calculate_distance_multipliers}{\code{DispersalFriction$calculate_distance_multipliers()}}
+    \item \href{#method-DispersalFriction-clone}{\code{DispersalFriction$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute'><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_aliases'><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_names'><code>poems::GenericModel$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attributes"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attributes'><code>poems::GenericModel$get_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href='../../poems/html/GenericModel.html#method-GenericModel-implicitly_attached'><code>poems::GenericModel$implicitly_attached()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href='../../poems/html/GenericModel.html#method-GenericModel-set_attributes'><code>poems::GenericModel$set_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SpatialModel" data-id="initialize"><a href='../../poems/html/SpatialModel.html#method-SpatialModel-initialize'><code>poems::SpatialModel$initialize()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SpatialModel" data-id="new_clone"><a href='../../poems/html/SpatialModel.html#method-SpatialModel-new_clone'><code>poems::SpatialModel$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute'><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_aliases'><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_names'><code>GenericModel$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attributes"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attributes'><code>GenericModel$get_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href='../../poems/html/GenericModel.html#method-GenericModel-implicitly_attached'><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href='../../poems/html/GenericModel.html#method-GenericModel-set_attributes'><code>GenericModel$set_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SpatialModel" data-id="initialize"><a href='../../poems/html/SpatialModel.html#method-SpatialModel-initialize'><code>SpatialModel$initialize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SpatialModel" data-id="new_clone"><a href='../../poems/html/SpatialModel.html#method-SpatialModel-new_clone'><code>SpatialModel$new_clone()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-DispersalFriction-calculate_distance_multipliers"></a>}}
 \if{latex}{\out{\hypertarget{method-DispersalFriction-calculate_distance_multipliers}{}}}
-\subsection{Method \code{calculate_distance_multipliers()}}{
-Calculates and returns spatio-temporal dispersal distance multipliers for each in-range migration.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{DispersalFriction$calculate_distance_multipliers(dispersal_indices, ...)}\if{html}{\out{</div>}}
+\subsection{\code{DispersalFriction$calculate_distance_multipliers()}}{
+  Calculates and returns spatio-temporal dispersal distance multipliers for each in-range migration.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{DispersalFriction$calculate_distance_multipliers(dispersal_indices, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{dispersal_indices}}{Two-column integer matrix, data.frame, or array representing the target and source coordinate index for each in-range migration.}
+      \item{\code{...}}{Parameters passed via a \emph{params} list or individually.}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Temporal list of dispersal distance multiplier arrays with values for each in-range migration.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{dispersal_indices}}{Two-column integer matrix, data.frame, or array representing the target and source coordinate index for each in-range migration.}
-
-\item{\code{...}}{Parameters passed via a \emph{params} list or individually.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Temporal list of dispersal distance multiplier arrays with values for each in-range migration.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-DispersalFriction-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-DispersalFriction-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{DispersalFriction$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{DispersalFriction$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{DispersalFriction$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

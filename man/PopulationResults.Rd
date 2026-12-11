@@ -56,99 +56,99 @@ results_clone$get_attributes(c(
 
 }
 \section{Super classes}{
-\code{\link[poems:GenericClass]{poems::GenericClass}} -> \code{\link[poems:GenericModel]{poems::GenericModel}} -> \code{\link[poems:SpatialModel]{poems::SpatialModel}} -> \code{\link[poems:SimulationResults]{poems::SimulationResults}} -> \code{PopulationResults}
+\code{\link[poems:GenericClass]{GenericClass}} -> \code{\link[poems:GenericModel]{GenericModel}} -> \code{\link[poems:SpatialModel]{SpatialModel}} -> \code{\link[poems:SimulationResults]{SimulationResults}} -> \code{PopulationResults}
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
-}
-\if{html}{\out{</div>}}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Active bindings}{
-\if{html}{\out{<div class="r6-active-bindings">}}
-\describe{
-\item{\code{model_attributes}}{A vector of model attribute names.}
+  \if{html}{\out{<div class="r6-active-bindings">}}
+  \describe{
+    \item{\code{model_attributes}}{A vector of model attribute names.}
 
-\item{\code{region}}{A \code{\link{Region}} (or inherited class) object specifying the study region.}
+    \item{\code{region}}{A \code{\link{Region}} (or inherited class) object specifying the study region.}
 
-\item{\code{coordinates}}{Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).}
+    \item{\code{coordinates}}{Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).}
 
-\item{\code{time_steps}}{Number of simulation time steps.}
+    \item{\code{time_steps}}{Number of simulation time steps.}
 
-\item{\code{burn_in_steps}}{Optional number of initial 'burn-in' time steps to be ignored.}
+    \item{\code{burn_in_steps}}{Optional number of initial 'burn-in' time steps to be ignored.}
 
-\item{\code{occupancy_mask}}{Optional binary mask array (matrix), data frame, or raster (stack) for each cell at each time-step of the simulation including burn-in.}
+    \item{\code{occupancy_mask}}{Optional binary mask array (matrix), data frame, or raster (stack) for each cell at each time-step of the simulation including burn-in.}
 
-\item{\code{trend_interval}}{Optional time-step range (indices) for trend calculations (assumes indices begin after the burn-in when utilized).}
+    \item{\code{trend_interval}}{Optional time-step range (indices) for trend calculations (assumes indices begin after the burn-in when utilized).}
 
-\item{\code{abundance}}{Population abundance across simulation time-steps (summary list or replicate array).}
+    \item{\code{abundance}}{Population abundance across simulation time-steps (summary list or replicate array).}
 
-\item{\code{abundance_stages}}{Population abundance for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).}
+    \item{\code{abundance_stages}}{Population abundance for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).}
 
-\item{\code{abundance_trend}}{Trend or average Sen's \code{\link[trend:sens.slope]{slope}} of abundance (optionally across a time-step interval).}
+    \item{\code{abundance_trend}}{Trend or average Sen's \code{\link[trend:sens.slope]{slope}} of abundance (optionally across a time-step interval).}
 
-\item{\code{ema}}{Array of population expected minimum abundance (EMA) across simulation time-steps.}
+    \item{\code{ema}}{Array of population expected minimum abundance (EMA) across simulation time-steps.}
 
-\item{\code{extirpation}}{Array of population extirpation times.}
+    \item{\code{extirpation}}{Array of population extirpation times.}
 
-\item{\code{extinction_location}}{The weighted centroid of cells occupied in the time-step prior to the extirpation of all populations (if it occurred).}
+    \item{\code{extinction_location}}{The weighted centroid of cells occupied in the time-step prior to the extirpation of all populations (if it occurred).}
 
-\item{\code{harvested}}{Number of animals harvested from each population across simulation time-steps (summary list or replicate array).}
+    \item{\code{harvested}}{Number of animals harvested from each population across simulation time-steps (summary list or replicate array).}
 
-\item{\code{harvested_stages}}{Number of animals harvested from each population for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).}
+    \item{\code{harvested_stages}}{Number of animals harvested from each population for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).}
 
-\item{\code{occupancy}}{Array of the number of populations occupied at each time-step.}
+    \item{\code{occupancy}}{Array of the number of populations occupied at each time-step.}
 
-\item{\code{all}}{Nested simulation results for all cells.}
+    \item{\code{all}}{Nested simulation results for all cells.}
 
-\item{\code{parent}}{Parent simulation results for individual cells.}
+    \item{\code{parent}}{Parent simulation results for individual cells.}
 
-\item{\code{default}}{Default value/attribute utilized when applying primitive metric functions (e.g. max) to the results.}
+    \item{\code{default}}{Default value/attribute utilized when applying primitive metric functions (e.g. max) to the results.}
 
-\item{\code{attribute_aliases}}{A list of alternative alias names for model attributes (form: \code{alias = "attribute"}) to be used with the set and get attributes methods.}
+    \item{\code{attribute_aliases}}{A list of alternative alias names for model attributes (form: \code{alias = "attribute"}) to be used with the set and get attributes methods.}
 
-\item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
+    \item{\code{error_messages}}{A vector of error messages encountered when setting model attributes.}
 
-\item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{warning_messages}}{A vector of warning messages encountered when setting model attributes.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-PopulationResults-clone}{\code{PopulationResults$clone()}}
+  \itemize{
+    \item \href{#method-PopulationResults-clone}{\code{PopulationResults$clone()}}
+  }
 }
-}
-\if{html}{\out{
-<details><summary>Inherited methods</summary>
+\if{html}{\out{<details><summary>Inherited methods</summary>
 <ul>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute'><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_aliases'><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href='../../poems/html/GenericModel.html#method-GenericModel-implicitly_attached'><code>poems::GenericModel$implicitly_attached()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attribute_names"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-get_attribute_names'><code>poems::SimulationResults$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attributes"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-get_attributes'><code>poems::SimulationResults$get_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="initialize"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-initialize'><code>poems::SimulationResults$initialize()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="new_clone"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-new_clone'><code>poems::SimulationResults$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="set_attributes"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-set_attributes'><code>poems::SimulationResults$set_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute'><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href='../../poems/html/GenericModel.html#method-GenericModel-get_attribute_aliases'><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href='../../poems/html/GenericModel.html#method-GenericModel-implicitly_attached'><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attribute_names"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-get_attribute_names'><code>SimulationResults$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attributes"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-get_attributes'><code>SimulationResults$get_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="initialize"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-initialize'><code>SimulationResults$initialize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="new_clone"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-new_clone'><code>SimulationResults$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="set_attributes"><a href='../../poems/html/SimulationResults.html#method-SimulationResults-set_attributes'><code>SimulationResults$set_attributes()</code></a></span></li>
 </ul>
-</details>
-}}
+</details>}}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-PopulationResults-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-PopulationResults-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{PopulationResults$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{PopulationResults$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{PopulationResults$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

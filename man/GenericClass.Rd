@@ -26,76 +26,81 @@ object3$attached
 
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{object_generator}}{Class object generator used to create new clones, particularly for user inheritance.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{object_generator}}{Class object generator used to create new clones, particularly for user inheritance.}
 
-\item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
-}
-\if{html}{\out{</div>}}
+    \item{\code{attached}}{A list of dynamically attached attributes (name-value pairs).}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-GenericClass-new}{\code{GenericClass$new()}}
-\item \href{#method-GenericClass-new_clone}{\code{GenericClass$new_clone()}}
-\item \href{#method-GenericClass-clone}{\code{GenericClass$clone()}}
-}
+  \itemize{
+    \item \href{#method-GenericClass-initialize}{\code{GenericClass$new()}}
+    \item \href{#method-GenericClass-new_clone}{\code{GenericClass$new_clone()}}
+    \item \href{#method-GenericClass-clone}{\code{GenericClass$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-GenericClass-new"></a>}}
-\if{latex}{\out{\hypertarget{method-GenericClass-new}{}}}
-\subsection{Method \code{new()}}{
-Initialization method saves an object generator for new cloning.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GenericClass$new(object_generator = NULL, ...)}\if{html}{\out{</div>}}
+\if{html}{\out{<a id="method-GenericClass-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-GenericClass-initialize}{}}}
+\subsection{\code{GenericClass$new()}}{
+  Initialization method saves an object generator for new cloning.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GenericClass$new(object_generator = NULL, ...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{object_generator}}{Class object generator used to create new clones, particularly for user inheritance.}
+      \item{\code{...}}{Parameters passed individually (ignored).}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{object_generator}}{Class object generator used to create new clones, particularly for user inheritance.}
-
-\item{\code{...}}{Parameters passed individually (ignored).}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GenericClass-new_clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GenericClass-new_clone}{}}}
-\subsection{Method \code{new_clone()}}{
-Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GenericClass$new_clone(...)}\if{html}{\out{</div>}}
+\subsection{\code{GenericClass$new_clone()}}{
+  Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GenericClass$new_clone(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Parameters passed via the inherited class constructor (defined in initialize and run via new).}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    New object of the current (inherited) class.
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Parameters passed via the inherited class constructor (defined in initialize and run via new).}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-New object of the current (inherited) class.
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-GenericClass-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-GenericClass-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{GenericClass$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{GenericClass$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{GenericClass$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }
