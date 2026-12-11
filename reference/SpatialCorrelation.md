@@ -13,11 +13,11 @@ efficiency.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\> `SpatialCorrelation`
 
 ## Public fields
@@ -106,7 +106,7 @@ efficiency.
 
 ### Public methods
 
-- [`SpatialCorrelation$new()`](#method-SpatialCorrelation-new)
+- [`SpatialCorrelation$new()`](#method-SpatialCorrelation-initialize)
 
 - [`SpatialCorrelation$calculate_distance_matrix()`](#method-SpatialCorrelation-calculate_distance_matrix)
 
@@ -124,16 +124,17 @@ efficiency.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
-- [`poems::SpatialModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-new_clone)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`SpatialModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-new_clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `SpatialCorrelation$new()`
 
 Initialization method sets given attributes individually and/or from a
 list.
@@ -161,7 +162,7 @@ list.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_distance_matrix()`
+### `SpatialCorrelation$calculate_distance_matrix()`
 
 Returns a matrix with the calculated distance (in meters by default)
 between each pair of region cells.
@@ -183,7 +184,7 @@ Matrix with distances between region cells.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_correlations()`
+### `SpatialCorrelation$calculate_correlations()`
 
 Calculates the correlation matrix by applying the distance-based
 correlation function.
@@ -218,7 +219,7 @@ correlation function.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_cholesky_decomposition()`
+### `SpatialCorrelation$calculate_cholesky_decomposition()`
 
 Calculates the transposed Cholesky decomposition of the correlation
 matrix (via [`chol`](https://rdrr.io/r/base/chol.html)).
@@ -253,7 +254,7 @@ matrix (via [`chol`](https://rdrr.io/r/base/chol.html)).
 
 ------------------------------------------------------------------------
 
-### Method `calculate_compact_decomposition()`
+### `SpatialCorrelation$calculate_compact_decomposition()`
 
 Compacts the transposed Cholesky decomposition of the correlation matrix
 into the minimal number of rows, which are mapped to the original
@@ -275,7 +276,7 @@ matrix.
 
 ------------------------------------------------------------------------
 
-### Method `get_compact_decomposition()`
+### `SpatialCorrelation$get_compact_decomposition()`
 
 Returns a compact transposed Cholesky decomposition of the correlation
 matrix and a corresponding map of region cell indices in a list with
@@ -302,7 +303,7 @@ corresponding map of region cell indices (for the compacted rows).
 
 ------------------------------------------------------------------------
 
-### Method `generate_correlated_normal_deviates()`
+### `SpatialCorrelation$generate_correlated_normal_deviates()`
 
 Generates correlated normal deviates using the spatial correlation,
 utilizing the optional random seed and optional temporal correlation
@@ -337,7 +338,7 @@ Array (non-temporal) or matrix (temporal) of correlated normal deviates.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SpatialCorrelation$clone()`
 
 The objects of this class are cloneable with this method.
 

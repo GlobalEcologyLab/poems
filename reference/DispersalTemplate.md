@@ -12,7 +12,7 @@ attributes that need to be maintained when cloning.
 
 ## Super class
 
-[`poems::GenerativeTemplate`](https://globalecologylab.github.io/poems/reference/GenerativeTemplate.md)
+[`GenerativeTemplate`](https://globalecologylab.github.io/poems/reference/GenerativeTemplate.md)
 -\> `DispersalTemplate`
 
 ## Public fields
@@ -140,11 +140,11 @@ attributes that need to be maintained when cloning.
 
 Inherited methods
 
-- [`poems::GenerativeTemplate$initialize()`](https://globalecologylab.github.io/poems/reference/GenerativeTemplate.html#method-initialize)
+- [`GenerativeTemplate$initialize()`](https://globalecologylab.github.io/poems/reference/GenerativeTemplate.html#method-initialize)
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `DispersalTemplate$clone()`
 
 The objects of this class are cloneable with this method.
 

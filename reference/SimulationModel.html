@@ -60,7 +60,7 @@ completeness of model parameters.</p>
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code>SimulationModel</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code>SimulationModel</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -76,59 +76,59 @@ completeness of model parameters.</p>
 <dd><p>Name (character string) or source path of the default simulation function, which takes a model as an input and returns the simulation results.</p></dd>
 
 
-<dt><code>model_attributes</code></dt>
+    <dt><code>model_attributes</code></dt>
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>random_seed</code></dt>
+    <dt><code>random_seed</code></dt>
 <dd><p>Number to seed the random number generation for stochasticity.</p></dd>
 
 
-<dt><code>replicates</code></dt>
+    <dt><code>replicates</code></dt>
 <dd><p>Number of replicate simulation runs.</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>years_per_step</code></dt>
+    <dt><code>years_per_step</code></dt>
 <dd><p>Number of years per time step.</p></dd>
 
 
-<dt><code>results_selection</code></dt>
+    <dt><code>results_selection</code></dt>
 <dd><p>List of simulator-dependent attributes to be included in the returned results of each simulation run.</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>template_model</code></dt>
+    <dt><code>template_model</code></dt>
 <dd><p>Nested template model for fixed (non-sampled) attributes for shallow cloning.</p></dd>
 
 
-<dt><code>sample_attributes</code></dt>
+    <dt><code>sample_attributes</code></dt>
 <dd><p>Vector of sample attribute names (only).</p></dd>
 
 
-<dt><code>required_attributes</code></dt>
+    <dt><code>required_attributes</code></dt>
 <dd><p>Vector of required attribute names (only), i.e. those needed to run a simulation.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -139,8 +139,7 @@ completeness of model parameters.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-SimulationModel-new"><code>SimulationModel$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-SimulationModel-initialize"><code>SimulationModel$new()</code></a></p></li>
 <li><p><a href="#method-SimulationModel-new_clone"><code>SimulationModel$new_clone()</code></a></p></li>
 <li><p><a href="#method-SimulationModel-get_attribute_names"><code>SimulationModel$get_attribute_names()</code></a></p></li>
 <li><p><a href="#method-SimulationModel-get_attributes"><code>SimulationModel$get_attributes()</code></a></p></li>
@@ -153,236 +152,225 @@ completeness of model parameters.</p>
 <li><p><a href="#method-SimulationModel-list_completeness"><code>SimulationModel$list_completeness()</code></a></p></li>
 <li><p><a href="#method-SimulationModel-incomplete_attributes"><code>SimulationModel$incomplete_attributes()</code></a></p></li>
 <li><p><a href="#method-SimulationModel-clone"><code>SimulationModel$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-</ul></details></p><hr><a id="method-SimulationModel-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+</ul></details></p><hr><a id="method-SimulationModel-initialize"></a><div class="section">
+<h3 id="simulationmodel-new-"><code>SimulationModel$new()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-new-"></a></h3>
 <p>Initialization method sets template model and sets given attributes individually and/or from a list.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/SimulationModel.html">SimulationModel</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>template <span class="op">=</span> <span class="cn">NULL</span>, required_attributes <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>template</code></dt>
 <dd><p>Template simulation model (nested) containing fixed (non-sampled) attributes.</p></dd>
 
-
-<dt><code>required_attributes</code></dt>
+      <dt><code>required_attributes</code></dt>
 <dd><p>Vector of required attribute names (only), i.e. those needed to run a simulation.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-new_clone"></a><div class="section">
+<h3 id="simulationmodel-new-clone-"><code>SimulationModel$new_clone()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-get_attribute_names"></a><div class="section">
-<h3 id="method-get-attribute-names-">Method <code>get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-names-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-get_attribute_names"></a><div class="section">
+<h3 id="simulationmodel-get-attribute-names-"><code>SimulationModel$get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-get-attribute-names-"></a></h3>
 <p>Returns a list of all attribute names including public and private model attributes, as well as attached attributes (including those from the template model).</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">get_attribute_names</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>List of all attribute names.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-get_attributes"></a><div class="section">
-<h3 id="method-get-attributes-">Method <code>get_attributes()</code><a class="anchor" aria-label="anchor" href="#method-get-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-get_attributes"></a><div class="section">
+<h3 id="simulationmodel-get-attributes-"><code>SimulationModel$get_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-get-attributes-"></a></h3>
 <p>Returns a list of values for selected attributes or attribute aliases (when array of parameter names provided) or all attributes (when no params).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">get_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Array of attribute names to return (all when NULL).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>List of selected or all attributes values.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-set_attributes"></a><div class="section">
-<h3 id="method-set-attributes-">Method <code>set_attributes()</code><a class="anchor" aria-label="anchor" href="#method-set-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-set_attributes"></a><div class="section">
+<h3 id="simulationmodel-set-attributes-"><code>SimulationModel$set_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-set-attributes-"></a></h3>
 <p>Sets given attributes (optionally via alias names) individually and/or from a list.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">set_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>List of parameters/attributes.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters/attributes passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-set_sample_attributes"></a><div class="section">
-<h3 id="method-set-sample-attributes-">Method <code>set_sample_attributes()</code><a class="anchor" aria-label="anchor" href="#method-set-sample-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-set_sample_attributes"></a><div class="section">
+<h3 id="simulationmodel-set-sample-attributes-"><code>SimulationModel$set_sample_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-set-sample-attributes-"></a></h3>
 <p>Sets the names (only - when <em>params</em> is a vector) and values (when <em>params</em> is a list and/or when name-value pairs are provided) of the sample attributes for the model.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">set_sample_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>List of parameters/attributes (names and values) or array of names only.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters/attributes passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-is_consistent"></a><div class="section">
-<h3 id="method-is-consistent-">Method <code>is_consistent()</code><a class="anchor" aria-label="anchor" href="#method-is-consistent-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-is_consistent"></a><div class="section">
+<h3 id="simulationmodel-is-consistent-"><code>SimulationModel$is_consistent()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-is-consistent-"></a></h3>
 <p>Returns a boolean to indicate if (optionally selected or all) model attributes (such as dimensions) are consistent/valid.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">is_consistent</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Optional array of parameter/attribute names.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
 <p>Boolean to indicate consistency of selected/all attributes.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-list_consistency"></a><div class="section">
-<h3 id="method-list-consistency-">Method <code>list_consistency()</code><a class="anchor" aria-label="anchor" href="#method-list-consistency-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-list_consistency"></a><div class="section">
+<h3 id="simulationmodel-list-consistency-"><code>SimulationModel$list_consistency()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-list-consistency-"></a></h3>
 <p>Returns a boolean to indicate if (optionally selected or all) model attributes (such as dimensions) are consistent/valid.</p><div class="section">
 <h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">list_consistency</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Optional array of parameter/attribute names.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>List of booleans (or NAs) to indicate consistency of selected/all attributes.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-inconsistent_attributes"></a><div class="section">
-<h3 id="method-inconsistent-attributes-">Method <code>inconsistent_attributes()</code><a class="anchor" aria-label="anchor" href="#method-inconsistent-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-inconsistent_attributes"></a><div class="section">
+<h3 id="simulationmodel-inconsistent-attributes-"><code>SimulationModel$inconsistent_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-inconsistent-attributes-"></a></h3>
 <p>Returns a list of attributes necessary to simulate the model that are inconsistent/invalid.</p><div class="section">
 <h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">inconsistent_attributes</span><span class="op">(</span>include_nas <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>include_nas</code></dt>
 <dd><p>Optional boolean indicating whether of not to include attributes with unknown consistency (NA).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
 <p>List of inconsistent attributes which prevent the model simulation (and optionally those where consistency is not available).</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-is_complete"></a><div class="section">
-<h3 id="method-is-complete-">Method <code>is_complete()</code><a class="anchor" aria-label="anchor" href="#method-is-complete-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-is_complete"></a><div class="section">
+<h3 id="simulationmodel-is-complete-"><code>SimulationModel$is_complete()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-is-complete-"></a></h3>
 <p>Returns a boolean to indicate if all attributes necessary to simulate the model have been set and are consistent/valid.</p><div class="section">
 <h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">is_complete</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
 <p>Boolean to indicate model completeness (and consistency).</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-list_completeness"></a><div class="section">
-<h3 id="method-list-completeness-">Method <code>list_completeness()</code><a class="anchor" aria-label="anchor" href="#method-list-completeness-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-list_completeness"></a><div class="section">
+<h3 id="simulationmodel-list-completeness-"><code>SimulationModel$list_completeness()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-list-completeness-"></a></h3>
 <p>Returns a list of booleans (or NAs) for each parameter to indicate attributes that are necessary to simulate the model have been set and are consistent/valid.</p><div class="section">
 <h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">list_completeness</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-7">Returns<a class="anchor" aria-label="anchor" href="#returns-7"></a></h4>
 <p>List of booleans (or NAs) for each parameter to indicate to indicate completeness (and consistency).</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-incomplete_attributes"></a><div class="section">
-<h3 id="method-incomplete-attributes-">Method <code>incomplete_attributes()</code><a class="anchor" aria-label="anchor" href="#method-incomplete-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-incomplete_attributes"></a><div class="section">
+<h3 id="simulationmodel-incomplete-attributes-"><code>SimulationModel$incomplete_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-incomplete-attributes-"></a></h3>
 <p>Returns a list of attributes necessary to simulate the model that are incomplete/inconsistent/invalid.</p><div class="section">
 <h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">incomplete_attributes</span><span class="op">(</span>include_nas <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>include_nas</code></dt>
 <dd><p>Optional boolean indicating whether of not to include attributes with unknown completeness (NA).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-8">Returns<a class="anchor" aria-label="anchor" href="#returns-8"></a></h4>
 <p>List of incomplete attributes which prevent the model simulation (and optionally those where completeness is not available).</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationModel-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationModel-clone"></a><div class="section">
+<h3 id="simulationmodel-clone-"><code>SimulationModel$clone()</code><a class="anchor" aria-label="anchor" href="#simulationmodel-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationModel</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -392,6 +380,7 @@ completeness of model parameters.</p>
 </div>
 
 </div>
+
 
     </div>
 

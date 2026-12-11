@@ -6,7 +6,7 @@ and generating success/error statuses.
 
 ## Super class
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\> `ModelSimulator`
 
 ## Public fields
@@ -40,7 +40,7 @@ and generating success/error statuses.
 
 ### Public methods
 
-- [`ModelSimulator$new()`](#method-ModelSimulator-new)
+- [`ModelSimulator$new()`](#method-ModelSimulator-initialize)
 
 - [`ModelSimulator$new_clone()`](#method-ModelSimulator-new_clone)
 
@@ -52,7 +52,7 @@ and generating success/error statuses.
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `ModelSimulator$new()`
 
 Initialization method sets the population model, and optionally the
 simulation function, the sample ID, and any attached attributes listed
@@ -92,7 +92,7 @@ individually.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `ModelSimulator$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -114,7 +114,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute()`
+### `ModelSimulator$get_attribute()`
 
 Returns selected named simulator or attached attribute.
 
@@ -134,7 +134,7 @@ Selected parameter/attribute value.
 
 ------------------------------------------------------------------------
 
-### Method `run()`
+### `ModelSimulator$run()`
 
 Runs a model simulator (function), stores the results, and creates a
 status log entry as a list.
@@ -151,7 +151,7 @@ identifier).
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `ModelSimulator$clone()`
 
 The objects of this class are cloneable with this method.
 

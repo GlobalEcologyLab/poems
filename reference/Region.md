@@ -7,7 +7,7 @@ longitude/latitude cell coordinates (WGS84), or a *RasterLayer* object
 
 ## Super class
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\> `Region`
 
 ## Public fields
@@ -57,7 +57,7 @@ longitude/latitude cell coordinates (WGS84), or a *RasterLayer* object
 
 ### Public methods
 
-- [`Region$new()`](#method-Region-new)
+- [`Region$new()`](#method-Region-initialize)
 
 - [`Region$raster_is_consistent()`](#method-Region-raster_is_consistent)
 
@@ -67,11 +67,11 @@ longitude/latitude cell coordinates (WGS84), or a *RasterLayer* object
 
 Inherited methods
 
-- [`poems::GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
+- [`GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `Region$new()`
 
 Initialization method sets coordinates or raster for region.
 
@@ -115,7 +115,7 @@ Initialization method sets coordinates or raster for region.
 
 ------------------------------------------------------------------------
 
-### Method `raster_is_consistent()`
+### `Region$raster_is_consistent()`
 
 Returns a boolean to indicate if a raster is consistent with the region
 raster (matching extent, resolution, and finite/NA cells).
@@ -138,7 +138,7 @@ Boolean to indicate if the raster is consistent with the region raster.
 
 ------------------------------------------------------------------------
 
-### Method `raster_from_values()`
+### `Region$raster_from_values()`
 
 Converts an array (or matrix) of values into a raster (or stack)
 consistent with the region raster (matching extent, resolution, and
@@ -162,7 +162,7 @@ region raster.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `Region$clone()`
 
 The objects of this class are cloneable with this method.
 

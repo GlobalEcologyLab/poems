@@ -72,51 +72,51 @@ attributes that need to be maintained when cloning.</p>
 <dd><p>A brief description of what the generator generates.</p></dd>
 
 
-<dt><code>inputs</code></dt>
+    <dt><code>inputs</code></dt>
 <dd><p>An array of input attribute names for the generator.</p></dd>
 
 
-<dt><code>outputs</code></dt>
+    <dt><code>outputs</code></dt>
 <dd><p>An array of output attribute names for the generator.</p></dd>
 
 
-<dt><code>file_templates</code></dt>
+    <dt><code>file_templates</code></dt>
 <dd><p>A list of file template attributes.</p></dd>
 
 
-<dt><code>function_templates</code></dt>
+    <dt><code>function_templates</code></dt>
 <dd><p>A list of function template attributes.</p></dd>
 
 
-<dt><code>distribution_templates</code></dt>
+    <dt><code>distribution_templates</code></dt>
 <dd><p>A list of distribution template attributes.</p></dd>
 
 
-<dt><code>uses_correlations</code></dt>
+    <dt><code>uses_correlations</code></dt>
 <dd><p>A boolean to indicate that a <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object is used for generating correlated random deviates.</p></dd>
 
 
-<dt><code>spatial_correlation</code></dt>
+    <dt><code>spatial_correlation</code></dt>
 <dd><p>A <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object for generating correlated random deviates.</p></dd>
 
 
-<dt><code>temporal_correlation</code></dt>
+    <dt><code>temporal_correlation</code></dt>
 <dd><p>Absolute correlation coefficient between simulation time steps for all grid cells (0-1; default = 1).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps (default = 1).</p></dd>
 
 
-<dt><code>generate_rasters</code></dt>
+    <dt><code>generate_rasters</code></dt>
 <dd><p>Boolean to indicate if rasters should be generated (default: NULL).</p></dd>
 
 
-<dt><code>decimals</code></dt>
+    <dt><code>decimals</code></dt>
 <dd><p>Number of decimal places applied to the generated values (default: NULL = no rounding).</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for generated (time-series) data.</p></dd>
 
 
@@ -127,25 +127,23 @@ attributes that need to be maintained when cloning.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-GenerativeTemplate-new"><code>GenerativeTemplate$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-GenerativeTemplate-initialize"><code>GenerativeTemplate$new()</code></a></p></li>
 <li><p><a href="#method-GenerativeTemplate-clone"><code>GenerativeTemplate$clone()</code></a></p></li>
-</ul></div><p></p><hr><a id="method-GenerativeTemplate-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p></p><hr><a id="method-GenerativeTemplate-initialize"></a><div class="section">
+<h3 id="generativetemplate-new-"><code>GenerativeTemplate$new()</code><a class="anchor" aria-label="anchor" href="#generativetemplate-new-"></a></h3>
 <p>Initialization method initializes the generator templates.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/GenerativeTemplate.html">GenerativeTemplate</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
+</div>
 
-</div><p></p><hr><a id="method-GenerativeTemplate-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+<p></p><hr><a id="method-GenerativeTemplate-clone"></a><div class="section">
+<h3 id="generativetemplate-clone-"><code>GenerativeTemplate$clone()</code><a class="anchor" aria-label="anchor" href="#generativetemplate-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenerativeTemplate</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -155,6 +153,7 @@ attributes that need to be maintained when cloning.</p>
 </div>
 
 </div>
+
 
     </div>
 

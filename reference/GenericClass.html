@@ -49,7 +49,7 @@
 <dd><p>Class object generator used to create new clones, particularly for user inheritance.</p></dd>
 
 
-<dt><code>attached</code></dt>
+    <dt><code>attached</code></dt>
 <dd><p>A list of dynamically attached attributes (name-value pairs).</p></dd>
 
 
@@ -60,58 +60,53 @@
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-GenericClass-new"><code>GenericClass$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-GenericClass-initialize"><code>GenericClass$new()</code></a></p></li>
 <li><p><a href="#method-GenericClass-new_clone"><code>GenericClass$new_clone()</code></a></p></li>
 <li><p><a href="#method-GenericClass-clone"><code>GenericClass$clone()</code></a></p></li>
-</ul></div><p></p><hr><a id="method-GenericClass-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p></p><hr><a id="method-GenericClass-initialize"></a><div class="section">
+<h3 id="genericclass-new-"><code>GenericClass$new()</code><a class="anchor" aria-label="anchor" href="#genericclass-new-"></a></h3>
 <p>Initialization method saves an object generator for new cloning.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/GenericClass.html">GenericClass</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>object_generator <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>object_generator</code></dt>
 <dd><p>Class object generator used to create new clones, particularly for user inheritance.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed individually (ignored).</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-GenericClass-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericClass-new_clone"></a><div class="section">
+<h3 id="genericclass-new-clone-"><code>GenericClass$new_clone()</code><a class="anchor" aria-label="anchor" href="#genericclass-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericClass</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericClass-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericClass-clone"></a><div class="section">
+<h3 id="genericclass-clone-"><code>GenericClass$clone()</code><a class="anchor" aria-label="anchor" href="#genericclass-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericClass</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -121,6 +116,7 @@
 </div>
 
 </div>
+
 
     </div>
 

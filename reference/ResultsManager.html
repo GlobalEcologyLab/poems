@@ -51,7 +51,7 @@ values via generators.</p>
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericManager.html">poems::GenericManager</a></code> -&gt; <code>ResultsManager</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericManager.html">GenericManager</a></code> -&gt; <code>ResultsManager</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -67,63 +67,63 @@ values via generators.</p>
 <dd><p>A data frame of sampled parameters for each simulation/result.</p></dd>
 
 
-<dt><code>simulation_results</code></dt>
+    <dt><code>simulation_results</code></dt>
 <dd><p>An object of a class inherited from the <code><a href="SimulationResults.html">SimulationResults</a></code> class for encapsulating and dynamically generating simulation results.</p></dd>
 
 
-<dt><code>generators</code></dt>
+    <dt><code>generators</code></dt>
 <dd><p>A list of generators (<code><a href="Generator.html">Generator</a></code> or inherited class) objects for (optionally) regenerating simulation model values.</p></dd>
 
 
-<dt><code>result_attachment_functions</code></dt>
+    <dt><code>result_attachment_functions</code></dt>
 <dd><p>A list of functions for attaching intermediate values to the simulation results prior to generation.</p></dd>
 
 
-<dt><code>summary_metrics</code></dt>
+    <dt><code>summary_metrics</code></dt>
 <dd><p>An array of names for summary metrics, each of which are calculated as single values for each simulation. These should refer to list names for the summary functions.</p></dd>
 
 
-<dt><code>summary_matrices</code></dt>
+    <dt><code>summary_matrices</code></dt>
 <dd><p>An array of names for summary matrices, each of which are calculated as a single matrix row for each simulation. These should refer to list names for the summary functions.</p></dd>
 
 
-<dt><code>summary_functions</code></dt>
+    <dt><code>summary_functions</code></dt>
 <dd><p>A list of functions, result attributes, or constants for transforming individual simulation results to single summary metric values stored in the metric data frame, or to matrix rows stored in the summary matrix list.</p></dd>
 
 
-<dt><code>summary_metric_data</code></dt>
+    <dt><code>summary_metric_data</code></dt>
 <dd><p>A data frame of generated summary metrics (one row per simulation).</p></dd>
 
 
-<dt><code>summary_matrix_list</code></dt>
+    <dt><code>summary_matrix_list</code></dt>
 <dd><p>A list of generated matrices of summary results (each having one row per simulation).</p></dd>
 
 
-<dt><code>summary_matrix_weighted_averages</code></dt>
+    <dt><code>summary_matrix_weighted_averages</code></dt>
 <dd><p>A list of calculated weighted averages for each of the summary matrices (using the sample data <em>weight</em> column).</p></dd>
 
 
-<dt><code>parallel_cores</code></dt>
+    <dt><code>parallel_cores</code></dt>
 <dd><p>Number of cores for running the simulations in parallel.</p></dd>
 
 
-<dt><code>results_dir</code></dt>
+    <dt><code>results_dir</code></dt>
 <dd><p>Results directory path.</p></dd>
 
 
-<dt><code>results_ext</code></dt>
+    <dt><code>results_ext</code></dt>
 <dd><p>Result file extension (default is .RData).</p></dd>
 
 
-<dt><code>results_filename_attributes</code></dt>
+    <dt><code>results_filename_attributes</code></dt>
 <dd><p>A vector of: prefix (optional); attribute names (from the sample data frame); postfix (optional); utilized to construct results filenames.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -134,66 +134,61 @@ values via generators.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-ResultsManager-new"><code>ResultsManager$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-ResultsManager-initialize"><code>ResultsManager$new()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-generate"><code>ResultsManager$generate()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-calculate_result_attachments"><code>ResultsManager$calculate_result_attachments()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-calculate_summaries"><code>ResultsManager$calculate_summaries()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-log_generation"><code>ResultsManager$log_generation()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-calculate_summary_weighted_averages"><code>ResultsManager$calculate_summary_weighted_averages()</code></a></p></li>
 <li><p><a href="#method-ResultsManager-clone"><code>ResultsManager$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>poems::GenericClass$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href="GenericManager.html#method-get_attribute"><code>poems::GenericManager$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href="GenericManager.html#method-get_message_sample"><code>poems::GenericManager$get_message_sample()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href="GenericManager.html#method-get_results_filename"><code>poems::GenericManager$get_results_filename()</code></a></span></li>
-</ul></details></p><hr><a id="method-ResultsManager-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>GenericClass$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href="GenericManager.html#method-get_attribute"><code>GenericManager$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href="GenericManager.html#method-get_message_sample"><code>GenericManager$get_message_sample()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href="GenericManager.html#method-get_results_filename"><code>GenericManager$get_results_filename()</code></a></span></li>
+</ul></details></p><hr><a id="method-ResultsManager-initialize"></a><div class="section">
+<h3 id="resultsmanager-new-"><code>ResultsManager$new()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-new-"></a></h3>
 <p>Initialization method optionally copies attributes from a simulation (results) manager, sets any included attributes (<em>sample_data</em>, <em>simulation_results</em>, <em>generators</em>, <em>result_attachment_functions</em>, <em>summary_metrics</em>, <em>summary_functions</em>, <em>parallel_cores</em>, <em>results_dir</em>, <em>results_ext</em>, <em>results_filename_attributes</em>), and attaches other attributes individually listed.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/ResultsManager.html">ResultsManager</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>simulation_manager <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>simulation_manager</code></dt>
 <dd><p>Optional <code><a href="SimulationManager.html">SimulationManager</a></code> object (or an object inherited from the <code><a href="GenericManager.html">GenericManager</a></code> class), from which simulation attributes can be copied.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters listed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-generate"></a><div class="section">
-<h3 id="method-generate-">Method <code>generate()</code><a class="anchor" aria-label="anchor" href="#method-generate-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-generate"></a><div class="section">
+<h3 id="resultsmanager-generate-"><code>ResultsManager$generate()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-generate-"></a></h3>
 <p>Generates the summary metric data and/or matrix list via the summary functions for each simulation sample, and creates/writes a generation log.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">generate</span><span class="op">(</span>results_dir <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>results_dir</code></dt>
 <dd><p>Results directory path (must be present if not already set within manager class object).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>Generation log as a list.</p>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-calculate_result_attachments"></a><div class="section">
-<h3 id="method-calculate-result-attachments-">Method <code>calculate_result_attachments()</code><a class="anchor" aria-label="anchor" href="#method-calculate-result-attachments-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-calculate_result_attachments"></a><div class="section">
+<h3 id="resultsmanager-calculate-result-attachments-"><code>ResultsManager$calculate_result_attachments()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-calculate-result-attachments-"></a></h3>
 <p>Calculates and attaches intermediate values to the sample result model (via the result attachment functions).</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">calculate_result_attachments</span><span class="op">(</span><span class="va">simulation_results</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>simulation_results</code></dt>
 <dd><p>The sample simulation results, an object of a class inherited from <code><a href="SimulationResults.html">SimulationResults</a></code>, to which the intermediate results are attached.</p></dd>
@@ -202,58 +197,55 @@ values via generators.</p>
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-calculate_summaries"></a><div class="section">
-<h3 id="method-calculate-summaries-">Method <code>calculate_summaries()</code><a class="anchor" aria-label="anchor" href="#method-calculate-summaries-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-calculate_summaries"></a><div class="section">
+<h3 id="resultsmanager-calculate-summaries-"><code>ResultsManager$calculate_summaries()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-calculate-summaries-"></a></h3>
 <p>Calculates the summary metrics and/or matrices for the results of a sample simulation (via the summary functions).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">calculate_summaries</span><span class="op">(</span><span class="va">simulation_results</span>, <span class="va">sample_index</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>simulation_results</code></dt>
 <dd><p>The sample simulation results, an object of a class inherited from <code><a href="SimulationResults.html">SimulationResults</a></code>.</p></dd>
 
-
-<dt><code>sample_index</code></dt>
+      <dt><code>sample_index</code></dt>
 <dd><p>Index of sample from data frame.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>Generation log entry as a (nested) list, including generated summary metric data and (optionally) matrices.</p>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-log_generation"></a><div class="section">
-<h3 id="method-log-generation-">Method <code>log_generation()</code><a class="anchor" aria-label="anchor" href="#method-log-generation-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-log_generation"></a><div class="section">
+<h3 id="resultsmanager-log-generation-"><code>ResultsManager$log_generation()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-log-generation-"></a></h3>
 <p>Summarizes the log generated within the generate method and writes it to a text file in the results directory.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">log_generation</span><span class="op">(</span><span class="va">generation_log</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>generation_log</code></dt>
 <dd><p>Nested list of log entries generated via the generate method.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>Extended generation log as a nested with added summary and failure/warning indices.</p>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-calculate_summary_weighted_averages"></a><div class="section">
-<h3 id="method-calculate-summary-weighted-averages-">Method <code>calculate_summary_weighted_averages()</code><a class="anchor" aria-label="anchor" href="#method-calculate-summary-weighted-averages-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-calculate_summary_weighted_averages"></a><div class="section">
+<h3 id="resultsmanager-calculate-summary-weighted-averages-"><code>ResultsManager$calculate_summary_weighted_averages()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-calculate-summary-weighted-averages-"></a></h3>
 <p>Calculates the weighted averages for each of the summary matrices (providing the sample data has a <em>weight</em> column).</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">calculate_summary_weighted_averages</span><span class="op">(</span>na_replacements <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>na_replacements</code></dt>
 <dd><p>List of values or functions (form: <code>modified_matrix &lt;- function(matrix)</code>) for dealing with NA values in each summary matrix (default NULL will ignore NAs).</p></dd>
@@ -262,14 +254,14 @@ values via generators.</p>
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-ResultsManager-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ResultsManager-clone"></a><div class="section">
+<h3 id="resultsmanager-clone-"><code>ResultsManager$clone()</code><a class="anchor" aria-label="anchor" href="#resultsmanager-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ResultsManager</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -279,6 +271,7 @@ values via generators.</p>
 </div>
 
 </div>
+
 
     </div>
 

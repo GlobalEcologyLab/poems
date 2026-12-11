@@ -60,7 +60,7 @@
                         <h4 data-toc-skip class="author">Global ChEC
 Lab</h4>
             
-            <h4 data-toc-skip class="date">2025-05-07</h4>
+            <h4 data-toc-skip class="date">2026-12-11</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/main/vignettes/thylacine_example.Rmd" class="external-link"><code>vignettes/thylacine_example.Rmd</code></a></small>
       <div class="d-none name"><code>thylacine_example.Rmd</code></div>
@@ -211,15 +211,16 @@ plot of chunk unnamed-chunk-4
 <span><span class="op">)</span></span>
 <span><span class="va">ibra_indices</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span> <span class="co"># examine</span></span>
 <span><span class="co">#&gt; [[1]]</span></span>
-<span><span class="co">#&gt;  [1]  13  14  15  25  26  27  28  29  30  31  44  45  46  47  48  50  52  53  54</span></span>
-<span><span class="co">#&gt; [20]  55  71  72  73  74  75  76  77  78  79  85  86  87 105 106 107 108 109 110</span></span>
-<span><span class="co">#&gt; [39] 124 143 161 197 198 233 234 270</span></span>
+<span><span class="co">#&gt;  [1]  13  14  15  25  26  27  28  29  30  31  44  45  46  47  48  50  52</span></span>
+<span><span class="co">#&gt; [18]  53  54  55  71  72  73  74  75  76  77  78  79  85  86  87 105 106</span></span>
+<span><span class="co">#&gt; [35] 107 108 109 110 124 143 161 197 198 233 234 270</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; [[2]]</span></span>
-<span><span class="co">#&gt;  [1]  49  51  80  81  82  83  84 111 112 113 114 115 116 117 118 119 120 121 122</span></span>
-<span><span class="co">#&gt; [20] 123 148 149 150 151 152 153 154 155 156 157 158 159 160 187 188 189 190 191</span></span>
-<span><span class="co">#&gt; [39] 192 193 194 195 196 225 226 227 228 229 230 231 232 261 262 263 264 265 266</span></span>
-<span><span class="co">#&gt; [58] 267 268 269 296 297 298 299 300 301 302 303 304 305 332 333 334 335 336 337</span></span>
+<span><span class="co">#&gt;  [1]  49  51  80  81  82  83  84 111 112 113 114 115 116 117 118 119 120</span></span>
+<span><span class="co">#&gt; [18] 121 122 123 148 149 150 151 152 153 154 155 156 157 158 159 160 187</span></span>
+<span><span class="co">#&gt; [35] 188 189 190 191 192 193 194 195 196 225 226 227 228 229 230 231 232</span></span>
+<span><span class="co">#&gt; [52] 261 262 263 264 265 266 267 268 269 296 297 298 299 300 301 302 303</span></span>
+<span><span class="co">#&gt; [69] 304 305 332 333 334 335 336 337</span></span>
 <span><span class="va">ibra_cells</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">ibra_indices</span>, <span class="va">length</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ibra_cells</span> <span class="co"># examine</span></span>
 <span><span class="co">#&gt; [1]  46  76  40 147 188  72  93  86  47</span></span></code></pre></div>
@@ -779,13 +780,20 @@ ranges derived from Bulte et al. (2003), and via model trial runs.</p>
 <span><span class="co">#&gt; 4   2733     0.042  0.87     0.25          23.5       0.057       0.63</span></span>
 <span><span class="co">#&gt; 5   3048     0.040  0.64     0.19          46.4       0.074       0.74</span></span>
 <span><span class="co">#&gt; 6   3250     0.031  0.76     0.21          38.5       0.081       0.99</span></span>
-<span><span class="co">#&gt;   harvest_w harvest_E0 harvest_q harvest_v1 harvest_v2 dispersal_p dispersal_b</span></span>
-<span><span class="co">#&gt; 1       3.3         30    0.0025      0.020      0.555        0.59         5.5</span></span>
-<span><span class="co">#&gt; 2       2.9         23    0.0009      0.017      0.534        0.33         5.1</span></span>
-<span><span class="co">#&gt; 3       3.8         29    0.0023      0.019      0.406        0.68         8.1</span></span>
-<span><span class="co">#&gt; 4       4.0         26    0.0008      0.017      0.510        0.54         4.8</span></span>
-<span><span class="co">#&gt; 5       3.1         21    0.0049      0.019      0.444        0.54         5.0</span></span>
-<span><span class="co">#&gt; 6       2.9         24    0.0021      0.016      0.463        0.57         6.7</span></span>
+<span><span class="co">#&gt;   harvest_w harvest_E0 harvest_q harvest_v1 harvest_v2 dispersal_p</span></span>
+<span><span class="co">#&gt; 1       3.3         30    0.0025      0.020      0.555        0.59</span></span>
+<span><span class="co">#&gt; 2       2.9         23    0.0009      0.017      0.534        0.33</span></span>
+<span><span class="co">#&gt; 3       3.8         29    0.0023      0.019      0.406        0.68</span></span>
+<span><span class="co">#&gt; 4       4.0         26    0.0008      0.017      0.510        0.54</span></span>
+<span><span class="co">#&gt; 5       3.1         21    0.0049      0.019      0.444        0.54</span></span>
+<span><span class="co">#&gt; 6       2.9         24    0.0021      0.016      0.463        0.57</span></span>
+<span><span class="co">#&gt;   dispersal_b</span></span>
+<span><span class="co">#&gt; 1         5.5</span></span>
+<span><span class="co">#&gt; 2         5.1</span></span>
+<span><span class="co">#&gt; 3         8.1</span></span>
+<span><span class="co">#&gt; 4         4.8</span></span>
+<span><span class="co">#&gt; 5         5.0</span></span>
+<span><span class="co">#&gt; 6         6.7</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">sample_data</span><span class="op">)</span> <span class="co"># dimensions</span></span>
 <span><span class="co">#&gt; [1] 20000    14</span></span></code></pre></div>
 </div>
@@ -814,23 +822,19 @@ validation).</p>
 <span>  <span class="va">sim_manager</span><span class="op">$</span><span class="va">sample_data</span> <span class="op">&lt;-</span> <span class="va">sample_data</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="op">]</span></span>
 <span><span class="op">}</span></span>
 <span><span class="va">run_output</span> <span class="op">&lt;-</span> <span class="va">sim_manager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! Can't fork the R session in Positron.</span></span>
+<span><span class="co">#&gt; Use a backend that starts fresh R processes instead: PSOCK clusters,</span></span>
+<span><span class="co">#&gt; `future::multisession()`, mirai, or `purrr::in_parallel()`.</span></span>
 <span><span class="va">run_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "2 of 2 sample models ran and saved results successfully"</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! object 'run_output' not found</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="va">OUTPUT_DIR</span>, <span class="st">"*.RData"</span><span class="op">)</span> <span class="co"># includes 2 result files</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;  [1] "multipliers_1.RData"     "multipliers_10.RData"   </span></span>
-<span><span class="co">#&gt;  [3] "multipliers_2.RData"     "multipliers_3.RData"    </span></span>
-<span><span class="co">#&gt;  [5] "multipliers_4.RData"     "multipliers_5.RData"    </span></span>
-<span><span class="co">#&gt;  [7] "multipliers_6.RData"     "multipliers_7.RData"    </span></span>
-<span><span class="co">#&gt;  [9] "multipliers_8.RData"     "multipliers_9.RData"    </span></span>
-<span><span class="co">#&gt; [11] "sample_1_results.RData"  "sample_10_results.RData"</span></span>
-<span><span class="co">#&gt; [13] "sample_2_results.RData"  "sample_3_results.RData" </span></span>
-<span><span class="co">#&gt; [15] "sample_4_results.RData"  "sample_5_results.RData" </span></span>
-<span><span class="co">#&gt; [17] "sample_6_results.RData"  "sample_7_results.RData" </span></span>
-<span><span class="co">#&gt; [19] "sample_8_results.RData"  "sample_9_results.RData"</span></span>
+<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="va">OUTPUT_DIR</span>, <span class="st">"*.txt"</span><span class="op">)</span> <span class="co"># plus simulation log</span></span>
-<span><span class="co">#&gt; [1] "generation_log.txt" "simulation_log.txt"</span></span></code></pre></div>
+<span><span class="co">#&gt; character(0)</span></span></code></pre></div>
 <p>Note that the output directory contains a R-data result files for
 each sample simulation and a simulation log file.</p>
 </div>
@@ -877,7 +881,7 @@ time is directly available from the results object.</p>
 <span>  trend_interval <span class="op">=</span> <span class="op">(</span><span class="fl">1888</span><span class="op">:</span><span class="fl">1894</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1887</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">ibra_bounty_clone</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">abundance_trend</span> <span class="co"># 1888-1894 total bounty slope</span></span>
-<span><span class="co">#&gt; [1] -4</span></span>
+<span><span class="co">#&gt; [1] -2.833333</span></span>
 <span><span class="va">ibra_abundance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span></span>
 <span>  <span class="va">p_results</span><span class="op">$</span><span class="fu">get_attribute</span><span class="op">(</span><span class="st">"ibra_indices"</span><span class="op">)</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">indices</span><span class="op">)</span> <span class="op">{</span></span>
@@ -886,9 +890,9 @@ time is directly available from the results object.</p>
 <span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">80</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ibra_abundance_clone</span> <span class="op">&lt;-</span> <span class="va">p_results</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span>results <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>abundance <span class="op">=</span> <span class="va">ibra_abundance</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">(</span><span class="fl">1888</span><span class="op">:</span><span class="fl">1967</span><span class="op">)</span><span class="op">[</span><span class="va">ibra_abundance_clone</span><span class="op">$</span><span class="va">extirpation</span><span class="op">]</span> <span class="co"># IBRA extirpation</span></span>
-<span><span class="co">#&gt; [1] 1934 1935 1931 1942 1944 1941 1938 1943 1940</span></span>
+<span><span class="co">#&gt; [1] 1926 1919 1935 1934 1938 1934 1937 1938 1933</span></span>
 <span><span class="op">(</span><span class="fl">1888</span><span class="op">:</span><span class="fl">1967</span><span class="op">)</span><span class="op">[</span><span class="va">p_results</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">extirpation</span><span class="op">]</span> <span class="co"># total extinction</span></span>
-<span><span class="co">#&gt; [1] 1944</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1938</span></span></code></pre></div>
 </div>
 <div class="section level5">
 <h5 id="generating-summary-metrics-and-matrices">Generating summary metrics and matrices<a class="anchor" aria-label="anchor" href="#generating-summary-metrics-and-matrices"></a>
@@ -1024,39 +1028,23 @@ prior to our validation and ensemble selection (in step 6).</p>
 <span></span>
 <span><span class="co"># Generate the summary metrics and matrices</span></span>
 <span><span class="va">gen_output</span> <span class="op">&lt;-</span> <span class="va">results_manager</span><span class="op">$</span><span class="fu">generate</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! Could not find (first) results file /var/folders/xr/33gp0wsn1896y8467251h62h0000gn/T//RtmpZRmbKR/sample_1_results.RData. Ensure results_filename_attributes is set to match the filename pattern</span></span>
 <span><span class="va">gen_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "2 of 2 summary metrics/matrices generated from sample results successfully"</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! object 'gen_output' not found</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="va">OUTPUT_DIR</span>, <span class="st">"*.txt"</span><span class="op">)</span> <span class="co"># plus generation log</span></span>
-<span><span class="co">#&gt; [1] "generation_log.txt" "simulation_log.txt"</span></span>
+<span><span class="co">#&gt; character(0)</span></span>
 <span><span class="va">summary_metric_data</span> <span class="op">&lt;-</span> <span class="va">results_manager</span><span class="op">$</span><span class="va">summary_metric_data</span></span>
 <span><span class="va">summary_matrix_list</span> <span class="op">&lt;-</span> <span class="va">results_manager</span><span class="op">$</span><span class="va">summary_matrix_list</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">summary_metric_data</span><span class="op">)</span> <span class="co"># examine</span></span>
-<span><span class="co">#&gt;   index bounty_slope_error ibra_extirpation_error total_extinction</span></span>
-<span><span class="co">#&gt; 1     1          10.772639               27.30842               NA</span></span>
-<span><span class="co">#&gt; 2     2           9.627893               31.34884               NA</span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">summary_matrix_list</span>, <span class="va">dim</span><span class="op">)</span> <span class="co"># dimensions</span></span>
-<span><span class="co">#&gt; $extirpation</span></span>
-<span><span class="co">#&gt; [1]   2 795</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $total_bounty</span></span>
-<span><span class="co">#&gt; [1]  2 80</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $ibra_bounty</span></span>
-<span><span class="co">#&gt; [1] 2 9</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $bounty_slope</span></span>
-<span><span class="co">#&gt; [1] 2 3</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $ibra_extirpation</span></span>
-<span><span class="co">#&gt; [1] 2 9</span></span>
+<span><span class="co">#&gt; list()</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">summary_matrix_list</span><span class="op">$</span><span class="va">bounty_slope</span><span class="op">)</span> <span class="co"># examine</span></span>
-<span><span class="co">#&gt;           [,1] [,2]      [,3]</span></span>
-<span><span class="co">#&gt; [1,]  1.833333  -10 -4.583333</span></span>
-<span><span class="co">#&gt; [2,] -1.000000   -3 -2.619048</span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">summary_matrix_list</span><span class="op">$</span><span class="va">ibra_extirpation</span><span class="op">)</span> <span class="co"># examine</span></span>
-<span><span class="co">#&gt;      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9]</span></span>
-<span><span class="co">#&gt; [1,] 1944 1947 1954 1955   NA 1964 1961   NA 1965</span></span>
-<span><span class="co">#&gt; [2,] 1954 1946 1964 1964   NA   NA   NA   NA   NA</span></span></code></pre></div>
+<span><span class="co">#&gt; NULL</span></span></code></pre></div>
 <p>Note that the summary matrix list collates the specified result for
 each simulation on a single row of each matrix. Thus the columns in the
 extirpation matrix represent the extirpation time for each population
@@ -1094,9 +1082,8 @@ for our full metrics set.</p>
 <span>    <span class="va">bounty_slope_error2</span></span>
 <span>  <span class="op">)</span> <span class="co"># examine</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;      bounty_slope_error bounty_slope_error2</span></span>
-<span><span class="co">#&gt; [1,]          10.772639           10.772639</span></span>
-<span><span class="co">#&gt; [2,]           9.627893            9.627893</span></span>
+<span><span class="co">#&gt; Error in `base::rowMeans()`:</span></span>
+<span><span class="co">#&gt; ! 'x' must be an array of at least two dimensions</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span> <span class="co"># Calculate RMSE for IBRA extirpation</span></span>
 <span>  <span class="va">ibra_extirpation</span> <span class="op">&lt;-</span> <span class="va">summary_matrix_list</span><span class="op">$</span><span class="va">ibra_extirpation</span></span>
 <span>  <span class="va">ibra_extirpation</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">ibra_extirpation</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">1968</span></span>
@@ -1111,9 +1098,8 @@ for our full metrics set.</p>
 <span>    <span class="va">ibra_extirpation_error2</span></span>
 <span>  <span class="op">)</span> <span class="co"># examine</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;      ibra_extirpation_error ibra_extirpation_error2</span></span>
-<span><span class="co">#&gt; [1,]               27.30842                27.30842</span></span>
-<span><span class="co">#&gt; [2,]               31.34884                31.34884</span></span>
+<span><span class="co">#&gt; Error in `base::rowMeans()`:</span></span>
+<span><span class="co">#&gt; ! 'x' must be an array of at least two dimensions</span></span>
 <span></span>
 <span><span class="co"># Load full example metrics</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1474,22 +1460,17 @@ results managers.</p>
 <span><span class="op">}</span></span>
 <span><span class="va">sim_manager</span><span class="op">$</span><span class="va">results_filename_attributes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sample"</span>, <span class="st">"rerun"</span><span class="op">)</span></span>
 <span><span class="va">run_output</span> <span class="op">&lt;-</span> <span class="va">sim_manager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! Can't fork the R session in Positron.</span></span>
+<span><span class="co">#&gt; Use a backend that starts fresh R processes instead: PSOCK clusters,</span></span>
+<span><span class="co">#&gt; `future::multisession()`, mirai, or `purrr::in_parallel()`.</span></span>
 <span><span class="va">run_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "2 of 2 sample models ran and saved results successfully"</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! object 'run_output' not found</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="va">OUTPUT_DIR</span>, <span class="st">"*.RData"</span><span class="op">)</span> <span class="co"># includes 2 new result files</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;  [1] "multipliers_1.RData"             "multipliers_10.RData"           </span></span>
-<span><span class="co">#&gt;  [3] "multipliers_2.RData"             "multipliers_3.RData"            </span></span>
-<span><span class="co">#&gt;  [5] "multipliers_4.RData"             "multipliers_5.RData"            </span></span>
-<span><span class="co">#&gt;  [7] "multipliers_6.RData"             "multipliers_7.RData"            </span></span>
-<span><span class="co">#&gt;  [9] "multipliers_8.RData"             "multipliers_9.RData"            </span></span>
-<span><span class="co">#&gt; [11] "sample_1_results.RData"          "sample_10_results.RData"        </span></span>
-<span><span class="co">#&gt; [13] "sample_2_results.RData"          "sample_3_results.RData"         </span></span>
-<span><span class="co">#&gt; [15] "sample_4_results.RData"          "sample_5_results.RData"         </span></span>
-<span><span class="co">#&gt; [17] "sample_6_results.RData"          "sample_7_results.RData"         </span></span>
-<span><span class="co">#&gt; [19] "sample_8_results.RData"          "sample_9_results.RData"         </span></span>
-<span><span class="co">#&gt; [21] "sample_93_rerun_1_results.RData" "sample_93_rerun_2_results.RData"</span></span>
+<span><span class="co">#&gt; character(0)</span></span>
 <span></span>
 <span><span class="co"># Collate summary metrics for re-runs</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1500,14 +1481,15 @@ results managers.</p>
 <span><span class="va">results_manager</span><span class="op">$</span><span class="va">summary_matrices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bounty_slope"</span>, <span class="st">"ibra_extirpation"</span><span class="op">)</span></span>
 <span><span class="va">results_manager</span><span class="op">$</span><span class="va">results_filename_attributes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sample"</span>, <span class="st">"rerun"</span><span class="op">)</span></span>
 <span><span class="va">gen_output</span> <span class="op">&lt;-</span> <span class="va">results_manager</span><span class="op">$</span><span class="fu">generate</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! Could not find (first) results file /var/folders/xr/33gp0wsn1896y8467251h62h0000gn/T//RtmpZRmbKR/sample_93_rerun_1_results.RData. Ensure results_filename_attributes is set to match the filename pattern</span></span>
 <span><span class="va">gen_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "2 of 2 summary metrics/matrices generated from sample results successfully"</span></span>
+<span><span class="co">#&gt; Error:</span></span>
+<span><span class="co">#&gt; ! object 'gen_output' not found</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">results_manager</span><span class="op">$</span><span class="va">summary_metric_data</span> <span class="co"># examine demo</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt;   index bounty_slope_error ibra_extirpation_error total_extinction</span></span>
-<span><span class="co">#&gt; 1     1           10.29672               4.123106             1937</span></span>
-<span><span class="co">#&gt; 2     2           10.68613               5.852350             1932</span></span>
+<span><span class="co">#&gt; NULL</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="va">DEMONSTRATION</span><span class="op">)</span> <span class="op">{</span> <span class="co"># load full example metrics and (some) matrices</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">thylacine_example_metrics_rerun</span><span class="op">)</span></span>
 <span>  <span class="va">summary_metric_data_rerun</span> <span class="op">&lt;-</span> <span class="va">thylacine_example_metrics_rerun</span></span>

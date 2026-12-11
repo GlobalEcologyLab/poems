@@ -18,7 +18,7 @@
 
 ### Public methods
 
-- [`GenericClass$new()`](#method-GenericClass-new)
+- [`GenericClass$new()`](#method-GenericClass-initialize)
 
 - [`GenericClass$new_clone()`](#method-GenericClass-new_clone)
 
@@ -26,7 +26,7 @@
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `GenericClass$new()`
 
 Initialization method saves an object generator for new cloning.
 
@@ -47,7 +47,7 @@ Initialization method saves an object generator for new cloning.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `GenericClass$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -69,7 +69,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `GenericClass$clone()`
 
 The objects of this class are cloneable with this method.
 

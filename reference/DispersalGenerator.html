@@ -84,7 +84,7 @@ landscape. When this landscape includes temporal changes, the generated
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code><a href="Generator.html">poems::Generator</a></code> -&gt; <code>DispersalGenerator</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code><a href="Generator.html">Generator</a></code> -&gt; <code>DispersalGenerator</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -100,92 +100,92 @@ landscape. When this landscape includes temporal changes, the generated
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>description</code></dt>
+    <dt><code>description</code></dt>
 <dd><p>A brief description of what the generator generates.</p></dd>
 
 
-<dt><code>inputs</code></dt>
+    <dt><code>inputs</code></dt>
 <dd><p>An array of input attribute names for the generator.</p></dd>
 
 
-<dt><code>outputs</code></dt>
+    <dt><code>outputs</code></dt>
 <dd><p>An array of output attribute names for the generator.</p></dd>
 
 
-<dt><code>file_templates</code></dt>
+    <dt><code>file_templates</code></dt>
 <dd><p>A nested list of file template attributes.</p></dd>
 
 
-<dt><code>function_templates</code></dt>
+    <dt><code>function_templates</code></dt>
 <dd><p>A nested list of function template attributes.</p></dd>
 
 
-<dt><code>distribution_templates</code></dt>
+    <dt><code>distribution_templates</code></dt>
 <dd><p>A list of distribution template attributes.</p></dd>
 
 
-<dt><code>uses_correlations</code></dt>
+    <dt><code>uses_correlations</code></dt>
 <dd><p>A boolean to indicate that a <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object is used for generating correlated random deviates.</p></dd>
 
 
-<dt><code>spatial_correlation</code></dt>
+    <dt><code>spatial_correlation</code></dt>
 <dd><p>A <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object for generating correlated random deviates.</p></dd>
 
 
-<dt><code>temporal_correlation</code></dt>
+    <dt><code>temporal_correlation</code></dt>
 <dd><p>Absolute correlation coefficient between simulation time steps for all grid cells (0-1; default = 1).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>decimals</code></dt>
+    <dt><code>decimals</code></dt>
 <dd><p>Number of decimal places applied to generated data outputs (default: NULL = no rounding).</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for generated (time-series) data outputs.</p></dd>
 
 
-<dt><code>template_attached</code></dt>
+    <dt><code>template_attached</code></dt>
 <dd><p>A list of template-nested dynamically attached model attributes that are maintained via shallow or <em>new</em> cloning.</p></dd>
 
 
-<dt><code>dispersal_friction</code></dt>
+    <dt><code>dispersal_friction</code></dt>
 <dd><p>A <code><a href="DispersalFriction.html">DispersalFriction</a></code> (or inherited class) object for dispersal distance multiplier data.</p></dd>
 
 
-<dt><code>distance_classes</code></dt>
+    <dt><code>distance_classes</code></dt>
 <dd><p>Vector of distance interval boundaries for calculating discrete dispersal rates.</p></dd>
 
 
-<dt><code>max_distance_classes</code></dt>
+    <dt><code>max_distance_classes</code></dt>
 <dd><p>The maximum number of distance classes when they are calculated automatically via the maximum distance (default: 1000).</p></dd>
 
 
-<dt><code>distance_scale</code></dt>
+    <dt><code>distance_scale</code></dt>
 <dd><p>Scale of distance values in meters (default = 1). Usage: set to 1 for values in meters, or to 1000 for values in kilometers.</p></dd>
 
 
-<dt><code>distance_data</code></dt>
+    <dt><code>distance_data</code></dt>
 <dd><p>Data frame of distance classes including indices for the construction of compact matrices (columns: target_pop, source_pop, compact_row, distance_class).</p></dd>
 
 
-<dt><code>dispersal_function_data</code></dt>
+    <dt><code>dispersal_function_data</code></dt>
 <dd><p>Data frame of discrete dispersal function
 values. Optional first column may provide distance intervals (non-inclusive lower bounds).</p></dd>
 
 
-<dt><code>dispersal_proportion</code></dt>
+    <dt><code>dispersal_proportion</code></dt>
 <dd><p>Dispersal function:
 <em>p*exp(-distance/b)</em> <em>p</em> parameter. Represents the proportion
 and limit of dispersers between model cells. This represents a maximum
@@ -194,43 +194,43 @@ density and carrying capacity may limit the actual proportion of
 dispersers.</p></dd>
 
 
-<dt><code>dispersal_breadth</code></dt>
+    <dt><code>dispersal_breadth</code></dt>
 <dd><p>Dispersal function: <em>p*exp(-distance/b)</em> <em>b</em> parameter. Represents the breadth of the dispersal between model cells. Typically estimated via average migration distance.</p></dd>
 
 
-<dt><code>dispersal_max_distance</code></dt>
+    <dt><code>dispersal_max_distance</code></dt>
 <dd><p>Dispersal maximum distance or range (<em>r</em>) parameter limits the use of the dispersal function: <em>p*exp(-distance/b)</em>. The function is utilized when <em>distance &lt;= r</em> otherwise the dispersal rate is set to zero.</p></dd>
 
 
-<dt><code>dispersal_index</code></dt>
+    <dt><code>dispersal_index</code></dt>
 <dd><p>Sampled index for the dispersal function data frame (to look-up dispersal function parameters).</p></dd>
 
 
-<dt><code>dispersal_matrix</code></dt>
+    <dt><code>dispersal_matrix</code></dt>
 <dd><p>Dispersal matrix calculated via dispersal function.</p></dd>
 
 
-<dt><code>dispersal_data</code></dt>
+    <dt><code>dispersal_data</code></dt>
 <dd><p>Data frame of non-zero dispersal rates including indices for the construction of compact matrices (columns: target_pop, source_pop, emigrant_row, immigrant_row, dispersal_rate).</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>generative_template</code></dt>
+    <dt><code>generative_template</code></dt>
 <dd><p>A nested <code><a href="DispersalTemplate.html">DispersalTemplate</a></code> (or inherited class) object for model attributes that are maintained via shallow or <em>new</em> cloning.</p></dd>
 
 
-<dt><code>generative_requirements</code></dt>
+    <dt><code>generative_requirements</code></dt>
 <dd><p>A list of attribute names and the template setting (<em>"file"</em>, <em>"function"</em>, or <em>"default"</em>) that is required to generate their values.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -241,30 +241,30 @@ dispersers.</p></dd>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-DispersalGenerator-new"><code>DispersalGenerator$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-DispersalGenerator-initialize"><code>DispersalGenerator$new()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-generative_requirements_satisfied"><code>DispersalGenerator$generative_requirements_satisfied()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-set_distance_classes"><code>DispersalGenerator$set_distance_classes()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-calculate_distance_matrix"><code>DispersalGenerator$calculate_distance_matrix()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-calculate_distance_data"><code>DispersalGenerator$calculate_distance_data()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-calculate_dispersals"><code>DispersalGenerator$calculate_dispersals()</code></a></p></li>
 <li><p><a href="#method-DispersalGenerator-clone"><code>DispersalGenerator$clone()</code></a></p></li>
-</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href="GenericModel.html#method-get_attribute_names"><code>poems::GenericModel$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href="GenericModel.html#method-set_attributes"><code>poems::GenericModel$set_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_distribution_template"><a href="Generator.html#method-add_distribution_template"><code>poems::Generator$add_distribution_template()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_file_template"><a href="Generator.html#method-add_file_template"><code>poems::Generator$add_file_template()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_function_template"><a href="Generator.html#method-add_function_template"><code>poems::Generator$add_function_template()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_generative_requirements"><a href="Generator.html#method-add_generative_requirements"><code>poems::Generator$add_generative_requirements()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="generate"><a href="Generator.html#method-generate"><code>poems::Generator$generate()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="get_attributes"><a href="Generator.html#method-get_attributes"><code>poems::Generator$get_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="new_clone"><a href="Generator.html#method-new_clone"><code>poems::Generator$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="read_file"><a href="Generator.html#method-read_file"><code>poems::Generator$read_file()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="run_function"><a href="Generator.html#method-run_function"><code>poems::Generator$run_function()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="sample_distribution"><a href="Generator.html#method-sample_distribution"><code>poems::Generator$sample_distribution()</code></a></span></li>
-</ul></details></p><hr><a id="method-DispersalGenerator-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href="GenericModel.html#method-get_attribute_names"><code>GenericModel$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href="GenericModel.html#method-set_attributes"><code>GenericModel$set_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_distribution_template"><a href="Generator.html#method-add_distribution_template"><code>Generator$add_distribution_template()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_file_template"><a href="Generator.html#method-add_file_template"><code>Generator$add_file_template()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_function_template"><a href="Generator.html#method-add_function_template"><code>Generator$add_function_template()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="add_generative_requirements"><a href="Generator.html#method-add_generative_requirements"><code>Generator$add_generative_requirements()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="generate"><a href="Generator.html#method-generate"><code>Generator$generate()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="get_attributes"><a href="Generator.html#method-get_attributes"><code>Generator$get_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="new_clone"><a href="Generator.html#method-new_clone"><code>Generator$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="read_file"><a href="Generator.html#method-read_file"><code>Generator$read_file()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="run_function"><a href="Generator.html#method-run_function"><code>Generator$run_function()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="Generator" data-id="sample_distribution"><a href="Generator.html#method-sample_distribution"><code>Generator$sample_distribution()</code></a></span></li>
+</ul></details></p><hr><a id="method-DispersalGenerator-initialize"></a><div class="section">
+<h3 id="dispersalgenerator-new-"><code>DispersalGenerator$new()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-new-"></a></h3>
 <p>Initialization method sets the generative template and requirements, optionally the dispersal friction object, as well as any attributes passed via a <em>params</em> list or individually.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/DispersalGenerator.html">DispersalGenerator</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
@@ -274,47 +274,43 @@ dispersers.</p></dd>
 <span>  attribute_aliases <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>generative_template</code></dt>
 <dd><p>Optional nested object for generative attributes that need to be maintained when a new clone object is generated for a sample simulation (usually a ).</p></dd>
 
-
-<dt><code>generative_requirements</code></dt>
+      <dt><code>generative_requirements</code></dt>
 <dd><p>Optional list of attribute names and the template setting (<em>"file"</em> or <em>"function"</em>) that is required to generate their values (otherwise default functionality is used).</p></dd>
 
-
-<dt><code>dispersal_friction</code></dt>
+      <dt><code>dispersal_friction</code></dt>
 <dd><p>Optional <code><a href="DispersalFriction.html">DispersalFriction</a></code> (or inherited class) object for dispersal distance multiplier data.</p></dd>
 
-
-<dt><code>attribute_aliases</code></dt>
+      <dt><code>attribute_aliases</code></dt>
 <dd><p>Optional list of extra alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-generative_requirements_satisfied"></a><div class="section">
-<h3 id="method-generative-requirements-satisfied-">Method <code>generative_requirements_satisfied()</code><a class="anchor" aria-label="anchor" href="#method-generative-requirements-satisfied-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-generative_requirements_satisfied"></a><div class="section">
+<h3 id="dispersalgenerator-generative-requirements-satisfied-"><code>DispersalGenerator$generative_requirements_satisfied()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-generative-requirements-satisfied-"></a></h3>
 <p>Returns a boolean to indicate that all the default, file and/or function template settings that are required for attribute generation are present.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">generative_requirements_satisfied</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>Boolean to indicate that the required settings for attribute generation are present.</p>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-set_distance_classes"></a><div class="section">
-<h3 id="method-set-distance-classes-">Method <code>set_distance_classes()</code><a class="anchor" aria-label="anchor" href="#method-set-distance-classes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-set_distance_classes"></a><div class="section">
+<h3 id="dispersalgenerator-set-distance-classes-"><code>DispersalGenerator$set_distance_classes()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-set-distance-classes-"></a></h3>
 <p>Sets the distance classes to a sequence of values from minimum to maximum in steps of interval size.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">set_distance_classes</span><span class="op">(</span></span>
@@ -322,93 +318,86 @@ dispersers.</p></dd>
 <span>  maximum <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  interval <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>minimum</code></dt>
 <dd><p>Minimum or first distance class sequence value (default = 1).</p></dd>
 
-
-<dt><code>maximum</code></dt>
+      <dt><code>maximum</code></dt>
 <dd><p>Maximum or last distance class value (default = 10).</p></dd>
 
-
-<dt><code>interval</code></dt>
+      <dt><code>interval</code></dt>
 <dd><p>Interval or distance class sequence step size  (default = 1).</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-calculate_distance_matrix"></a><div class="section">
-<h3 id="method-calculate-distance-matrix-">Method <code>calculate_distance_matrix()</code><a class="anchor" aria-label="anchor" href="#method-calculate-distance-matrix-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-calculate_distance_matrix"></a><div class="section">
+<h3 id="dispersalgenerator-calculate-distance-matrix-"><code>DispersalGenerator$calculate_distance_matrix()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-calculate-distance-matrix-"></a></h3>
 <p>Returns a matrix with the calculated distance (in meters by default) between each pair of region cells.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">calculate_distance_matrix</span><span class="op">(</span>use_longlat <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>use_longlat</code></dt>
 <dd><p>Optional boolean indicating use of (WGS84) coordinates in longitude (degrees West) and latitude (degrees North).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>Matrix with distances between region cells.</p>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-calculate_distance_data"></a><div class="section">
-<h3 id="method-calculate-distance-data-">Method <code>calculate_distance_data()</code><a class="anchor" aria-label="anchor" href="#method-calculate-distance-data-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-calculate_distance_data"></a><div class="section">
+<h3 id="dispersalgenerator-calculate-distance-data-"><code>DispersalGenerator$calculate_distance_data()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-calculate-distance-data-"></a></h3>
 <p>Calculates the distance class for within-range populations using the set/provided distance classes. Also calculates indices for constructing compact matrices.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">calculate_distance_data</span><span class="op">(</span>distance_matrix <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>distance_matrix</code></dt>
 <dd><p>Optional pre-calculated matrix with distances between population cells (population rows by population columns).</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-calculate_dispersals"></a><div class="section">
-<h3 id="method-calculate-dispersals-">Method <code>calculate_dispersals()</code><a class="anchor" aria-label="anchor" href="#method-calculate-dispersals-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-calculate_dispersals"></a><div class="section">
+<h3 id="dispersalgenerator-calculate-dispersals-"><code>DispersalGenerator$calculate_dispersals()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-calculate-dispersals-"></a></h3>
 <p>Calculates, using the conditional dispersal limiting function for a simulation sample, a dispersal matrix, or a list of data frames of non-zero dispersal rates and indices for constructing a compact dispersal matrix (default), and optional changing rates over time (via <code><a href="DispersalFriction.html">DispersalFriction</a></code> object).</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">calculate_dispersals</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>type</code></dt>
 <dd><p>Optional type selector (<em>"data"</em> or <em>"matrix"</em>) to determine whether to calculate a dispersal matrix or data frame (default).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>Returns character string message when calculation prerequisites are not met (for simulation logging).</p>
 </div>
 
-</div><p></p><hr><a id="method-DispersalGenerator-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-DispersalGenerator-clone"></a><div class="section">
+<h3 id="dispersalgenerator-clone-"><code>DispersalGenerator$clone()</code><a class="anchor" aria-label="anchor" href="#dispersalgenerator-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalGenerator</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -418,6 +407,7 @@ dispersers.</p></dd>
 </div>
 
 </div>
+
 
     </div>
 

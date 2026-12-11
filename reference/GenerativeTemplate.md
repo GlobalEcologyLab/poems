@@ -81,13 +81,13 @@ model attributes that need to be maintained when cloning.
 
 ### Public methods
 
-- [`GenerativeTemplate$new()`](#method-GenerativeTemplate-new)
+- [`GenerativeTemplate$new()`](#method-GenerativeTemplate-initialize)
 
 - [`GenerativeTemplate$clone()`](#method-GenerativeTemplate-clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `GenerativeTemplate$new()`
 
 Initialization method initializes the generator templates.
 
@@ -97,7 +97,7 @@ Initialization method initializes the generator templates.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `GenerativeTemplate$clone()`
 
 The objects of this class are cloneable with this method.
 

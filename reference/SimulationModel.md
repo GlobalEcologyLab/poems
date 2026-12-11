@@ -11,11 +11,11 @@ completeness of model parameters.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\> `SimulationModel`
 
 ## Public fields
@@ -103,7 +103,7 @@ completeness of model parameters.
 
 ### Public methods
 
-- [`SimulationModel$new()`](#method-SimulationModel-new)
+- [`SimulationModel$new()`](#method-SimulationModel-initialize)
 
 - [`SimulationModel$new_clone()`](#method-SimulationModel-new_clone)
 
@@ -131,12 +131,13 @@ completeness of model parameters.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `SimulationModel$new()`
 
 Initialization method sets template model and sets given attributes
 individually and/or from a list.
@@ -163,7 +164,7 @@ individually and/or from a list.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `SimulationModel$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -185,7 +186,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute_names()`
+### `SimulationModel$get_attribute_names()`
 
 Returns a list of all attribute names including public and private model
 attributes, as well as attached attributes (including those from the
@@ -201,7 +202,7 @@ List of all attribute names.
 
 ------------------------------------------------------------------------
 
-### Method `get_attributes()`
+### `SimulationModel$get_attributes()`
 
 Returns a list of values for selected attributes or attribute aliases
 (when array of parameter names provided) or all attributes (when no
@@ -223,7 +224,7 @@ List of selected or all attributes values.
 
 ------------------------------------------------------------------------
 
-### Method `set_attributes()`
+### `SimulationModel$set_attributes()`
 
 Sets given attributes (optionally via alias names) individually and/or
 from a list.
@@ -244,7 +245,7 @@ from a list.
 
 ------------------------------------------------------------------------
 
-### Method `set_sample_attributes()`
+### `SimulationModel$set_sample_attributes()`
 
 Sets the names (only - when *params* is a vector) and values (when
 *params* is a list and/or when name-value pairs are provided) of the
@@ -267,7 +268,7 @@ sample attributes for the model.
 
 ------------------------------------------------------------------------
 
-### Method `is_consistent()`
+### `SimulationModel$is_consistent()`
 
 Returns a boolean to indicate if (optionally selected or all) model
 attributes (such as dimensions) are consistent/valid.
@@ -288,7 +289,7 @@ Boolean to indicate consistency of selected/all attributes.
 
 ------------------------------------------------------------------------
 
-### Method `list_consistency()`
+### `SimulationModel$list_consistency()`
 
 Returns a boolean to indicate if (optionally selected or all) model
 attributes (such as dimensions) are consistent/valid.
@@ -310,7 +311,7 @@ attributes.
 
 ------------------------------------------------------------------------
 
-### Method `inconsistent_attributes()`
+### `SimulationModel$inconsistent_attributes()`
 
 Returns a list of attributes necessary to simulate the model that are
 inconsistent/invalid.
@@ -333,7 +334,7 @@ optionally those where consistency is not available).
 
 ------------------------------------------------------------------------
 
-### Method `is_complete()`
+### `SimulationModel$is_complete()`
 
 Returns a boolean to indicate if all attributes necessary to simulate
 the model have been set and are consistent/valid.
@@ -348,7 +349,7 @@ Boolean to indicate model completeness (and consistency).
 
 ------------------------------------------------------------------------
 
-### Method `list_completeness()`
+### `SimulationModel$list_completeness()`
 
 Returns a list of booleans (or NAs) for each parameter to indicate
 attributes that are necessary to simulate the model have been set and
@@ -365,7 +366,7 @@ completeness (and consistency).
 
 ------------------------------------------------------------------------
 
-### Method `incomplete_attributes()`
+### `SimulationModel$incomplete_attributes()`
 
 Returns a list of attributes necessary to simulate the model that are
 incomplete/inconsistent/invalid.
@@ -388,7 +389,7 @@ optionally those where completeness is not available).
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SimulationModel$clone()`
 
 The objects of this class are cloneable with this method.
 

@@ -23,7 +23,7 @@ reference).
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SimulatorReference$clone()`
 
 The objects of this class are cloneable with this method.
 

@@ -57,7 +57,7 @@ functions, generating sample distributions, or built-in functions (assigned as
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code>Generator</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code>Generator</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -73,87 +73,87 @@ functions, generating sample distributions, or built-in functions (assigned as
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>description</code></dt>
+    <dt><code>description</code></dt>
 <dd><p>A brief description of what the generator generates.</p></dd>
 
 
-<dt><code>inputs</code></dt>
+    <dt><code>inputs</code></dt>
 <dd><p>An array of input attribute names for the generator.</p></dd>
 
 
-<dt><code>outputs</code></dt>
+    <dt><code>outputs</code></dt>
 <dd><p>An array of output attribute names for the generator.</p></dd>
 
 
-<dt><code>file_templates</code></dt>
+    <dt><code>file_templates</code></dt>
 <dd><p>A nested list of file template attributes.</p></dd>
 
 
-<dt><code>function_templates</code></dt>
+    <dt><code>function_templates</code></dt>
 <dd><p>A nested list of function template attributes.</p></dd>
 
 
-<dt><code>distribution_templates</code></dt>
+    <dt><code>distribution_templates</code></dt>
 <dd><p>A list of distribution template attributes.</p></dd>
 
 
-<dt><code>uses_correlations</code></dt>
+    <dt><code>uses_correlations</code></dt>
 <dd><p>A boolean to indicate that a <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object is used for generating correlated random deviates.</p></dd>
 
 
-<dt><code>spatial_correlation</code></dt>
+    <dt><code>spatial_correlation</code></dt>
 <dd><p>A <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object for generating correlated random deviates.</p></dd>
 
 
-<dt><code>temporal_correlation</code></dt>
+    <dt><code>temporal_correlation</code></dt>
 <dd><p>Absolute correlation coefficient between simulation time steps for all grid cells (0-1; default = 1).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>generate_rasters</code></dt>
+    <dt><code>generate_rasters</code></dt>
 <dd><p>Boolean to indicate if rasters should be generated (defaults to TRUE when region uses rasters).</p></dd>
 
 
-<dt><code>decimals</code></dt>
+    <dt><code>decimals</code></dt>
 <dd><p>Number of decimal places applied to generated data outputs (default: NULL = no rounding).</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for generated (time-series) data outputs.</p></dd>
 
 
-<dt><code>template_attached</code></dt>
+    <dt><code>template_attached</code></dt>
 <dd><p>A list of template-nested dynamically attached model attributes that are maintained via shallow or <em>new</em> cloning.</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>generative_template</code></dt>
+    <dt><code>generative_template</code></dt>
 <dd><p>A nested <code><a href="GenerativeTemplate.html">GenerativeTemplate</a></code> (or inherited class) object for model attributes that are maintained via shallow or <em>new</em> cloning.</p></dd>
 
 
-<dt><code>generative_requirements</code></dt>
+    <dt><code>generative_requirements</code></dt>
 <dd><p>A list of attribute names and the template setting (<em>"file"</em>, <em>"function"</em>, or <em>"default"</em>) that is required to generate their values.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -164,8 +164,7 @@ functions, generating sample distributions, or built-in functions (assigned as
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-Generator-new"><code>Generator$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-Generator-initialize"><code>Generator$new()</code></a></p></li>
 <li><p><a href="#method-Generator-new_clone"><code>Generator$new_clone()</code></a></p></li>
 <li><p><a href="#method-Generator-get_attributes"><code>Generator$get_attributes()</code></a></p></li>
 <li><p><a href="#method-Generator-generate"><code>Generator$generate()</code></a></p></li>
@@ -178,96 +177,92 @@ functions, generating sample distributions, or built-in functions (assigned as
 <li><p><a href="#method-Generator-add_generative_requirements"><code>Generator$add_generative_requirements()</code></a></p></li>
 <li><p><a href="#method-Generator-generative_requirements_satisfied"><code>Generator$generative_requirements_satisfied()</code></a></p></li>
 <li><p><a href="#method-Generator-clone"><code>Generator$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href="GenericModel.html#method-get_attribute_names"><code>poems::GenericModel$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href="GenericModel.html#method-set_attributes"><code>poems::GenericModel$set_attributes()</code></a></span></li>
-</ul></details></p><hr><a id="method-Generator-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_names"><a href="GenericModel.html#method-get_attribute_names"><code>GenericModel$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="set_attributes"><a href="GenericModel.html#method-set_attributes"><code>GenericModel$set_attributes()</code></a></span></li>
+</ul></details></p><hr><a id="method-Generator-initialize"></a><div class="section">
+<h3 id="generator-new-"><code>Generator$new()</code><a class="anchor" aria-label="anchor" href="#generator-new-"></a></h3>
 <p>Initialization method sets the generative template and requirements as well as any attributes passed via a <em>params</em> list or individually.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/Generator.html">Generator</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>generative_template <span class="op">=</span> <span class="cn">NULL</span>, generative_requirements <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>generative_template</code></dt>
 <dd><p>A <code><a href="GenerativeTemplate.html">GenerativeTemplate</a></code> (or inherited class) object containing the file, function and/or distribution templates utilized (facilitates shallow cloning).</p></dd>
 
-
-<dt><code>generative_requirements</code></dt>
+      <dt><code>generative_requirements</code></dt>
 <dd><p>A list of attribute names and the template setting ("file", "function", or "distribution") that is required to generate their values.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Generator-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-new_clone"></a><div class="section">
+<h3 id="generator-new-clone-"><code>Generator$new_clone()</code><a class="anchor" aria-label="anchor" href="#generator-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-get_attributes"></a><div class="section">
-<h3 id="method-get-attributes-">Method <code>get_attributes()</code><a class="anchor" aria-label="anchor" href="#method-get-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-get_attributes"></a><div class="section">
+<h3 id="generator-get-attributes-"><code>Generator$get_attributes()</code><a class="anchor" aria-label="anchor" href="#generator-get-attributes-"></a></h3>
 <p>Returns a list of existing and template-generated values for selected attributes or attribute aliases (when array of parameter names provided), or all existing attributes (when no params).</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">get_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Array of attribute names to return, including those to be template-generated (all when NULL).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>List of selected or all attributes values.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-generate"></a><div class="section">
-<h3 id="method-generate-">Method <code>generate()</code><a class="anchor" aria-label="anchor" href="#method-generate-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-generate"></a><div class="section">
+<h3 id="generator-generate-"><code>Generator$generate()</code><a class="anchor" aria-label="anchor" href="#generator-generate-"></a></h3>
 <p>Returns a list of generated output values (attributes) corresponding to the sample input values (attributes).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">generate</span><span class="op">(</span>input_values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>input_values</code></dt>
 <dd><p>List of sample input values for generator attributes.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>List containing generated model output attributes and/or any error/warning messages.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-add_file_template"></a><div class="section">
-<h3 id="method-add-file-template-">Method <code>add_file_template()</code><a class="anchor" aria-label="anchor" href="#method-add-file-template-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-add_file_template"></a><div class="section">
+<h3 id="generator-add-file-template-"><code>Generator$add_file_template()</code><a class="anchor" aria-label="anchor" href="#generator-add-file-template-"></a></h3>
 <p>Adds a file template for reading raster/RData(RDS)/CSV files for a given
 model attribute.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
@@ -277,25 +272,20 @@ model attribute.</p><div class="section">
 <span>  path_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  file_type <span class="op">=</span> <span class="st">"GRD"</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be read from a file.</p></dd>
 
-
-<dt><code>path_template</code></dt>
+      <dt><code>path_template</code></dt>
 <dd><p>Template string for the file path with placeholders
 (see <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></code>) for simulation sample parameters.</p></dd>
 
-
-<dt><code>path_params</code></dt>
+      <dt><code>path_params</code></dt>
 <dd><p>Array of the names of the simulation sample
 parameters to be substituted (in order) into the path template.</p></dd>
 
-
-<dt><code>file_type</code></dt>
+      <dt><code>file_type</code></dt>
 <dd><p>File type raster <em>"GRD"</em> (default), <em>"TIF"</em>,
 <em>"RData/RDS"</em>, <em>"QS2"</em>, or <em>"CSV"</em> to be read.</p></dd>
 
@@ -303,32 +293,32 @@ parameters to be substituted (in order) into the path template.</p></dd>
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Generator-add_function_template"></a><div class="section">
-<h3 id="method-add-function-template-">Method <code>add_function_template()</code><a class="anchor" aria-label="anchor" href="#method-add-function-template-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-add_function_template"></a><div class="section">
+<h3 id="generator-add-function-template-"><code>Generator$add_function_template()</code><a class="anchor" aria-label="anchor" href="#generator-add-function-template-"></a></h3>
 <p>Adds a function template for running a user-defined function to calculate a given model attribute.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">add_function_template</span><span class="op">(</span><span class="va">param</span>, <span class="va">function_def</span>, call_params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be generated using a function.</p></dd>
 
-
-<dt><code>function_def</code></dt>
+      <dt><code>function_def</code></dt>
 <dd><p>Function definition (or path to the file containing the function) in form: <code>function(params)</code>, where <em>params</em> is a list passed to the function.</p></dd>
 
-
-<dt><code>call_params</code></dt>
+      <dt><code>call_params</code></dt>
 <dd><p>Array of the names of the model parameters/attributes to be passed into the function via a list: <em>params</em>.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Generator-add_distribution_template"></a><div class="section">
-<h3 id="method-add-distribution-template-">Method <code>add_distribution_template()</code><a class="anchor" aria-label="anchor" href="#method-add-distribution-template-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-add_distribution_template"></a><div class="section">
+<h3 id="generator-add-distribution-template-"><code>Generator$add_distribution_template()</code><a class="anchor" aria-label="anchor" href="#generator-add-distribution-template-"></a></h3>
 <p>Adds a distribution template for generating a given model attribute via sampling a distribution.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">add_distribution_template</span><span class="op">(</span></span>
@@ -339,137 +329,126 @@ parameters to be substituted (in order) into the path template.</p></dd>
 <span>  random_seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  normalize_threshold <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be generated via sampling a distribution.</p></dd>
 
-
-<dt><code>distr_type</code></dt>
+      <dt><code>distr_type</code></dt>
 <dd><p>Distribution type to sample from (uniform, normal, lognormal, beta or triangular).</p></dd>
 
-
-<dt><code>distr_params</code></dt>
+      <dt><code>distr_params</code></dt>
 <dd><p>List of distribution parameters and their values or associated model attributes (uniform: lower, upper; normal: mean, sd; lognormal: meanlog, sdlog (or mean, sd); beta: alpha, beta (or mean, sd); triangular: lower, mode, upper).</p></dd>
 
-
-<dt><code>sample</code></dt>
+      <dt><code>sample</code></dt>
 <dd><p>Model attribute(s) name(s) or values associated with single sample probabilities (0-1), or bounds as a vector (e.g. <code>sample = c("p_lower", "p_upper")</code>), or as a list (e.g. <code>sample = list(mid = "p", window = 0.2)</code> for bounds p +/- 0.1).</p></dd>
 
-
-<dt><code>random_seed</code></dt>
+      <dt><code>random_seed</code></dt>
 <dd><p>Random seed utilized when sample probability is generated internally, via bounds, and/or correlated deviates.</p></dd>
 
-
-<dt><code>normalize_threshold</code></dt>
+      <dt><code>normalize_threshold</code></dt>
 <dd><p>Optional normalization threshold is utilized when generated values are to be normalized with a fixed upper limit/threshold.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Generator-read_file"></a><div class="section">
-<h3 id="method-read-file-">Method <code>read_file()</code><a class="anchor" aria-label="anchor" href="#method-read-file-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-read_file"></a><div class="section">
+<h3 id="generator-read-file-"><code>Generator$read_file()</code><a class="anchor" aria-label="anchor" href="#generator-read-file-"></a></h3>
 <p>Reads and returns the value of a model attribute from a file using the corresponding file template and simulation sample parameters.</p><div class="section">
 <h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">read_file</span><span class="op">(</span><span class="va">param</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be read from the file.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
 <p>Model attribute value read from a file.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-run_function"></a><div class="section">
-<h3 id="method-run-function-">Method <code>run_function()</code><a class="anchor" aria-label="anchor" href="#method-run-function-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-run_function"></a><div class="section">
+<h3 id="generator-run-function-"><code>Generator$run_function()</code><a class="anchor" aria-label="anchor" href="#generator-run-function-"></a></h3>
 <p>Returns the calculated value of a model attribute using the corresponding function template and model simulation sample parameters.</p><div class="section">
 <h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">run_function</span><span class="op">(</span><span class="va">param</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be calculated using a function.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>Model attribute value calculated using a function.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-sample_distribution"></a><div class="section">
-<h3 id="method-sample-distribution-">Method <code>sample_distribution()</code><a class="anchor" aria-label="anchor" href="#method-sample-distribution-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-sample_distribution"></a><div class="section">
+<h3 id="generator-sample-distribution-"><code>Generator$sample_distribution()</code><a class="anchor" aria-label="anchor" href="#generator-sample-distribution-"></a></h3>
 <p>Returns the calculated value of a model attribute using the corresponding distribution template and simulation sample parameters.</p><div class="section">
 <h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">sample_distribution</span><span class="op">(</span><span class="va">param</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of model attribute to be calculated using a sampling distribution.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
 <p>Model attribute value calculated via distribution sampling.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-add_generative_requirements"></a><div class="section">
-<h3 id="method-add-generative-requirements-">Method <code>add_generative_requirements()</code><a class="anchor" aria-label="anchor" href="#method-add-generative-requirements-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-add_generative_requirements"></a><div class="section">
+<h3 id="generator-add-generative-requirements-"><code>Generator$add_generative_requirements()</code><a class="anchor" aria-label="anchor" href="#generator-add-generative-requirements-"></a></h3>
 <p>Adds attribute names and the template setting (<em>"file"</em>, <em>"function"</em> or <em>"distribution"</em>) that is required to generate their values (via a <em>params</em> list or individually).</p><div class="section">
 <h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">add_generative_requirements</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Parameters passed via a list (e.g. <code>params = list(attr1 = "file", attr2 = "function", attr3 = "distribution")</code>).</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed individually (e.g. <code>attr3 = "file"</code>).</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Generator-generative_requirements_satisfied"></a><div class="section">
-<h3 id="method-generative-requirements-satisfied-">Method <code>generative_requirements_satisfied()</code><a class="anchor" aria-label="anchor" href="#method-generative-requirements-satisfied-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-generative_requirements_satisfied"></a><div class="section">
+<h3 id="generator-generative-requirements-satisfied-"><code>Generator$generative_requirements_satisfied()</code><a class="anchor" aria-label="anchor" href="#generator-generative-requirements-satisfied-"></a></h3>
 <p>Returns a boolean to indicate that all the file, function and/or distribution template settings that are required for attribute generation are present.</p><div class="section">
 <h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">generative_requirements_satisfied</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
 <p>Boolean to indicate that the required settings for attribute generation are present.</p>
 </div>
 
-</div><p></p><hr><a id="method-Generator-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Generator-clone"></a><div class="section">
+<h3 id="generator-clone-"><code>Generator$clone()</code><a class="anchor" aria-label="anchor" href="#generator-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Generator</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-11">Arguments<a class="anchor" aria-label="anchor" href="#arguments-11"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -479,6 +458,7 @@ parameters to be substituted (in order) into the path template.</p></dd>
 </div>
 
 </div>
+
 
     </div>
 

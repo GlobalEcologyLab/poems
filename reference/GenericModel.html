@@ -54,7 +54,7 @@ attachment, and error and warning message attributes.</p>
 
     <div class="section level2">
     <h2 id="super-class">Super class<a class="anchor" aria-label="anchor" href="#super-class"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code>GenericModel</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code>GenericModel</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -70,15 +70,15 @@ attachment, and error and warning message attributes.</p>
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -89,17 +89,17 @@ attachment, and error and warning message attributes.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-GenericModel-new"><code>GenericModel$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-GenericModel-initialize"><code>GenericModel$new()</code></a></p></li>
 <li><p><a href="#method-GenericModel-new_clone"><code>GenericModel$new_clone()</code></a></p></li>
 <li><p><a href="#method-GenericModel-get_attribute_names"><code>GenericModel$get_attribute_names()</code></a></p></li>
 <li><p><a href="#method-GenericModel-get_attributes"><code>GenericModel$get_attributes()</code></a></p></li>
 <li><p><a href="#method-GenericModel-get_attribute"><code>GenericModel$get_attribute()</code></a></p></li>
 <li><p><a href="#method-GenericModel-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></p></li>
 <li><p><a href="#method-GenericModel-set_attributes"><code>GenericModel$set_attributes()</code></a></p></li>
+<li><p><a href="#method-GenericModel-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></p></li>
 <li><p><a href="#method-GenericModel-clone"><code>GenericModel$clone()</code></a></p></li>
-</ul></div><p></p><hr><a id="method-GenericModel-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p></p><hr><a id="method-GenericModel-initialize"></a><div class="section">
+<h3 id="genericmodel-new-"><code>GenericModel$new()</code><a class="anchor" aria-label="anchor" href="#genericmodel-new-"></a></h3>
 <p>Initialization method sets given attributes individually and/or from a list.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/GenericModel.html">GenericModel</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
@@ -108,149 +108,154 @@ attachment, and error and warning message attributes.</p>
 <span>  params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>model_attributes</code></dt>
 <dd><p>A vector of model attribute names.</p></dd>
 
-
-<dt><code>attribute_aliases</code></dt>
+      <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
-
-<dt><code>params</code></dt>
+      <dt><code>params</code></dt>
 <dd><p>Parameters passed via a list.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-new_clone"></a><div class="section">
+<h3 id="genericmodel-new-clone-"><code>GenericModel$new_clone()</code><a class="anchor" aria-label="anchor" href="#genericmodel-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-get_attribute_names"></a><div class="section">
-<h3 id="method-get-attribute-names-">Method <code>get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-names-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-get_attribute_names"></a><div class="section">
+<h3 id="genericmodel-get-attribute-names-"><code>GenericModel$get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#genericmodel-get-attribute-names-"></a></h3>
 <p>Returns an array of all attribute names including public and private model attributes, as well as attached attributes, error and warning messages.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">get_attribute_names</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>Array of all attribute names.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-get_attributes"></a><div class="section">
-<h3 id="method-get-attributes-">Method <code>get_attributes()</code><a class="anchor" aria-label="anchor" href="#method-get-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-get_attributes"></a><div class="section">
+<h3 id="genericmodel-get-attributes-"><code>GenericModel$get_attributes()</code><a class="anchor" aria-label="anchor" href="#genericmodel-get-attributes-"></a></h3>
 <p>Returns a list of values for selected attributes or attribute aliases (when array of parameter names provided) or all attributes (when no params).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">get_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Array of attribute names to return (all when NULL).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>List of selected or all attributes values.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-get_attribute"></a><div class="section">
-<h3 id="method-get-attribute-">Method <code>get_attribute()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-get_attribute"></a><div class="section">
+<h3 id="genericmodel-get-attribute-"><code>GenericModel$get_attribute()</code><a class="anchor" aria-label="anchor" href="#genericmodel-get-attribute-"></a></h3>
 <p>Returns the value of an attribute via character name or attribute alias.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">get_attribute</span><span class="op">(</span><span class="va">param</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Character string name of the attribute.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
 <p>Attribute value.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-get_attribute_aliases"></a><div class="section">
-<h3 id="method-get-attribute-aliases-">Method <code>get_attribute_aliases()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-aliases-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-get_attribute_aliases"></a><div class="section">
+<h3 id="genericmodel-get-attribute-aliases-"><code>GenericModel$get_attribute_aliases()</code><a class="anchor" aria-label="anchor" href="#genericmodel-get-attribute-aliases-"></a></h3>
 <p>Returns an array of attribute names and aliases for specified or all attributes.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">get_attribute_aliases</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Array of attribute names for names/aliases to return (all when NULL).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>Array of selected or all attribute names and aliases.</p>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-set_attributes"></a><div class="section">
-<h3 id="method-set-attributes-">Method <code>set_attributes()</code><a class="anchor" aria-label="anchor" href="#method-set-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-GenericModel-set_attributes"></a><div class="section">
+<h3 id="genericmodel-set-attributes-"><code>GenericModel$set_attributes()</code><a class="anchor" aria-label="anchor" href="#genericmodel-set-attributes-"></a></h3>
 <p>Sets given attributes (optionally via alias names) individually and/or from a list.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">set_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>List of parameters/attributes.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters/attributes passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-GenericModel-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
-<p>The objects of this class are cloneable with this method.</p><div class="section">
-<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
-<div class="section">
+<p></p><hr><a id="method-GenericModel-implicitly_attached"></a><div class="section">
+<h3 id="genericmodel-implicitly-attached-"><code>GenericModel$implicitly_attached()</code><a class="anchor" aria-label="anchor" href="#genericmodel-implicitly-attached-"></a></h3>
+<p>Returns the names of values that were set via <code>set_attributes</code> (or a
+constructor) but matched no model attribute or alias, and so were placed
+in the <em>attached</em> list. Values assigned directly to
+<code>model$attached</code> are not included.</p><div class="section">
+<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">implicitly_attached</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
+<p>Character vector of implicitly attached attribute names.</p>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-GenericModel-clone"></a><div class="section">
+<h3 id="genericmodel-clone-"><code>GenericModel$clone()</code><a class="anchor" aria-label="anchor" href="#genericmodel-clone-"></a></h3>
+<p>The objects of this class are cloneable with this method.</p><div class="section">
+<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GenericModel</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
 <h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -260,6 +265,7 @@ attachment, and error and warning message attributes.</p>
 </div>
 
 </div>
+
 
     </div>
 

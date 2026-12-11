@@ -18,11 +18,11 @@ dispersal range.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\> `DispersalFriction`
 
 ## Public fields
@@ -96,17 +96,18 @@ dispersal range.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
-- [`poems::SpatialModel$initialize()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-initialize)
-- [`poems::SpatialModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-new_clone)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`SpatialModel$initialize()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-initialize)
+- [`SpatialModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SpatialModel.html#method-new_clone)
 
 ------------------------------------------------------------------------
 
-### Method `calculate_distance_multipliers()`
+### `DispersalFriction$calculate_distance_multipliers()`
 
 Calculates and returns spatio-temporal dispersal distance multipliers
 for each in-range migration.
@@ -133,7 +134,7 @@ each in-range migration.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `DispersalFriction$clone()`
 
 The objects of this class are cloneable with this method.
 

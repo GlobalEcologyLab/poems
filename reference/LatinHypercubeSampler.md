@@ -15,7 +15,7 @@ generates a data frame of sample values.
 
 ## Super class
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\> `LatinHypercubeSampler`
 
 ## Public fields
@@ -39,7 +39,7 @@ generates a data frame of sample values.
 
 ### Public methods
 
-- [`LatinHypercubeSampler$new()`](#method-LatinHypercubeSampler-new)
+- [`LatinHypercubeSampler$new()`](#method-LatinHypercubeSampler-initialize)
 
 - [`LatinHypercubeSampler$set_class_parameter()`](#method-LatinHypercubeSampler-set_class_parameter)
 
@@ -63,11 +63,11 @@ generates a data frame of sample values.
 
 Inherited methods
 
-- [`poems::GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
+- [`GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `LatinHypercubeSampler$new()`
 
 Initialization method sets parameter names when provided.
 
@@ -87,7 +87,7 @@ Initialization method sets parameter names when provided.
 
 ------------------------------------------------------------------------
 
-### Method `set_class_parameter()`
+### `LatinHypercubeSampler$set_class_parameter()`
 
 Sets a parameter to sampled from a vector of classes.
 
@@ -107,7 +107,7 @@ Sets a parameter to sampled from a vector of classes.
 
 ------------------------------------------------------------------------
 
-### Method `set_uniform_parameter()`
+### `LatinHypercubeSampler$set_uniform_parameter()`
 
 Sets a parameter to be sampled from a
 [`uniform`](https://rdrr.io/r/stats/Uniform.html) distribution with
@@ -143,7 +143,7 @@ decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `set_normal_parameter()`
+### `LatinHypercubeSampler$set_normal_parameter()`
 
 Sets a parameter to be sampled from a
 [`normal`](https://rdrr.io/r/stats/Normal.html) distribution with mean
@@ -180,7 +180,7 @@ decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `set_poisson_parameter()`
+### `LatinHypercubeSampler$set_poisson_parameter()`
 
 Sets a parameter to be sampled from a
 [`Poisson`](https://rdrr.io/r/stats/Poisson.html) distribution with
@@ -203,7 +203,7 @@ lambda parameter. Produces integers.
 
 ------------------------------------------------------------------------
 
-### Method `set_lognormal_parameter()`
+### `LatinHypercubeSampler$set_lognormal_parameter()`
 
 Sets a parameter to be sampled from a
 [`lognormal`](https://rdrr.io/r/stats/Lognormal.html) distribution with
@@ -253,7 +253,7 @@ specified number of decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `set_beta_parameter()`
+### `LatinHypercubeSampler$set_beta_parameter()`
 
 Sets a parameter to be sampled from a
 [`beta`](https://rdrr.io/r/stats/Beta.html) distribution configured with
@@ -304,7 +304,7 @@ specified number of decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `set_truncnorm_parameter()`
+### `LatinHypercubeSampler$set_truncnorm_parameter()`
 
 Sets a parameter to be sampled from a
 [`truncated normal`](https://rdrr.io/pkg/truncnorm/man/dtruncnorm.html)
@@ -352,7 +352,7 @@ optionally rounded to a specified number of decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `set_triangular_parameter()`
+### `LatinHypercubeSampler$set_triangular_parameter()`
 
 Sets a parameter to be sampled from a
 [`triangular`](https://rdrr.io/pkg/metRology/man/dtri.html) distribution
@@ -394,7 +394,7 @@ specified number of decimal places.
 
 ------------------------------------------------------------------------
 
-### Method `generate_samples()`
+### `LatinHypercubeSampler$generate_samples()`
 
 Generates Latin hypercube sample data (via
 [`randomLHS`](https://rdrr.io/pkg/lhs/man/randomLHS.html)) for the set
@@ -420,7 +420,7 @@ A data frame of generated sample values.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `LatinHypercubeSampler$clone()`
 
 The objects of this class are cloneable with this method.
 

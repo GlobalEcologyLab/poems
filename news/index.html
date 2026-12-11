@@ -38,6 +38,15 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.4.1" id="version-141">version 1.4.1<a class="anchor" aria-label="anchor" href="#version-141"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-4-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-4-1"></a></h3>
+<ul><li>Fixed a bug where if neither distance classes or maximum dispersal distance were set in <code>DispersalGenerator</code> it would start an infinite recursion between the getters for those values.</li>
+<li>Fixed a bug where <code>DispersalGenerator</code> would fail if there were no cells out-of-range of dispersal.</li>
+<li>Fixed a bug where attached attribute names that didn’t point toward any real value, or that were set to <code>NA</code> when they needed to have a real value, would pass through silently without any messages or errors. This issue now brings up useful reminders and error messages. There is an option to set whether these should be messages, warnings, or errors.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.4.0" id="version-140">version 1.4.0<a class="anchor" aria-label="anchor" href="#version-140"></a></h2><p class="text-muted">CRAN release: 2025-11-12</p>
 <p>The R package <code>qs</code> will be deprecated soon, so <code>poems</code> has updated its <code>qs</code> dependency to <code>qs2</code>. Please note that <code>qs2</code> is not backward-compatible, so <code>poems</code> will no longer be able to handle <code>qs</code> data files.</p>
 </div>

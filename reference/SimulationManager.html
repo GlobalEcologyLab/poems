@@ -48,7 +48,7 @@ simulations and saving results.</p>
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericManager.html">poems::GenericManager</a></code> -&gt; <code>SimulationManager</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericManager.html">GenericManager</a></code> -&gt; <code>SimulationManager</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -64,43 +64,43 @@ simulations and saving results.</p>
 <dd><p>A data frame of sampled parameters for each simulation/result.</p></dd>
 
 
-<dt><code>model_template</code></dt>
+    <dt><code>model_template</code></dt>
 <dd><p>A <code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) object with parameters common to all simulations.</p></dd>
 
 
-<dt><code>nested_model</code></dt>
+    <dt><code>nested_model</code></dt>
 <dd><p>A <code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) object with empty sample parameters and a nested model template common to all simulations.</p></dd>
 
 
-<dt><code>generators</code></dt>
+    <dt><code>generators</code></dt>
 <dd><p>A list of generators (<code><a href="Generator.html">Generator</a></code> or inherited class) objects for generating simulation model values.</p></dd>
 
 
-<dt><code>model_simulator</code></dt>
+    <dt><code>model_simulator</code></dt>
 <dd><p>A <code><a href="ModelSimulator.html">ModelSimulator</a></code> (or inherited class) object for running the simulations.</p></dd>
 
 
-<dt><code>parallel_cores</code></dt>
+    <dt><code>parallel_cores</code></dt>
 <dd><p>Number of cores for running the simulations in parallel.</p></dd>
 
 
-<dt><code>results_dir</code></dt>
+    <dt><code>results_dir</code></dt>
 <dd><p>Results directory path.</p></dd>
 
 
-<dt><code>results_ext</code></dt>
+    <dt><code>results_ext</code></dt>
 <dd><p>Result file extension (default is .RData).</p></dd>
 
 
-<dt><code>results_filename_attributes</code></dt>
+    <dt><code>results_filename_attributes</code></dt>
 <dd><p>A vector of: prefix (optional); attribute names (from the sample data frame); postfix (optional); utilized to construct results filenames.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -111,84 +111,96 @@ simulations and saving results.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-SimulationManager-new"><code>SimulationManager$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-SimulationManager-initialize"><code>SimulationManager$new()</code></a></p></li>
 <li><p><a href="#method-SimulationManager-run"><code>SimulationManager$run()</code></a></p></li>
 <li><p><a href="#method-SimulationManager-set_model_sample"><code>SimulationManager$set_model_sample()</code></a></p></li>
+<li><p><a href="#method-SimulationManager-check_sample_columns"><code>SimulationManager$check_sample_columns()</code></a></p></li>
 <li><p><a href="#method-SimulationManager-log_simulation"><code>SimulationManager$log_simulation()</code></a></p></li>
 <li><p><a href="#method-SimulationManager-clone"><code>SimulationManager$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>poems::GenericClass$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href="GenericManager.html#method-get_attribute"><code>poems::GenericManager$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href="GenericManager.html#method-get_message_sample"><code>poems::GenericManager$get_message_sample()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href="GenericManager.html#method-get_results_filename"><code>poems::GenericManager$get_results_filename()</code></a></span></li>
-</ul></details></p><hr><a id="method-SimulationManager-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>GenericClass$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_attribute"><a href="GenericManager.html#method-get_attribute"><code>GenericManager$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_message_sample"><a href="GenericManager.html#method-get_message_sample"><code>GenericManager$get_message_sample()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericManager" data-id="get_results_filename"><a href="GenericManager.html#method-get_results_filename"><code>GenericManager$get_results_filename()</code></a></span></li>
+</ul></details></p><hr><a id="method-SimulationManager-initialize"></a><div class="section">
+<h3 id="simulationmanager-new-"><code>SimulationManager$new()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-new-"></a></h3>
 <p>Initialization method sets any included attributes (<em>sample_data</em>, <em>model_template</em>, <em>generators</em>, <em>model_simulator</em>, <em>parallel_cores</em>, <em>results_dir</em>, <em>results_filename_attributes</em>) and attaches other attributes individually listed.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/SimulationManager.html">SimulationManager</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>model_template <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>model_template</code></dt>
 <dd><p>A SimulationModel (or inherited class) object with parameters common to all simulations.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters listed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationManager-run"></a><div class="section">
-<h3 id="method-run-">Method <code>run()</code><a class="anchor" aria-label="anchor" href="#method-run-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationManager-run"></a><div class="section">
+<h3 id="simulationmanager-run-"><code>SimulationManager$run()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-run-"></a></h3>
 <p>Runs the multiple population simulations (via the set function), stores the results, and creates/writes a simulation log.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span>results_dir <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>results_dir</code></dt>
 <dd><p>Results directory path (must be present if not already set within manager class object).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>Simulator log as a list.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationManager-set_model_sample"></a><div class="section">
-<h3 id="method-set-model-sample-">Method <code>set_model_sample()</code><a class="anchor" aria-label="anchor" href="#method-set-model-sample-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationManager-set_model_sample"></a><div class="section">
+<h3 id="simulationmanager-set-model-sample-"><code>SimulationManager$set_model_sample()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-set-model-sample-"></a></h3>
 <p>Sets the model sample attributes via the sample data frame and the generators.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">set_model_sample</span><span class="op">(</span><span class="va">model</span>, <span class="va">sample_index</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>model</code></dt>
 <dd><p><code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) object (clone) to receive sample attributes.</p></dd>
 
-
-<dt><code>sample_index</code></dt>
+      <dt><code>sample_index</code></dt>
 <dd><p>Index of sample from data frame.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationManager-log_simulation"></a><div class="section">
-<h3 id="method-log-simulation-">Method <code>log_simulation()</code><a class="anchor" aria-label="anchor" href="#method-log-simulation-"></a></h3>
-<p>Summarizes the simulation log generated within the run method and writes it to a text file in the results directory.</p><div class="section">
-<h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">log_simulation</span><span class="op">(</span><span class="va">simulation_log</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
-<div class="section">
+<p></p><hr><a id="method-SimulationManager-check_sample_columns"></a><div class="section">
+<h3 id="simulationmanager-check-sample-columns-"><code>SimulationManager$check_sample_columns()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-check-sample-columns-"></a></h3>
+<p>Checks that every column of the sample data is read by the nested model
+(as an attribute or alias) or by a generator. Called by <code>run</code> before
+any simulations start. Reports (by default as an error) sample columns
+that nothing reads, and generators that are skipped because only some of
+their inputs are sample columns. The reporting level can be changed with
+<code>options(poems.unused_attributes = "warn")</code> (or <code>"silent"</code>).</p><div class="section">
+<h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">check_sample_columns</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
+<p><code>NULL</code> invisibly.</p>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-SimulationManager-log_simulation"></a><div class="section">
+<h3 id="simulationmanager-log-simulation-"><code>SimulationManager$log_simulation()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-log-simulation-"></a></h3>
+<p>Summarizes the simulation log generated within the run method and writes it to a text file in the results directory.</p><div class="section">
+<h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">log_simulation</span><span class="op">(</span><span class="va">simulation_log</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>simulation_log</code></dt>
 <dd><p>Nested list of simulation log entries generated via the run method.</p></dd>
@@ -197,14 +209,14 @@ simulations and saving results.</p>
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationManager-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
-<p>The objects of this class are cloneable with this method.</p><div class="section">
-<h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
-<div class="section">
+<p></p><hr><a id="method-SimulationManager-clone"></a><div class="section">
+<h3 id="simulationmanager-clone-"><code>SimulationManager$clone()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-clone-"></a></h3>
+<p>The objects of this class are cloneable with this method.</p><div class="section">
+<h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -214,6 +226,7 @@ simulations and saving results.</p>
 </div>
 
 </div>
+
 
     </div>
 

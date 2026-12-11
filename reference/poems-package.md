@@ -44,6 +44,9 @@ Useful links:
 
 Authors:
 
+- July Pilowsky <pilowskyj@caryinstitute.org>
+  ([ORCID](https://orcid.org/0000-0002-6376-2585))
+
 - Sean Haythorne <sean.haythorne@unimelb.edu.au>
 
 - Damien Fordham <damien.fordham@adelaide.edu.au>

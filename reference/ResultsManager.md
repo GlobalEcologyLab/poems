@@ -6,9 +6,9 @@ results, as well as optionally regenerating values via generators.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericManager`](https://globalecologylab.github.io/poems/reference/GenericManager.md)
+[`GenericManager`](https://globalecologylab.github.io/poems/reference/GenericManager.md)
 -\> `ResultsManager`
 
 ## Public fields
@@ -104,7 +104,7 @@ results, as well as optionally regenerating values via generators.
 
 ### Public methods
 
-- [`ResultsManager$new()`](#method-ResultsManager-new)
+- [`ResultsManager$new()`](#method-ResultsManager-initialize)
 
 - [`ResultsManager$generate()`](#method-ResultsManager-generate)
 
@@ -120,14 +120,14 @@ results, as well as optionally regenerating values via generators.
 
 Inherited methods
 
-- [`poems::GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
-- [`poems::GenericManager$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_attribute)
-- [`poems::GenericManager$get_message_sample()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_message_sample)
-- [`poems::GenericManager$get_results_filename()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_results_filename)
+- [`GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
+- [`GenericManager$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_attribute)
+- [`GenericManager$get_message_sample()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_message_sample)
+- [`GenericManager$get_results_filename()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_results_filename)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `ResultsManager$new()`
 
 Initialization method optionally copies attributes from a simulation
 (results) manager, sets any included attributes (*sample_data*,
@@ -156,7 +156,7 @@ attributes individually listed.
 
 ------------------------------------------------------------------------
 
-### Method `generate()`
+### `ResultsManager$generate()`
 
 Generates the summary metric data and/or matrix list via the summary
 functions for each simulation sample, and creates/writes a generation
@@ -179,7 +179,7 @@ Generation log as a list.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_result_attachments()`
+### `ResultsManager$calculate_result_attachments()`
 
 Calculates and attaches intermediate values to the sample result model
 (via the result attachment functions).
@@ -198,7 +198,7 @@ Calculates and attaches intermediate values to the sample result model
 
 ------------------------------------------------------------------------
 
-### Method `calculate_summaries()`
+### `ResultsManager$calculate_summaries()`
 
 Calculates the summary metrics and/or matrices for the results of a
 sample simulation (via the summary functions).
@@ -225,7 +225,7 @@ metric data and (optionally) matrices.
 
 ------------------------------------------------------------------------
 
-### Method `log_generation()`
+### `ResultsManager$log_generation()`
 
 Summarizes the log generated within the generate method and writes it to
 a text file in the results directory.
@@ -247,7 +247,7 @@ failure/warning indices.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_summary_weighted_averages()`
+### `ResultsManager$calculate_summary_weighted_averages()`
 
 Calculates the weighted averages for each of the summary matrices
 (providing the sample data has a *weight* column).
@@ -266,7 +266,7 @@ Calculates the weighted averages for each of the summary matrices
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `ResultsManager$clone()`
 
 The objects of this class are cloneable with this method.
 

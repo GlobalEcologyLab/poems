@@ -9,13 +9,13 @@ outputs.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\>
-[`poems::SimulationResults`](https://globalecologylab.github.io/poems/reference/SimulationResults.md)
+[`SimulationResults`](https://globalecologylab.github.io/poems/reference/SimulationResults.md)
 -\> `PopulationResults`
 
 ## Public fields
@@ -142,17 +142,18 @@ outputs.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::SimulationResults$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-get_attribute_names)
-- [`poems::SimulationResults$get_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-get_attributes)
-- [`poems::SimulationResults$initialize()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-initialize)
-- [`poems::SimulationResults$new_clone()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-new_clone)
-- [`poems::SimulationResults$set_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-set_attributes)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`SimulationResults$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-get_attribute_names)
+- [`SimulationResults$get_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-get_attributes)
+- [`SimulationResults$initialize()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-initialize)
+- [`SimulationResults$new_clone()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-new_clone)
+- [`SimulationResults$set_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationResults.html#method-set_attributes)
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `PopulationResults$clone()`
 
 The objects of this class are cloneable with this method.
 

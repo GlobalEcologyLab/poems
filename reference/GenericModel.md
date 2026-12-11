@@ -8,7 +8,7 @@ warning message attributes.
 
 ## Super class
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\> `GenericModel`
 
 ## Public fields
@@ -42,7 +42,7 @@ warning message attributes.
 
 ### Public methods
 
-- [`GenericModel$new()`](#method-GenericModel-new)
+- [`GenericModel$new()`](#method-GenericModel-initialize)
 
 - [`GenericModel$new_clone()`](#method-GenericModel-new_clone)
 
@@ -56,11 +56,13 @@ warning message attributes.
 
 - [`GenericModel$set_attributes()`](#method-GenericModel-set_attributes)
 
+- [`GenericModel$implicitly_attached()`](#method-GenericModel-implicitly_attached)
+
 - [`GenericModel$clone()`](#method-GenericModel-clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `GenericModel$new()`
 
 Initialization method sets given attributes individually and/or from a
 list.
@@ -96,7 +98,7 @@ list.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `GenericModel$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -118,7 +120,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute_names()`
+### `GenericModel$get_attribute_names()`
 
 Returns an array of all attribute names including public and private
 model attributes, as well as attached attributes, error and warning
@@ -134,7 +136,7 @@ Array of all attribute names.
 
 ------------------------------------------------------------------------
 
-### Method `get_attributes()`
+### `GenericModel$get_attributes()`
 
 Returns a list of values for selected attributes or attribute aliases
 (when array of parameter names provided) or all attributes (when no
@@ -156,7 +158,7 @@ List of selected or all attributes values.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute()`
+### `GenericModel$get_attribute()`
 
 Returns the value of an attribute via character name or attribute alias.
 
@@ -176,7 +178,7 @@ Attribute value.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute_aliases()`
+### `GenericModel$get_attribute_aliases()`
 
 Returns an array of attribute names and aliases for specified or all
 attributes.
@@ -197,7 +199,7 @@ Array of selected or all attribute names and aliases.
 
 ------------------------------------------------------------------------
 
-### Method `set_attributes()`
+### `GenericModel$set_attributes()`
 
 Sets given attributes (optionally via alias names) individually and/or
 from a list.
@@ -218,7 +220,24 @@ from a list.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `GenericModel$implicitly_attached()`
+
+Returns the names of values that were set via `set_attributes` (or a
+constructor) but matched no model attribute or alias, and so were placed
+in the *attached* list. Values assigned directly to `model$attached` are
+not included.
+
+#### Usage
+
+    GenericModel$implicitly_attached()
+
+#### Returns
+
+Character vector of implicitly attached attribute names.
+
+------------------------------------------------------------------------
+
+### `GenericModel$clone()`
 
 The objects of this class are cloneable with this method.
 

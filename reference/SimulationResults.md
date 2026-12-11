@@ -8,11 +8,11 @@ outputs.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\> `SimulationResults`
 
 ## Public fields
@@ -85,7 +85,7 @@ outputs.
 
 ### Public methods
 
-- [`SimulationResults$new()`](#method-SimulationResults-new)
+- [`SimulationResults$new()`](#method-SimulationResults-initialize)
 
 - [`SimulationResults$new_clone()`](#method-SimulationResults-new_clone)
 
@@ -99,12 +99,13 @@ outputs.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `SimulationResults$new()`
 
 Initialization method sets attributes from a results list or file, and
 sets object attributes individually and/or from a list.
@@ -130,7 +131,7 @@ sets object attributes individually and/or from a list.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `SimulationResults$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -152,7 +153,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute_names()`
+### `SimulationResults$get_attribute_names()`
 
 Returns an array of all attribute names including public and private
 model attributes, as well as attached attributes, error and warning
@@ -176,7 +177,7 @@ of nested results for all cells.
 
 ------------------------------------------------------------------------
 
-### Method `get_attributes()`
+### `SimulationResults$get_attributes()`
 
 Returns a list of values for selected attributes or attribute aliases
 (when array of parameter names provided) or all attributes (when no
@@ -203,7 +204,7 @@ List of selected or all attributes values.
 
 ------------------------------------------------------------------------
 
-### Method `set_attributes()`
+### `SimulationResults$set_attributes()`
 
 Sets given attributes (optionally via alias names) individually and/or
 from a list.
@@ -224,7 +225,7 @@ from a list.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SimulationResults$clone()`
 
 The objects of this class are cloneable with this method.
 

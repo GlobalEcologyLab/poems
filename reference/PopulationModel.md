@@ -13,13 +13,13 @@ parameters.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\>
-[`poems::SimulationModel`](https://globalecologylab.github.io/poems/reference/SimulationModel.md)
+[`SimulationModel`](https://globalecologylab.github.io/poems/reference/SimulationModel.md)
 -\> `PopulationModel`
 
 ## Public fields
@@ -259,7 +259,7 @@ parameters.
 
 ### Public methods
 
-- [`PopulationModel$new()`](#method-PopulationModel-new)
+- [`PopulationModel$new()`](#method-PopulationModel-initialize)
 
 - [`PopulationModel$list_consistency()`](#method-PopulationModel-list_consistency)
 
@@ -267,22 +267,23 @@ parameters.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::SimulationModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-get_attribute_names)
-- [`poems::SimulationModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-get_attributes)
-- [`poems::SimulationModel$incomplete_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-incomplete_attributes)
-- [`poems::SimulationModel$inconsistent_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-inconsistent_attributes)
-- [`poems::SimulationModel$is_complete()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-is_complete)
-- [`poems::SimulationModel$is_consistent()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-is_consistent)
-- [`poems::SimulationModel$list_completeness()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-list_completeness)
-- [`poems::SimulationModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-new_clone)
-- [`poems::SimulationModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-set_attributes)
-- [`poems::SimulationModel$set_sample_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-set_sample_attributes)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`SimulationModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-get_attribute_names)
+- [`SimulationModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-get_attributes)
+- [`SimulationModel$incomplete_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-incomplete_attributes)
+- [`SimulationModel$inconsistent_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-inconsistent_attributes)
+- [`SimulationModel$is_complete()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-is_complete)
+- [`SimulationModel$is_consistent()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-is_consistent)
+- [`SimulationModel$list_completeness()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-list_completeness)
+- [`SimulationModel$new_clone()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-new_clone)
+- [`SimulationModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-set_attributes)
+- [`SimulationModel$set_sample_attributes()`](https://globalecologylab.github.io/poems/reference/SimulationModel.html#method-set_sample_attributes)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `PopulationModel$new()`
 
 Initialization method sets default aliases and given attributes
 individually and/or from a list.
@@ -305,7 +306,7 @@ individually and/or from a list.
 
 ------------------------------------------------------------------------
 
-### Method `list_consistency()`
+### `PopulationModel$list_consistency()`
 
 Returns a boolean to indicate if (optionally selected or all) model
 attributes (such as dimensions) are consistent.
@@ -327,7 +328,7 @@ attributes.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `PopulationModel$clone()`
 
 The objects of this class are cloneable with this method.
 

@@ -184,6 +184,32 @@ by the <code><a href="population_simulator.html">population_simulator</a></code>
 additional derived results.</p></li>
 </ul></div>
     <div class="section level2">
+    <h2 id="checks-for-unused-attributes">Checks for unused attributes<a class="anchor" aria-label="anchor" href="#checks-for-unused-attributes"></a></h2>
+
+
+<p>Values that are set but never read are a common source of silent errors,
+e.g. a misspelled attribute name, a sampled parameter that never reaches a
+user-defined function, or an <code>NA</code> placeholder that is never filled in.
+<em>poems</em> checks for these before simulations run:</p><ul><li><p><code>SimulationManager$run()</code> stops (by default) when a sample data
+column is not read by the model (as an attribute or alias) or by any
+generator, or when a generator is skipped because only some of its inputs
+are sampled. See <code>SimulationManager$check_sample_columns()</code>.</p></li>
+<li><p>Before a <code><a href="PopulationModel.html">PopulationModel</a></code> is run via
+<code><a href="population_simulator.html">population_simulator</a></code> (on its own, or on the first sample of
+a <code><a href="SimulationManager.html">SimulationManager</a></code> run), warnings are given for values
+attached to the model that the simulator never reads (see the model's
+<code>implicitly_attached()</code> method), aliases that point to something the
+simulator never reads or that hide an attribute of the same name, and
+<code>NA</code> values left in the parameter list of a user-defined function.
+A user-defined process list without a function is always an error.</p></li>
+</ul><p>Custom aliases are fully supported: a name is reported only when nothing
+will read it. Values assigned directly (<code>model$attached$x &lt;- value</code>)
+are treated as intentional and never reported. The reporting level is set by
+the <code>poems.unused_attributes</code> option: <code>"warn"</code> (the default for
+model checks), <code>"error"</code>, or <code>"silent"</code>. The sample column check
+is an error unless this option is set.</p>
+    </div>
+    <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
 
 

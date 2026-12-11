@@ -7,9 +7,9 @@ with the addition of a study region specification.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\> `SpatialModel`
 
 ## Public fields
@@ -56,7 +56,7 @@ with the addition of a study region specification.
 
 ### Public methods
 
-- [`SpatialModel$new()`](#method-SpatialModel-new)
+- [`SpatialModel$new()`](#method-SpatialModel-initialize)
 
 - [`SpatialModel$new_clone()`](#method-SpatialModel-new_clone)
 
@@ -64,15 +64,16 @@ with the addition of a study region specification.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `SpatialModel$new()`
 
 Initialization method sets given attributes individually and/or from a
 list.
@@ -95,7 +96,7 @@ list.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `SpatialModel$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -117,7 +118,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SpatialModel$clone()`
 
 The objects of this class are cloneable with this method.
 

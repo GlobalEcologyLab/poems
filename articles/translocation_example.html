@@ -395,16 +395,26 @@ plot of chunk unnamed-chunk-7
 <span>  rmax_upper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">rmax</span> <span class="op">/</span> <span class="fl">0.75</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">ibra_rmax</span></span>
-<span><span class="co">#&gt;   index key abbr                        name rmax_lower rmax_mean rmax_upper</span></span>
-<span><span class="co">#&gt; 1     1   A  FUR                    Furneaux       2.70       4.5       6.00</span></span>
-<span><span class="co">#&gt; 2     2   B  BEN                  Ben Lomond       2.16       3.6       4.80</span></span>
-<span><span class="co">#&gt; 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0       2.67</span></span>
-<span><span class="co">#&gt; 4     4   D  TSE        Tasmanian South East       1.02       1.7       2.27</span></span>
-<span><span class="co">#&gt; 5     5   E   TW              Tasmanian West       1.08       1.8       2.40</span></span>
-<span><span class="co">#&gt; 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8       3.73</span></span>
-<span><span class="co">#&gt; 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6       3.47</span></span>
-<span><span class="co">#&gt; 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6       4.80</span></span>
-<span><span class="co">#&gt; 9     9   I  KIN                        King       2.94       4.9       6.53</span></span></code></pre></div>
+<span><span class="co">#&gt;   index key abbr                        name rmax_lower rmax_mean</span></span>
+<span><span class="co">#&gt; 1     1   A  FUR                    Furneaux       2.70       4.5</span></span>
+<span><span class="co">#&gt; 2     2   B  BEN                  Ben Lomond       2.16       3.6</span></span>
+<span><span class="co">#&gt; 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0</span></span>
+<span><span class="co">#&gt; 4     4   D  TSE        Tasmanian South East       1.02       1.7</span></span>
+<span><span class="co">#&gt; 5     5   E   TW              Tasmanian West       1.08       1.8</span></span>
+<span><span class="co">#&gt; 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8</span></span>
+<span><span class="co">#&gt; 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6</span></span>
+<span><span class="co">#&gt; 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6</span></span>
+<span><span class="co">#&gt; 9     9   I  KIN                        King       2.94       4.9</span></span>
+<span><span class="co">#&gt;   rmax_upper</span></span>
+<span><span class="co">#&gt; 1       6.00</span></span>
+<span><span class="co">#&gt; 2       4.80</span></span>
+<span><span class="co">#&gt; 3       2.67</span></span>
+<span><span class="co">#&gt; 4       2.27</span></span>
+<span><span class="co">#&gt; 5       2.40</span></span>
+<span><span class="co">#&gt; 6       3.73</span></span>
+<span><span class="co">#&gt; 7       3.47</span></span>
+<span><span class="co">#&gt; 8       4.80</span></span>
+<span><span class="co">#&gt; 9       6.53</span></span></code></pre></div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -662,10 +672,10 @@ dispersal distance and proportion of dispersers.</p>
 <span><span class="co">#&gt; X13         13          1          10              3</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">dispersal_gen</span><span class="op">$</span><span class="va">distance_data</span><span class="op">$</span><span class="va">base</span><span class="op">$</span><span class="va">distance_class</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     2     3     4     5     6     7     8     9    10    11    12    13    14 </span></span>
-<span><span class="co">#&gt;  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 28286 </span></span>
-<span><span class="co">#&gt;    15 </span></span>
-<span><span class="co">#&gt; 26086</span></span></code></pre></div>
+<span><span class="co">#&gt;     2     3     4     5     6     7     8     9    10    11    12    13 </span></span>
+<span><span class="co">#&gt;  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 </span></span>
+<span><span class="co">#&gt;    14    15 </span></span>
+<span><span class="co">#&gt; 28286 26086</span></span></code></pre></div>
 <p>Like with the <code>rmax_gen</code> defined above, we can test our
 dispersal generator over a range of values to make sure the dispersal
 curve looks appropriate. We can see in the plot below that as the
@@ -723,8 +733,8 @@ plot of chunk unnamed-chunk-13
 </div>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; pdf </span></span>
-<span><span class="co">#&gt;   2</span></span></code></pre></div>
+<span><span class="co">#&gt; null device </span></span>
+<span><span class="co">#&gt;           1</span></span></code></pre></div>
 <p>Now that we’re happy the curve follows the right form, we can
 generate some dispersal data to test our population model with.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
@@ -1105,28 +1115,28 @@ need to generate thousands to tens of thousands, of samples.</p>
 <span><span class="op">}</span></span>
 <span><span class="va">sample_data</span> <span class="op">&lt;-</span> <span class="va">sample_data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">sample_data</span></span>
-<span><span class="co">#&gt;    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p dispersal_b</span></span>
-<span><span class="co">#&gt; 1  GFUR0745     0.97          0.72               0.31        0.21          15</span></span>
-<span><span class="co">#&gt; 2  PEZO0880     0.92          0.33               0.12        0.26           6</span></span>
-<span><span class="co">#&gt; 3  NWRT4531     0.95          0.05               0.47        0.32          21</span></span>
-<span><span class="co">#&gt; 4  QFAA0197     0.94          0.50               0.61        0.15          10</span></span>
-<span><span class="co">#&gt; 5  TDPB8128     0.98          0.85               0.39        0.38          37</span></span>
-<span><span class="co">#&gt; 6  ZWCU8467     0.98          0.94               0.67        0.18          32</span></span>
-<span><span class="co">#&gt; 7  HQPY9567     0.96          0.17               0.06        0.07          28</span></span>
-<span><span class="co">#&gt; 8  LROH7589     0.93          0.21               0.54        0.11          23</span></span>
-<span><span class="co">#&gt; 9  CETL2983     0.91          0.58               0.22        0.26          34</span></span>
-<span><span class="co">#&gt; 10 ZOXX4201     0.92          0.64               0.19        0.36          16</span></span>
-<span><span class="co">#&gt;    dispersal_n_k_threshold max_dens trans_n</span></span>
-<span><span class="co">#&gt; 1                     0.84      300      92</span></span>
-<span><span class="co">#&gt; 2                     0.94      497      71</span></span>
-<span><span class="co">#&gt; 3                     0.95      341      14</span></span>
-<span><span class="co">#&gt; 4                     0.70      232      27</span></span>
-<span><span class="co">#&gt; 5                     0.74      106      53</span></span>
-<span><span class="co">#&gt; 6                     0.77      455      37</span></span>
-<span><span class="co">#&gt; 7                     1.00      200      78</span></span>
-<span><span class="co">#&gt; 8                     0.88      393      44</span></span>
-<span><span class="co">#&gt; 9                     0.85      278      85</span></span>
-<span><span class="co">#&gt; 10                    0.79      128      61</span></span></code></pre></div>
+<span><span class="co">#&gt;    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p</span></span>
+<span><span class="co">#&gt; 1  GFUR0745     0.97          0.72               0.31        0.21</span></span>
+<span><span class="co">#&gt; 2  PEZO0880     0.92          0.33               0.12        0.26</span></span>
+<span><span class="co">#&gt; 3  NWRT4531     0.95          0.05               0.47        0.32</span></span>
+<span><span class="co">#&gt; 4  QFAA0197     0.94          0.50               0.61        0.15</span></span>
+<span><span class="co">#&gt; 5  TDPB8128     0.98          0.85               0.39        0.38</span></span>
+<span><span class="co">#&gt; 6  ZWCU8467     0.98          0.94               0.67        0.18</span></span>
+<span><span class="co">#&gt; 7  HQPY9567     0.96          0.17               0.06        0.07</span></span>
+<span><span class="co">#&gt; 8  LROH7589     0.93          0.21               0.54        0.11</span></span>
+<span><span class="co">#&gt; 9  CETL2983     0.91          0.58               0.22        0.26</span></span>
+<span><span class="co">#&gt; 10 ZOXX4201     0.92          0.64               0.19        0.36</span></span>
+<span><span class="co">#&gt;    dispersal_b dispersal_n_k_threshold max_dens trans_n</span></span>
+<span><span class="co">#&gt; 1           15                    0.84      300      92</span></span>
+<span><span class="co">#&gt; 2            6                    0.94      497      71</span></span>
+<span><span class="co">#&gt; 3           21                    0.95      341      14</span></span>
+<span><span class="co">#&gt; 4           10                    0.70      232      27</span></span>
+<span><span class="co">#&gt; 5           37                    0.74      106      53</span></span>
+<span><span class="co">#&gt; 6           32                    0.77      455      37</span></span>
+<span><span class="co">#&gt; 7           28                    1.00      200      78</span></span>
+<span><span class="co">#&gt; 8           23                    0.88      393      44</span></span>
+<span><span class="co">#&gt; 9           34                    0.85      278      85</span></span>
+<span><span class="co">#&gt; 10          16                    0.79      128      61</span></span></code></pre></div>
 <p>We we can run a simulation for each set (or row) of sampled
 parameters. The <em>SimulationManager</em> class manages the generation
 of parameters (via the generators), the running the model simulations,
@@ -1159,7 +1169,7 @@ simulation’s success and any errors or warnings encountered.</p>
 <span>  <span class="va">run_output</span> <span class="op">&lt;-</span> <span class="va">sim_manager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   3.777   0.422   4.213</span></span>
+<span><span class="co">#&gt;   1.167   0.040   1.242</span></span>
 <span><span class="va">run_output</span><span class="op">$</span><span class="va">summary</span></span>
 <span><span class="co">#&gt; [1] "10 of 10 sample models ran and saved results successfully with warnings"</span></span></code></pre></div>
 </div>

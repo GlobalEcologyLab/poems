@@ -63,7 +63,7 @@ and completeness of model parameters.</p>
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code><a href="SimulationModel.html">poems::SimulationModel</a></code> -&gt; <code>PopulationModel</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code><a href="SimulationModel.html">SimulationModel</a></code> -&gt; <code>PopulationModel</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -79,166 +79,166 @@ and completeness of model parameters.</p>
 <dd><p>Name (character string) or source path of the default simulation function, which takes a model as an input and returns the simulation results.</p></dd>
 
 
-<dt><code>model_attributes</code></dt>
+    <dt><code>model_attributes</code></dt>
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>random_seed</code></dt>
+    <dt><code>random_seed</code></dt>
 <dd><p>Number to seed the random number generation for stochasticity.</p></dd>
 
 
-<dt><code>replicates</code></dt>
+    <dt><code>replicates</code></dt>
 <dd><p>Number of replicate simulation runs.</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>years_per_step</code></dt>
+    <dt><code>years_per_step</code></dt>
 <dd><p>Number of years per time step.</p></dd>
 
 
-<dt><code>populations</code></dt>
+    <dt><code>populations</code></dt>
 <dd><p>Number of population cells.</p></dd>
 
 
-<dt><code>stages</code></dt>
+    <dt><code>stages</code></dt>
 <dd><p>Number of life cycle stages.</p></dd>
 
 
-<dt><code>initial_abundance</code></dt>
+    <dt><code>initial_abundance</code></dt>
 <dd><p>Array (matrix) or raster (stack) of initial abundance values at each population cell (for each age/stage).</p></dd>
 
 
-<dt><code>stage_matrix</code></dt>
+    <dt><code>stage_matrix</code></dt>
 <dd><p>Matrix of transition (fecundity &amp; survival) rates between stages at each time step (Leslie/Lefkovitch matrix).</p></dd>
 
 
-<dt><code>fecundity_mask</code></dt>
+    <dt><code>fecundity_mask</code></dt>
 <dd><p>Matrix of 0-1 to indicate which (proportions) of transition rates refer to fecundity.</p></dd>
 
 
-<dt><code>fecundity_max</code></dt>
+    <dt><code>fecundity_max</code></dt>
 <dd><p>Maximum transition fecundity rate (in Leslie/Lefkovitch matrix).</p></dd>
 
 
-<dt><code>demographic_stochasticity</code></dt>
+    <dt><code>demographic_stochasticity</code></dt>
 <dd><p>Boolean for choosing demographic stochasticity for transition, dispersal, harvest and/or other processes.</p></dd>
 
 
-<dt><code>standard_deviation</code></dt>
+    <dt><code>standard_deviation</code></dt>
 <dd><p>Standard deviation matrix (or single value) for applying environmental stochasticity to transition rates.</p></dd>
 
 
-<dt><code>correlation</code></dt>
+    <dt><code>correlation</code></dt>
 <dd><p>Simulator-dependent attribute or list of attributes for describing/parameterizing the correlation strategy utilized when applying environmental stochasticity and/or other processes (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>carrying_capacity</code></dt>
+    <dt><code>carrying_capacity</code></dt>
 <dd><p>Array (matrix), or raster (stack) of carrying capacity values at each population cell (across time).</p></dd>
 
 
-<dt><code>density_dependence</code></dt>
+    <dt><code>density_dependence</code></dt>
 <dd><p>Simulator-dependent function, attribute or list of attributes for describing/parameterizing the density dependence strategy utilized (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>growth_rate_max</code></dt>
+    <dt><code>growth_rate_max</code></dt>
 <dd><p>Maximum growth rate (utilized by density dependence processes).</p></dd>
 
 
-<dt><code>density_affects</code></dt>
+    <dt><code>density_affects</code></dt>
 <dd><p>Transition vital rates that are affected by density, including <em>"fecundity"</em>, <em>"survival"</em>, or a matrix of booleans or numeric (0-1) indicating vital rates affected (default is all).</p></dd>
 
 
-<dt><code>density_stages</code></dt>
+    <dt><code>density_stages</code></dt>
 <dd><p>Array of booleans or numeric (0-1) for each stage to indicate (the degree to) which stages are affected by density (default is 1 for all stages).</p></dd>
 
 
-<dt><code>translocation</code></dt>
+    <dt><code>translocation</code></dt>
 <dd><p>Simulator-dependent function, attribute or list of attributes for describing/parameterizing translocation (management) strategies utilized (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>harvest</code></dt>
+    <dt><code>harvest</code></dt>
 <dd><p>Simulator-dependent function, attribute or list of attributes for describing/parameterizing a harvest (organism removal/hunting) strategy (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>mortality</code></dt>
+    <dt><code>mortality</code></dt>
 <dd><p>Simulator-dependent function, attribute or list of attributes to describe/parameterize a spatio-temporal mortality strategy (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>dispersal</code></dt>
+    <dt><code>dispersal</code></dt>
 <dd><p>Simulator-dependent function, attribute or list of attributes for describing/parameterizing the dispersal (migration) strategy utilized (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>dispersal_stages</code></dt>
+    <dt><code>dispersal_stages</code></dt>
 <dd><p>Array of relative dispersal (0-1) for each stage
 to indicate the degree to which each stage participates in dispersal
 (default is 1 for all stages). This factor modifies dispersal
 proportion, not dispersal rate.</p></dd>
 
 
-<dt><code>dispersal_source_n_k</code></dt>
+    <dt><code>dispersal_source_n_k</code></dt>
 <dd><p>Simulator-dependent attribute for describing/parameterizing dispersal dependent on source population abundance divided by carrying capacity (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>dispersal_target_k</code></dt>
+    <dt><code>dispersal_target_k</code></dt>
 <dd><p>Simulator-dependent attribute for describing/parameterizing dispersal dependent on target population carrying capacity (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>dispersal_target_n</code></dt>
+    <dt><code>dispersal_target_n</code></dt>
 <dd><p>Simulator-dependent attribute (default is list with <em>threshold</em> and <em>cutoff</em>) of attributes for describing/parameterizing dispersal dependent on target population abundance (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>dispersal_target_n_k</code></dt>
+    <dt><code>dispersal_target_n_k</code></dt>
 <dd><p>Simulator-dependent attribute (default is list with <em>threshold</em> and <em>cutoff</em>) of attributes for describing/parameterizing dispersal dependent on target population abundance/capacity (see <code><a href="population_simulator.html">population_simulator</a></code>).</p></dd>
 
 
-<dt><code>abundance_threshold</code></dt>
+    <dt><code>abundance_threshold</code></dt>
 <dd><p>Abundance threshold (that needs to be exceeded) for each population to persist.</p></dd>
 
 
-<dt><code>simulation_order</code></dt>
+    <dt><code>simulation_order</code></dt>
 <dd><p>A vector of simulation process names in configured order of execution (default is "transition", "translocation", "harvest", "mortality", "dispersal", "results").</p></dd>
 
 
-<dt><code>results_selection</code></dt>
+    <dt><code>results_selection</code></dt>
 <dd><p>List of attributes to be included in the returned results of each simulation run, selected from: "abundance", "ema", "extirpation", "extinction_location", "harvested", "occupancy"; "summarize" or "replicate".</p></dd>
 
 
-<dt><code>result_stages</code></dt>
+    <dt><code>result_stages</code></dt>
 <dd><p>Array of booleans or numeric (0, 1, 2, ...) for each stage to indicate which stages are included/combined (each unique digit &gt; 0; optionally named) in the results (default is 1 for all stages).</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>template_model</code></dt>
+    <dt><code>template_model</code></dt>
 <dd><p>Nested template model for fixed (non-sampled) attributes for shallow cloning.</p></dd>
 
 
-<dt><code>sample_attributes</code></dt>
+    <dt><code>sample_attributes</code></dt>
 <dd><p>Vector of sample attribute names (only).</p></dd>
 
 
-<dt><code>required_attributes</code></dt>
+    <dt><code>required_attributes</code></dt>
 <dd><p>Vector of required attribute names (only), i.e. those needed to run a simulation.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -249,70 +249,66 @@ proportion, not dispersal rate.</p></dd>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-PopulationModel-new"><code>PopulationModel$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-PopulationModel-initialize"><code>PopulationModel$new()</code></a></p></li>
 <li><p><a href="#method-PopulationModel-list_consistency"><code>PopulationModel$list_consistency()</code></a></p></li>
 <li><p><a href="#method-PopulationModel-clone"><code>PopulationModel$clone()</code></a></p></li>
-</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="get_attribute_names"><a href="SimulationModel.html#method-get_attribute_names"><code>poems::SimulationModel$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="get_attributes"><a href="SimulationModel.html#method-get_attributes"><code>poems::SimulationModel$get_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="incomplete_attributes"><a href="SimulationModel.html#method-incomplete_attributes"><code>poems::SimulationModel$incomplete_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="inconsistent_attributes"><a href="SimulationModel.html#method-inconsistent_attributes"><code>poems::SimulationModel$inconsistent_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="is_complete"><a href="SimulationModel.html#method-is_complete"><code>poems::SimulationModel$is_complete()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="is_consistent"><a href="SimulationModel.html#method-is_consistent"><code>poems::SimulationModel$is_consistent()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="list_completeness"><a href="SimulationModel.html#method-list_completeness"><code>poems::SimulationModel$list_completeness()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="new_clone"><a href="SimulationModel.html#method-new_clone"><code>poems::SimulationModel$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="set_attributes"><a href="SimulationModel.html#method-set_attributes"><code>poems::SimulationModel$set_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="set_sample_attributes"><a href="SimulationModel.html#method-set_sample_attributes"><code>poems::SimulationModel$set_sample_attributes()</code></a></span></li>
-</ul></details></p><hr><a id="method-PopulationModel-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="get_attribute_names"><a href="SimulationModel.html#method-get_attribute_names"><code>SimulationModel$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="get_attributes"><a href="SimulationModel.html#method-get_attributes"><code>SimulationModel$get_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="incomplete_attributes"><a href="SimulationModel.html#method-incomplete_attributes"><code>SimulationModel$incomplete_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="inconsistent_attributes"><a href="SimulationModel.html#method-inconsistent_attributes"><code>SimulationModel$inconsistent_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="is_complete"><a href="SimulationModel.html#method-is_complete"><code>SimulationModel$is_complete()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="is_consistent"><a href="SimulationModel.html#method-is_consistent"><code>SimulationModel$is_consistent()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="list_completeness"><a href="SimulationModel.html#method-list_completeness"><code>SimulationModel$list_completeness()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="new_clone"><a href="SimulationModel.html#method-new_clone"><code>SimulationModel$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="set_attributes"><a href="SimulationModel.html#method-set_attributes"><code>SimulationModel$set_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationModel" data-id="set_sample_attributes"><a href="SimulationModel.html#method-set_sample_attributes"><code>SimulationModel$set_sample_attributes()</code></a></span></li>
+</ul></details></p><hr><a id="method-PopulationModel-initialize"></a><div class="section">
+<h3 id="populationmodel-new-"><code>PopulationModel$new()</code><a class="anchor" aria-label="anchor" href="#populationmodel-new-"></a></h3>
 <p>Initialization method sets default aliases and given attributes individually and/or from a list.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/PopulationModel.html">PopulationModel</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>attribute_aliases <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-PopulationModel-list_consistency"></a><div class="section">
-<h3 id="method-list-consistency-">Method <code>list_consistency()</code><a class="anchor" aria-label="anchor" href="#method-list-consistency-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-PopulationModel-list_consistency"></a><div class="section">
+<h3 id="populationmodel-list-consistency-"><code>PopulationModel$list_consistency()</code><a class="anchor" aria-label="anchor" href="#populationmodel-list-consistency-"></a></h3>
 <p>Returns a boolean to indicate if (optionally selected or all) model attributes (such as dimensions) are consistent.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">PopulationModel</span><span class="op">$</span><span class="fu">list_consistency</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Optional array of parameter/attribute names.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>List of booleans (or NAs) to indicate consistency of selected/all attributes.</p>
 </div>
 
-</div><p></p><hr><a id="method-PopulationModel-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-PopulationModel-clone"></a><div class="section">
+<h3 id="populationmodel-clone-"><code>PopulationModel$clone()</code><a class="anchor" aria-label="anchor" href="#populationmodel-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">PopulationModel</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -322,6 +318,7 @@ proportion, not dispersal rate.</p></dd>
 </div>
 
 </div>
+
 
     </div>
 

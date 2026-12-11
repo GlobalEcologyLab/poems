@@ -8,11 +8,11 @@ classes), using simulation sample parameters (*inputs*).
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\> `Generator`
 
 ## Public fields
@@ -138,7 +138,7 @@ classes), using simulation sample parameters (*inputs*).
 
 ### Public methods
 
-- [`Generator$new()`](#method-Generator-new)
+- [`Generator$new()`](#method-Generator-initialize)
 
 - [`Generator$new_clone()`](#method-Generator-new_clone)
 
@@ -166,14 +166,15 @@ classes), using simulation sample parameters (*inputs*).
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `Generator$new()`
 
 Initialization method sets the generative template and requirements as
 well as any attributes passed via a *params* list or individually.
@@ -203,7 +204,7 @@ well as any attributes passed via a *params* list or individually.
 
 ------------------------------------------------------------------------
 
-### Method `new_clone()`
+### `Generator$new_clone()`
 
 Creates a new (re-initialized) object of the current (inherited) object
 class with optionally passed parameters.
@@ -225,7 +226,7 @@ New object of the current (inherited) class.
 
 ------------------------------------------------------------------------
 
-### Method `get_attributes()`
+### `Generator$get_attributes()`
 
 Returns a list of existing and template-generated values for selected
 attributes or attribute aliases (when array of parameter names
@@ -248,7 +249,7 @@ List of selected or all attributes values.
 
 ------------------------------------------------------------------------
 
-### Method `generate()`
+### `Generator$generate()`
 
 Returns a list of generated output values (attributes) corresponding to
 the sample input values (attributes).
@@ -270,7 +271,7 @@ error/warning messages.
 
 ------------------------------------------------------------------------
 
-### Method `add_file_template()`
+### `Generator$add_file_template()`
 
 Adds a file template for reading raster/RData(RDS)/CSV files for a given
 model attribute.
@@ -308,7 +309,7 @@ model attribute.
 
 ------------------------------------------------------------------------
 
-### Method `add_function_template()`
+### `Generator$add_function_template()`
 
 Adds a function template for running a user-defined function to
 calculate a given model attribute.
@@ -336,7 +337,7 @@ calculate a given model attribute.
 
 ------------------------------------------------------------------------
 
-### Method `add_distribution_template()`
+### `Generator$add_distribution_template()`
 
 Adds a distribution template for generating a given model attribute via
 sampling a distribution.
@@ -389,7 +390,7 @@ sampling a distribution.
 
 ------------------------------------------------------------------------
 
-### Method `read_file()`
+### `Generator$read_file()`
 
 Reads and returns the value of a model attribute from a file using the
 corresponding file template and simulation sample parameters.
@@ -410,7 +411,7 @@ Model attribute value read from a file.
 
 ------------------------------------------------------------------------
 
-### Method `run_function()`
+### `Generator$run_function()`
 
 Returns the calculated value of a model attribute using the
 corresponding function template and model simulation sample parameters.
@@ -431,7 +432,7 @@ Model attribute value calculated using a function.
 
 ------------------------------------------------------------------------
 
-### Method `sample_distribution()`
+### `Generator$sample_distribution()`
 
 Returns the calculated value of a model attribute using the
 corresponding distribution template and simulation sample parameters.
@@ -453,7 +454,7 @@ Model attribute value calculated via distribution sampling.
 
 ------------------------------------------------------------------------
 
-### Method `add_generative_requirements()`
+### `Generator$add_generative_requirements()`
 
 Adds attribute names and the template setting (*"file"*, *"function"* or
 *"distribution"*) that is required to generate their values (via a
@@ -476,7 +477,7 @@ Adds attribute names and the template setting (*"file"*, *"function"* or
 
 ------------------------------------------------------------------------
 
-### Method `generative_requirements_satisfied()`
+### `Generator$generative_requirements_satisfied()`
 
 Returns a boolean to indicate that all the file, function and/or
 distribution template settings that are required for attribute
@@ -493,7 +494,7 @@ are present.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `Generator$clone()`
 
 The objects of this class are cloneable with this method.
 

@@ -60,7 +60,7 @@ generation), rounding decimals, occupancy mask, and other
 
     <div class="section level2">
     <h2 id="super-class">Super class<a class="anchor" aria-label="anchor" href="#super-class"></a></h2>
-    <p><code><a href="GenerativeTemplate.html">poems::GenerativeTemplate</a></code> -&gt; <code>DispersalTemplate</code></p>
+    <p><code><a href="GenerativeTemplate.html">GenerativeTemplate</a></code> -&gt; <code>DispersalTemplate</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -76,75 +76,75 @@ generation), rounding decimals, occupancy mask, and other
 <dd><p>A brief description of what the generator generates.</p></dd>
 
 
-<dt><code>inputs</code></dt>
+    <dt><code>inputs</code></dt>
 <dd><p>An array of input attribute names for the generator.</p></dd>
 
 
-<dt><code>outputs</code></dt>
+    <dt><code>outputs</code></dt>
 <dd><p>An array of output attribute names for the generator.</p></dd>
 
 
-<dt><code>file_templates</code></dt>
+    <dt><code>file_templates</code></dt>
 <dd><p>A nested list of file template attributes.</p></dd>
 
 
-<dt><code>function_templates</code></dt>
+    <dt><code>function_templates</code></dt>
 <dd><p>A nested list of function template attributes.</p></dd>
 
 
-<dt><code>distribution_templates</code></dt>
+    <dt><code>distribution_templates</code></dt>
 <dd><p>A list of distribution template attributes.</p></dd>
 
 
-<dt><code>uses_correlations</code></dt>
+    <dt><code>uses_correlations</code></dt>
 <dd><p>A boolean to indicate that a <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object is used for generating correlated random deviates.</p></dd>
 
 
-<dt><code>spatial_correlation</code></dt>
+    <dt><code>spatial_correlation</code></dt>
 <dd><p>A <code><a href="SpatialCorrelation.html">SpatialCorrelation</a></code> (or inherited class) object for generating correlated random deviates.</p></dd>
 
 
-<dt><code>temporal_correlation</code></dt>
+    <dt><code>temporal_correlation</code></dt>
 <dd><p>Absolute correlation coefficient between simulation time steps for all grid cells (0-1; default = 1).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>decimals</code></dt>
+    <dt><code>decimals</code></dt>
 <dd><p>Number of decimal places applied to generated data outputs (default: NULL = no rounding).</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for generated (time-series) data outputs.</p></dd>
 
 
-<dt><code>dispersal_friction</code></dt>
+    <dt><code>dispersal_friction</code></dt>
 <dd><p>A <code><a href="DispersalFriction.html">DispersalFriction</a></code> (or inherited class) object for dispersal distance multiplier data.</p></dd>
 
 
-<dt><code>distance_classes</code></dt>
+    <dt><code>distance_classes</code></dt>
 <dd><p>Vector of distance interval boundaries (in km) for calculating discrete dispersal rates.</p></dd>
 
 
-<dt><code>max_distance_classes</code></dt>
+    <dt><code>max_distance_classes</code></dt>
 <dd><p>The maximum number of distance classes when they are calculated automatically via the maximum distance (default: 1000).</p></dd>
 
 
-<dt><code>distance_scale</code></dt>
+    <dt><code>distance_scale</code></dt>
 <dd><p>Scale of distance values in meters (default = 1). Usage: set to 1 for values in meters, or to 1000 for values in kilometers.</p></dd>
 
 
-<dt><code>distance_data</code></dt>
+    <dt><code>distance_data</code></dt>
 <dd><p>Data frame of distance classes including indices for the construction of compact matrices (columns: target_pop, source_pop, compact_row, distance_class).</p></dd>
 
 
-<dt><code>dispersal_function_data</code></dt>
+    <dt><code>dispersal_function_data</code></dt>
 <dd><p>Data frame of discrete dispersal function values. Optional first column may provide distance intervals (non-inclusive lower bounds).</p></dd>
 
 
-<dt><code>dispersal_proportion</code></dt>
+    <dt><code>dispersal_proportion</code></dt>
 <dd><p>Dispersal function:
 <em>p*exp(-distance/b)</em> <em>p</em> parameter. Represents the proportion
 and limit of dispersers between model cells. This represents a maximum
@@ -153,11 +153,11 @@ density and carrying capacity may limit the actual proportion of
 dispersers.</p></dd>
 
 
-<dt><code>dispersal_breadth</code></dt>
+    <dt><code>dispersal_breadth</code></dt>
 <dd><p>Dispersal function: <em>p*exp(-distance/b)</em> <em>b</em> parameter. Represents the breadth of the dispersal between model cells. Typically estimated via average migration distance.</p></dd>
 
 
-<dt><code>dispersal_max_distance</code></dt>
+    <dt><code>dispersal_max_distance</code></dt>
 <dd><p>Dispersal maximum distance or range (<em>r</em>) parameter limits the use of the dispersal function: <em>p*exp(-distance/b)</em>. The function is utilized when <em>distance &lt;= r</em> otherwise the dispersal rate is set to zero.</p></dd>
 
 
@@ -168,17 +168,14 @@ dispersers.</p></dd>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-DispersalTemplate-clone"><code>DispersalTemplate$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenerativeTemplate" data-id="initialize"><a href="GenerativeTemplate.html#method-initialize"><code>poems::GenerativeTemplate$initialize()</code></a></span></li>
+<p></p><ul><li><p><a href="#method-DispersalTemplate-clone"><code>DispersalTemplate$clone()</code></a></p></li>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenerativeTemplate" data-id="initialize"><a href="GenerativeTemplate.html#method-initialize"><code>GenerativeTemplate$initialize()</code></a></span></li>
 </ul></details></p><hr><a id="method-DispersalTemplate-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+<h3 id="dispersaltemplate-clone-"><code>DispersalTemplate$clone()</code><a class="anchor" aria-label="anchor" href="#dispersaltemplate-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">DispersalTemplate</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -188,6 +185,7 @@ dispersers.</p></dd>
 </div>
 
 </div>
+
 
     </div>
 

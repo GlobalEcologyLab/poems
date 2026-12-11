@@ -348,16 +348,26 @@ ibra_rmax <- cbind(tasmania_ibra_data,
   rmax_upper = round(rmax / 0.75, 2)
 )
 ibra_rmax
-#>   index key abbr                        name rmax_lower rmax_mean rmax_upper
-#> 1     1   A  FUR                    Furneaux       2.70       4.5       6.00
-#> 2     2   B  BEN                  Ben Lomond       2.16       3.6       4.80
-#> 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0       2.67
-#> 4     4   D  TSE        Tasmanian South East       1.02       1.7       2.27
-#> 5     5   E   TW              Tasmanian West       1.08       1.8       2.40
-#> 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8       3.73
-#> 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6       3.47
-#> 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6       4.80
-#> 9     9   I  KIN                        King       2.94       4.9       6.53
+#>   index key abbr                        name rmax_lower rmax_mean
+#> 1     1   A  FUR                    Furneaux       2.70       4.5
+#> 2     2   B  BEN                  Ben Lomond       2.16       3.6
+#> 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0
+#> 4     4   D  TSE        Tasmanian South East       1.02       1.7
+#> 5     5   E   TW              Tasmanian West       1.08       1.8
+#> 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8
+#> 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6
+#> 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6
+#> 9     9   I  KIN                        King       2.94       4.9
+#>   rmax_upper
+#> 1       6.00
+#> 2       4.80
+#> 3       2.67
+#> 4       2.27
+#> 5       2.40
+#> 6       3.73
+#> 7       3.47
+#> 8       4.80
+#> 9       6.53
 ```
 
 ## Step 2: Setup the translocation function
@@ -616,10 +626,10 @@ head(dispersal_gen$distance_data$base, 10)
 #> X13         13          1          10              3
 table(dispersal_gen$distance_data$base$distance_class)
 #> 
-#>     2     3     4     5     6     7     8     9    10    11    12    13    14 
-#>  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 28286 
-#>    15 
-#> 26086
+#>     2     3     4     5     6     7     8     9    10    11    12    13 
+#>  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 
+#>    14    15 
+#> 28286 26086
 ```
 
 Like with the `rmax_gen` defined above, we can test our dispersal
@@ -682,8 +692,8 @@ plot of chunk unnamed-chunk-13
 ``` r
 
 dev.off()
-#> pdf 
-#>   2
+#> null device 
+#>           1
 ```
 
 Now that we’re happy the curve follows the right form, we can generate
@@ -1085,28 +1095,28 @@ head(sample_data)
 }
 sample_data <- sample_data[, c(9, 1:8)]
 sample_data
-#>    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p dispersal_b
-#> 1  GFUR0745     0.97          0.72               0.31        0.21          15
-#> 2  PEZO0880     0.92          0.33               0.12        0.26           6
-#> 3  NWRT4531     0.95          0.05               0.47        0.32          21
-#> 4  QFAA0197     0.94          0.50               0.61        0.15          10
-#> 5  TDPB8128     0.98          0.85               0.39        0.38          37
-#> 6  ZWCU8467     0.98          0.94               0.67        0.18          32
-#> 7  HQPY9567     0.96          0.17               0.06        0.07          28
-#> 8  LROH7589     0.93          0.21               0.54        0.11          23
-#> 9  CETL2983     0.91          0.58               0.22        0.26          34
-#> 10 ZOXX4201     0.92          0.64               0.19        0.36          16
-#>    dispersal_n_k_threshold max_dens trans_n
-#> 1                     0.84      300      92
-#> 2                     0.94      497      71
-#> 3                     0.95      341      14
-#> 4                     0.70      232      27
-#> 5                     0.74      106      53
-#> 6                     0.77      455      37
-#> 7                     1.00      200      78
-#> 8                     0.88      393      44
-#> 9                     0.85      278      85
-#> 10                    0.79      128      61
+#>    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p
+#> 1  GFUR0745     0.97          0.72               0.31        0.21
+#> 2  PEZO0880     0.92          0.33               0.12        0.26
+#> 3  NWRT4531     0.95          0.05               0.47        0.32
+#> 4  QFAA0197     0.94          0.50               0.61        0.15
+#> 5  TDPB8128     0.98          0.85               0.39        0.38
+#> 6  ZWCU8467     0.98          0.94               0.67        0.18
+#> 7  HQPY9567     0.96          0.17               0.06        0.07
+#> 8  LROH7589     0.93          0.21               0.54        0.11
+#> 9  CETL2983     0.91          0.58               0.22        0.26
+#> 10 ZOXX4201     0.92          0.64               0.19        0.36
+#>    dispersal_b dispersal_n_k_threshold max_dens trans_n
+#> 1           15                    0.84      300      92
+#> 2            6                    0.94      497      71
+#> 3           21                    0.95      341      14
+#> 4           10                    0.70      232      27
+#> 5           37                    0.74      106      53
+#> 6           32                    0.77      455      37
+#> 7           28                    1.00      200      78
+#> 8           23                    0.88      393      44
+#> 9           34                    0.85      278      85
+#> 10          16                    0.79      128      61
 ```
 
 We we can run a simulation for each set (or row) of sampled parameters.
@@ -1143,7 +1153,7 @@ system.time({
   run_output <- sim_manager$run()
 })
 #>    user  system elapsed 
-#>   3.777   0.422   4.213
+#>   1.167   0.040   1.242
 run_output$summary
 #> [1] "10 of 10 sample models ran and saved results successfully with warnings"
 ```

@@ -72,7 +72,7 @@ It generates a data frame of sample values.</p>
 
     <div class="section level2">
     <h2 id="super-class">Super class<a class="anchor" aria-label="anchor" href="#super-class"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code>LatinHypercubeSampler</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code>LatinHypercubeSampler</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -88,7 +88,7 @@ It generates a data frame of sample values.</p>
 <dd><p>A vector of sample parameter names.</p></dd>
 
 
-<dt><code>parameter_distributions</code></dt>
+    <dt><code>parameter_distributions</code></dt>
 <dd><p>A list of sample distribution values (nested list with appropriate parameters).</p></dd>
 
 
@@ -99,8 +99,7 @@ It generates a data frame of sample values.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-LatinHypercubeSampler-new"><code>LatinHypercubeSampler$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-LatinHypercubeSampler-initialize"><code>LatinHypercubeSampler$new()</code></a></p></li>
 <li><p><a href="#method-LatinHypercubeSampler-set_class_parameter"><code>LatinHypercubeSampler$set_class_parameter()</code></a></p></li>
 <li><p><a href="#method-LatinHypercubeSampler-set_uniform_parameter"><code>LatinHypercubeSampler$set_uniform_parameter()</code></a></p></li>
 <li><p><a href="#method-LatinHypercubeSampler-set_normal_parameter"><code>LatinHypercubeSampler$set_normal_parameter()</code></a></p></li>
@@ -111,49 +110,47 @@ It generates a data frame of sample values.</p>
 <li><p><a href="#method-LatinHypercubeSampler-set_triangular_parameter"><code>LatinHypercubeSampler$set_triangular_parameter()</code></a></p></li>
 <li><p><a href="#method-LatinHypercubeSampler-generate_samples"><code>LatinHypercubeSampler$generate_samples()</code></a></p></li>
 <li><p><a href="#method-LatinHypercubeSampler-clone"><code>LatinHypercubeSampler$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>poems::GenericClass$new_clone()</code></a></span></li>
-</ul></details></p><hr><a id="method-LatinHypercubeSampler-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>GenericClass$new_clone()</code></a></span></li>
+</ul></details></p><hr><a id="method-LatinHypercubeSampler-initialize"></a><div class="section">
+<h3 id="latinhypercubesampler-new-"><code>LatinHypercubeSampler$new()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-new-"></a></h3>
 <p>Initialization method sets parameter names when provided.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/LatinHypercubeSampler.html">LatinHypercubeSampler</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>parameter_names <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_names</code></dt>
 <dd><p>Optional vector of sample parameter names.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Additional parameters passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_class_parameter"></a><div class="section">
-<h3 id="method-set-class-parameter-">Method <code>set_class_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-class-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_class_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-class-parameter-"><code>LatinHypercubeSampler$set_class_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-class-parameter-"></a></h3>
 <p>Sets a parameter to sampled from a vector of classes.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_class_parameter</span><span class="op">(</span><span class="va">parameter_name</span>, <span class="va">classes</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>classes</code></dt>
+      <dt><code>classes</code></dt>
 <dd><p>Vector of class values.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_uniform_parameter"></a><div class="section">
-<h3 id="method-set-uniform-parameter-">Method <code>set_uniform_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-uniform-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_uniform_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-uniform-parameter-"><code>LatinHypercubeSampler$set_uniform_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-uniform-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">uniform</a></code> distribution with lower and upper bounds, optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_uniform_parameter</span><span class="op">(</span></span>
@@ -162,31 +159,28 @@ It generates a data frame of sample values.</p>
 <span>  upper <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>lower</code></dt>
+      <dt><code>lower</code></dt>
 <dd><p>Lower bound of the uniform distribution (default = 0).</p></dd>
 
-
-<dt><code>upper</code></dt>
+      <dt><code>upper</code></dt>
 <dd><p>Upper bound of the uniform distribution (default = 1).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals applied to generated samples.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_normal_parameter"></a><div class="section">
-<h3 id="method-set-normal-parameter-">Method <code>set_normal_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-normal-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_normal_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-normal-parameter-"><code>LatinHypercubeSampler$set_normal_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-normal-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">normal</a></code> distribution with mean and standard deviation, optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_normal_parameter</span><span class="op">(</span></span>
@@ -195,51 +189,47 @@ It generates a data frame of sample values.</p>
 <span>  sd <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>mean</code></dt>
+      <dt><code>mean</code></dt>
 <dd><p>Mean parameter for the normal distribution (default = 0).</p></dd>
 
-
-<dt><code>sd</code></dt>
+      <dt><code>sd</code></dt>
 <dd><p>Standard deviation parameter for the normal distribution (default = 1).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals applied to generated samples.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_poisson_parameter"></a><div class="section">
-<h3 id="method-set-poisson-parameter-">Method <code>set_poisson_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-poisson-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_poisson_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-poisson-parameter-"><code>LatinHypercubeSampler$set_poisson_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-poisson-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/r/stats/Poisson.html" class="external-link">Poisson</a></code> distribution with lambda parameter. Produces integers.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_poisson_parameter</span><span class="op">(</span><span class="va">parameter_name</span>, lambda <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>lambda</code></dt>
+      <dt><code>lambda</code></dt>
 <dd><p>Lambda parameter for the Poisson distribution. Must be positive (default = 1).</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_lognormal_parameter"></a><div class="section">
-<h3 id="method-set-lognormal-parameter-">Method <code>set_lognormal_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-lognormal-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_lognormal_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-lognormal-parameter-"><code>LatinHypercubeSampler$set_lognormal_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-lognormal-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">lognormal</a></code> distribution with log mean and log standard deviation, optionally expressed as regular mean and SD (overriding log mean/sd), and optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_lognormal_parameter</span><span class="op">(</span></span>
@@ -250,39 +240,34 @@ It generates a data frame of sample values.</p>
 <span>  sd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>meanlog</code></dt>
+      <dt><code>meanlog</code></dt>
 <dd><p>Log mean parameter for the lognormal distribution (default = 0).</p></dd>
 
-
-<dt><code>sdlog</code></dt>
+      <dt><code>sdlog</code></dt>
 <dd><p>Log standard deviation parameter for the lognormal distribution (default = 1).</p></dd>
 
-
-<dt><code>mean</code></dt>
+      <dt><code>mean</code></dt>
 <dd><p>Optional (overriding) regular mean parameter for the lognormal distribution (default = NULL).</p></dd>
 
-
-<dt><code>sd</code></dt>
+      <dt><code>sd</code></dt>
 <dd><p>Optional (overriding) standard deviation parameter for the lognormal distribution (default = NULL).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals applied to generated samples.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_beta_parameter"></a><div class="section">
-<h3 id="method-set-beta-parameter-">Method <code>set_beta_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-beta-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_beta_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-beta-parameter-"><code>LatinHypercubeSampler$set_beta_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-beta-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">beta</a></code> distribution configured with alpha and beta parameters, or optionally with mean and standard deviation (overriding alpha and beta), and optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_beta_parameter</span><span class="op">(</span></span>
@@ -293,39 +278,34 @@ It generates a data frame of sample values.</p>
 <span>  sd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>alpha</code></dt>
+      <dt><code>alpha</code></dt>
 <dd><p>Shaping (towards 1) parameter (&gt; 0) for the beta distribution (default = 1).</p></dd>
 
-
-<dt><code>beta</code></dt>
+      <dt><code>beta</code></dt>
 <dd><p>Shaping (towards 0) parameter (&gt; 0) for the beta distribution (default = 1).</p></dd>
 
-
-<dt><code>mean</code></dt>
+      <dt><code>mean</code></dt>
 <dd><p>Optional (overriding) mean parameter for the beta distribution (default = NULL).</p></dd>
 
-
-<dt><code>sd</code></dt>
+      <dt><code>sd</code></dt>
 <dd><p>Optional (overriding) standard deviation parameter for the beta distribution (default = NULL).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals applied to generated samples.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_truncnorm_parameter"></a><div class="section">
-<h3 id="method-set-truncnorm-parameter-">Method <code>set_truncnorm_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-truncnorm-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_truncnorm_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-truncnorm-parameter-"><code>LatinHypercubeSampler$set_truncnorm_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-truncnorm-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/pkg/truncnorm/man/dtruncnorm.html" class="external-link">truncated normal</a></code> distribution with mean, standard deviation, and lower and upper bounds, optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_truncnorm_parameter</span><span class="op">(</span></span>
@@ -336,39 +316,34 @@ It generates a data frame of sample values.</p>
 <span>  upper <span class="op">=</span> <span class="cn">Inf</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>mean</code></dt>
+      <dt><code>mean</code></dt>
 <dd><p>Mean parameter of the truncated normal distribution (default = 0).</p></dd>
 
-
-<dt><code>sd</code></dt>
+      <dt><code>sd</code></dt>
 <dd><p>Standard deviation of the truncated normal distribution (default = 1).</p></dd>
 
-
-<dt><code>lower</code></dt>
+      <dt><code>lower</code></dt>
 <dd><p>Lower bound of the truncated normal distribution (default = -Inf, meaning no lower bound).</p></dd>
 
-
-<dt><code>upper</code></dt>
+      <dt><code>upper</code></dt>
 <dd><p>Upper bound of the truncated normal distribution (default = Inf, meaning no upper bound).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals that generated samples are rounded to.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-set_triangular_parameter"></a><div class="section">
-<h3 id="method-set-triangular-parameter-">Method <code>set_triangular_parameter()</code><a class="anchor" aria-label="anchor" href="#method-set-triangular-parameter-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-set_triangular_parameter"></a><div class="section">
+<h3 id="latinhypercubesampler-set-triangular-parameter-"><code>LatinHypercubeSampler$set_triangular_parameter()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-set-triangular-parameter-"></a></h3>
 <p>Sets a parameter to be sampled from a <code><a href="https://rdrr.io/pkg/metRology/man/dtri.html" class="external-link">triangular</a></code> distribution with lower and upper bounds and mode (peak), optionally rounded to a specified number of decimal places.</p><div class="section">
 <h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">set_triangular_parameter</span><span class="op">(</span></span>
@@ -378,65 +353,57 @@ It generates a data frame of sample values.</p>
 <span>  mode <span class="op">=</span> <span class="op">(</span><span class="va">lower</span> <span class="op">+</span> <span class="va">upper</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span>,</span>
 <span>  decimals <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>parameter_name</code></dt>
 <dd><p>Character string name of sample parameter.</p></dd>
 
-
-<dt><code>lower</code></dt>
+      <dt><code>lower</code></dt>
 <dd><p>Lower bound of the triangular distribution (default = 0).</p></dd>
 
-
-<dt><code>upper</code></dt>
+      <dt><code>upper</code></dt>
 <dd><p>Upper bound of the triangular distribution (default = 1).</p></dd>
 
-
-<dt><code>mode</code></dt>
+      <dt><code>mode</code></dt>
 <dd><p>Mode (or peak) of the triangular distribution (default = (lower + upper)/2).</p></dd>
 
-
-<dt><code>decimals</code></dt>
+      <dt><code>decimals</code></dt>
 <dd><p>Optional number of decimals applied to generated samples.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-generate_samples"></a><div class="section">
-<h3 id="method-generate-samples-">Method <code>generate_samples()</code><a class="anchor" aria-label="anchor" href="#method-generate-samples-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-generate_samples"></a><div class="section">
+<h3 id="latinhypercubesampler-generate-samples-"><code>LatinHypercubeSampler$generate_samples()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-generate-samples-"></a></h3>
 <p>Generates Latin hypercube sample data (via <code><a href="https://rdrr.io/pkg/lhs/man/randomLHS.html" class="external-link">randomLHS</a></code>) for the set parameters using corresponding distributions.</p><div class="section">
 <h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">generate_samples</span><span class="op">(</span>number <span class="op">=</span> <span class="fl">10</span>, random_seed <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>number</code></dt>
 <dd><p>Number of samples to generate (default = 10).</p></dd>
 
-
-<dt><code>random_seed</code></dt>
+      <dt><code>random_seed</code></dt>
 <dd><p>Optional seed for the random generation of samples.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>A data frame of generated sample values.</p>
 </div>
 
-</div><p></p><hr><a id="method-LatinHypercubeSampler-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-LatinHypercubeSampler-clone"></a><div class="section">
+<h3 id="latinhypercubesampler-clone-"><code>LatinHypercubeSampler$clone()</code><a class="anchor" aria-label="anchor" href="#latinhypercubesampler-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LatinHypercubeSampler</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -446,6 +413,7 @@ It generates a data frame of sample values.</p>
 </div>
 
 </div>
+
 
     </div>
 

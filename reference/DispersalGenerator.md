@@ -20,13 +20,13 @@ of changing dispersal rates.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\>
-[`poems::SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
+[`SpatialModel`](https://globalecologylab.github.io/poems/reference/SpatialModel.md)
 -\>
-[`poems::Generator`](https://globalecologylab.github.io/poems/reference/Generator.md)
+[`Generator`](https://globalecologylab.github.io/poems/reference/Generator.md)
 -\> `DispersalGenerator`
 
 ## Public fields
@@ -215,7 +215,7 @@ of changing dispersal rates.
 
 ### Public methods
 
-- [`DispersalGenerator$new()`](#method-DispersalGenerator-new)
+- [`DispersalGenerator$new()`](#method-DispersalGenerator-initialize)
 
 - [`DispersalGenerator$generative_requirements_satisfied()`](#method-DispersalGenerator-generative_requirements_satisfied)
 
@@ -231,24 +231,25 @@ of changing dispersal rates.
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
-- [`poems::Generator$add_distribution_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_distribution_template)
-- [`poems::Generator$add_file_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_file_template)
-- [`poems::Generator$add_function_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_function_template)
-- [`poems::Generator$add_generative_requirements()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_generative_requirements)
-- [`poems::Generator$generate()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-generate)
-- [`poems::Generator$get_attributes()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-get_attributes)
-- [`poems::Generator$new_clone()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-new_clone)
-- [`poems::Generator$read_file()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-read_file)
-- [`poems::Generator$run_function()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-run_function)
-- [`poems::Generator$sample_distribution()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-sample_distribution)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`Generator$add_distribution_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_distribution_template)
+- [`Generator$add_file_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_file_template)
+- [`Generator$add_function_template()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_function_template)
+- [`Generator$add_generative_requirements()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-add_generative_requirements)
+- [`Generator$generate()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-generate)
+- [`Generator$get_attributes()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-get_attributes)
+- [`Generator$new_clone()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-new_clone)
+- [`Generator$read_file()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-read_file)
+- [`Generator$run_function()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-run_function)
+- [`Generator$sample_distribution()`](https://globalecologylab.github.io/poems/reference/Generator.html#method-sample_distribution)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `DispersalGenerator$new()`
 
 Initialization method sets the generative template and requirements,
 optionally the dispersal friction object, as well as any attributes
@@ -296,7 +297,7 @@ passed via a *params* list or individually.
 
 ------------------------------------------------------------------------
 
-### Method `generative_requirements_satisfied()`
+### `DispersalGenerator$generative_requirements_satisfied()`
 
 Returns a boolean to indicate that all the default, file and/or function
 template settings that are required for attribute generation are
@@ -313,7 +314,7 @@ are present.
 
 ------------------------------------------------------------------------
 
-### Method `set_distance_classes()`
+### `DispersalGenerator$set_distance_classes()`
 
 Sets the distance classes to a sequence of values from minimum to
 maximum in steps of interval size.
@@ -342,7 +343,7 @@ maximum in steps of interval size.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_distance_matrix()`
+### `DispersalGenerator$calculate_distance_matrix()`
 
 Returns a matrix with the calculated distance (in meters by default)
 between each pair of region cells.
@@ -364,7 +365,7 @@ Matrix with distances between region cells.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_distance_data()`
+### `DispersalGenerator$calculate_distance_data()`
 
 Calculates the distance class for within-range populations using the
 set/provided distance classes. Also calculates indices for constructing
@@ -387,7 +388,7 @@ compact matrices.
 
 ------------------------------------------------------------------------
 
-### Method `calculate_dispersals()`
+### `DispersalGenerator$calculate_dispersals()`
 
 Calculates, using the conditional dispersal limiting function for a
 simulation sample, a dispersal matrix, or a list of data frames of
@@ -414,7 +415,7 @@ met (for simulation logging).
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `DispersalGenerator$clone()`
 
 The objects of this class are cloneable with this method.
 

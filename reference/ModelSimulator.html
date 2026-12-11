@@ -48,7 +48,7 @@ simulation function, storing results, and generating success/error statuses.</p>
 
     <div class="section level2">
     <h2 id="super-class">Super class<a class="anchor" aria-label="anchor" href="#super-class"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code>ModelSimulator</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code>ModelSimulator</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -64,15 +64,15 @@ simulation function, storing results, and generating success/error statuses.</p>
 <dd><p>A SimulationModel object or an inherited class object.</p></dd>
 
 
-<dt><code>simulation_function</code></dt>
+    <dt><code>simulation_function</code></dt>
 <dd><p>Name (character string) or direct assignment (assigned or loaded via source path) of the simulation function, which takes a <code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) as an input and returns the simulation results.</p></dd>
 
 
-<dt><code>sample_id</code></dt>
+    <dt><code>sample_id</code></dt>
 <dd><p>An identifier for the simulation sample.</p></dd>
 
 
-<dt><code>results</code></dt>
+    <dt><code>results</code></dt>
 <dd><p>A list of result structures.</p></dd>
 
 
@@ -83,14 +83,13 @@ simulation function, storing results, and generating success/error statuses.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-ModelSimulator-new"><code>ModelSimulator$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-ModelSimulator-initialize"><code>ModelSimulator$new()</code></a></p></li>
 <li><p><a href="#method-ModelSimulator-new_clone"><code>ModelSimulator$new_clone()</code></a></p></li>
 <li><p><a href="#method-ModelSimulator-get_attribute"><code>ModelSimulator$get_attribute()</code></a></p></li>
 <li><p><a href="#method-ModelSimulator-run"><code>ModelSimulator$run()</code></a></p></li>
 <li><p><a href="#method-ModelSimulator-clone"><code>ModelSimulator$clone()</code></a></p></li>
-</ul></div><p></p><hr><a id="method-ModelSimulator-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p></p><hr><a id="method-ModelSimulator-initialize"></a><div class="section">
+<h3 id="modelsimulator-new-"><code>ModelSimulator$new()</code><a class="anchor" aria-label="anchor" href="#modelsimulator-new-"></a></h3>
 <p>Initialization method sets the population model, and optionally the simulation function, the sample ID, and any attached attributes listed individually.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/ModelSimulator.html">ModelSimulator</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
@@ -99,89 +98,82 @@ simulation function, storing results, and generating success/error statuses.</p>
 <span>  sample_id <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>simulation_model</code></dt>
 <dd><p>A <code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) object (can be set later).</p></dd>
 
-
-<dt><code>simulation_function</code></dt>
+      <dt><code>simulation_function</code></dt>
 <dd><p>Optional name (character string) or direct assignment (assigned or loaded via source path) of the simulation function, which takes a <code><a href="SimulationModel.html">SimulationModel</a></code> (or inherited class) as an input and returns the simulation results.</p></dd>
 
-
-<dt><code>sample_id</code></dt>
+      <dt><code>sample_id</code></dt>
 <dd><p>Optional identifier for the simulation sample.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Additional parameters passed individually are attached.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-ModelSimulator-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ModelSimulator-new_clone"></a><div class="section">
+<h3 id="modelsimulator-new-clone-"><code>ModelSimulator$new_clone()</code><a class="anchor" aria-label="anchor" href="#modelsimulator-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ModelSimulator</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-ModelSimulator-get_attribute"></a><div class="section">
-<h3 id="method-get-attribute-">Method <code>get_attribute()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ModelSimulator-get_attribute"></a><div class="section">
+<h3 id="modelsimulator-get-attribute-"><code>ModelSimulator$get_attribute()</code><a class="anchor" aria-label="anchor" href="#modelsimulator-get-attribute-"></a></h3>
 <p>Returns selected named simulator or attached attribute.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ModelSimulator</span><span class="op">$</span><span class="fu">get_attribute</span><span class="op">(</span><span class="va">param</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>param</code></dt>
 <dd><p>Name of the parameter/attribute.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>Selected parameter/attribute value.</p>
 </div>
 
-</div><p></p><hr><a id="method-ModelSimulator-run"></a><div class="section">
-<h3 id="method-run-">Method <code>run()</code><a class="anchor" aria-label="anchor" href="#method-run-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ModelSimulator-run"></a><div class="section">
+<h3 id="modelsimulator-run-"><code>ModelSimulator$run()</code><a class="anchor" aria-label="anchor" href="#modelsimulator-run-"></a></h3>
 <p>Runs a model simulator (function), stores the results, and creates a status log entry as a list.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ModelSimulator</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>A list representing a simulation log entry with a <em>successful</em> boolean and a status message template (with a placeholder for the sample identifier).</p>
 </div>
 
-</div><p></p><hr><a id="method-ModelSimulator-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-ModelSimulator-clone"></a><div class="section">
+<h3 id="modelsimulator-clone-"><code>ModelSimulator$clone()</code><a class="anchor" aria-label="anchor" href="#modelsimulator-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">ModelSimulator</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -191,6 +183,7 @@ simulation function, storing results, and generating success/error statuses.</p>
 </div>
 
 </div>
+
 
     </div>
 

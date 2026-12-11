@@ -51,7 +51,7 @@ re-generated <code><a href="Generator.html">Generator</a></code> outputs.</p>
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code><a href="SimulationResults.html">poems::SimulationResults</a></code> -&gt; <code>PopulationResults</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code><a href="SimulationResults.html">SimulationResults</a></code> -&gt; <code>PopulationResults</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -67,87 +67,87 @@ re-generated <code><a href="Generator.html">Generator</a></code> outputs.</p>
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>burn_in_steps</code></dt>
+    <dt><code>burn_in_steps</code></dt>
 <dd><p>Optional number of initial 'burn-in' time steps to be ignored.</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for each cell at each time-step of the simulation including burn-in.</p></dd>
 
 
-<dt><code>trend_interval</code></dt>
+    <dt><code>trend_interval</code></dt>
 <dd><p>Optional time-step range (indices) for trend calculations (assumes indices begin after the burn-in when utilized).</p></dd>
 
 
-<dt><code>abundance</code></dt>
+    <dt><code>abundance</code></dt>
 <dd><p>Population abundance across simulation time-steps (summary list or replicate array).</p></dd>
 
 
-<dt><code>abundance_stages</code></dt>
+    <dt><code>abundance_stages</code></dt>
 <dd><p>Population abundance for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).</p></dd>
 
 
-<dt><code>abundance_trend</code></dt>
+    <dt><code>abundance_trend</code></dt>
 <dd><p>Trend or average Sen's <code><a href="https://rdrr.io/pkg/trend/man/sens.slope.html" class="external-link">slope</a></code> of abundance (optionally across a time-step interval).</p></dd>
 
 
-<dt><code>ema</code></dt>
+    <dt><code>ema</code></dt>
 <dd><p>Array of population expected minimum abundance (EMA) across simulation time-steps.</p></dd>
 
 
-<dt><code>extirpation</code></dt>
+    <dt><code>extirpation</code></dt>
 <dd><p>Array of population extirpation times.</p></dd>
 
 
-<dt><code>extinction_location</code></dt>
+    <dt><code>extinction_location</code></dt>
 <dd><p>The weighted centroid of cells occupied in the time-step prior to the extirpation of all populations (if it occurred).</p></dd>
 
 
-<dt><code>harvested</code></dt>
+    <dt><code>harvested</code></dt>
 <dd><p>Number of animals harvested from each population across simulation time-steps (summary list or replicate array).</p></dd>
 
 
-<dt><code>harvested_stages</code></dt>
+    <dt><code>harvested_stages</code></dt>
 <dd><p>Number of animals harvested from each population for combined stages across simulation time-steps (list of summary lists or replicate arrays for each combined stage).</p></dd>
 
 
-<dt><code>occupancy</code></dt>
+    <dt><code>occupancy</code></dt>
 <dd><p>Array of the number of populations occupied at each time-step.</p></dd>
 
 
-<dt><code>all</code></dt>
+    <dt><code>all</code></dt>
 <dd><p>Nested simulation results for all cells.</p></dd>
 
 
-<dt><code>parent</code></dt>
+    <dt><code>parent</code></dt>
 <dd><p>Parent simulation results for individual cells.</p></dd>
 
 
-<dt><code>default</code></dt>
+    <dt><code>default</code></dt>
 <dd><p>Default value/attribute utilized when applying primitive metric functions (e.g. max) to the results.</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -158,23 +158,21 @@ re-generated <code><a href="Generator.html">Generator</a></code> outputs.</p>
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-PopulationResults-clone"><code>PopulationResults$clone()</code></a></p></li>
-</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attribute_names"><a href="SimulationResults.html#method-get_attribute_names"><code>poems::SimulationResults$get_attribute_names()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attributes"><a href="SimulationResults.html#method-get_attributes"><code>poems::SimulationResults$get_attributes()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="initialize"><a href="SimulationResults.html#method-initialize"><code>poems::SimulationResults$initialize()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="new_clone"><a href="SimulationResults.html#method-new_clone"><code>poems::SimulationResults$new_clone()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="set_attributes"><a href="SimulationResults.html#method-set_attributes"><code>poems::SimulationResults$set_attributes()</code></a></span></li>
+<p></p><ul><li><p><a href="#method-PopulationResults-clone"><code>PopulationResults$clone()</code></a></p></li>
+</ul></div><p><details><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attribute_names"><a href="SimulationResults.html#method-get_attribute_names"><code>SimulationResults$get_attribute_names()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="get_attributes"><a href="SimulationResults.html#method-get_attributes"><code>SimulationResults$get_attributes()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="initialize"><a href="SimulationResults.html#method-initialize"><code>SimulationResults$initialize()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="new_clone"><a href="SimulationResults.html#method-new_clone"><code>SimulationResults$new_clone()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="SimulationResults" data-id="set_attributes"><a href="SimulationResults.html#method-set_attributes"><code>SimulationResults$set_attributes()</code></a></span></li>
 </ul></details></p><hr><a id="method-PopulationResults-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+<h3 id="populationresults-clone-"><code>PopulationResults$clone()</code><a class="anchor" aria-label="anchor" href="#populationresults-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">PopulationResults</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -184,6 +182,7 @@ re-generated <code><a href="Generator.html">Generator</a></code> outputs.</p>
 </div>
 
 </div>
+
 
     </div>
 

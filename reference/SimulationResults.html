@@ -51,7 +51,7 @@ spatially-explicit simulation results, as well as optional re-generated
 
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code><a href="GenericModel.html">poems::GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">poems::SpatialModel</a></code> -&gt; <code>SimulationResults</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code><a href="GenericModel.html">GenericModel</a></code> -&gt; <code><a href="SpatialModel.html">SpatialModel</a></code> -&gt; <code>SimulationResults</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -67,47 +67,47 @@ spatially-explicit simulation results, as well as optional re-generated
 <dd><p>A vector of model attribute names.</p></dd>
 
 
-<dt><code>region</code></dt>
+    <dt><code>region</code></dt>
 <dd><p>A <code><a href="Region.html">Region</a></code> (or inherited class) object specifying the study region.</p></dd>
 
 
-<dt><code>coordinates</code></dt>
+    <dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>time_steps</code></dt>
+    <dt><code>time_steps</code></dt>
 <dd><p>Number of simulation time steps.</p></dd>
 
 
-<dt><code>burn_in_steps</code></dt>
+    <dt><code>burn_in_steps</code></dt>
 <dd><p>Optional number of initial 'burn-in' time steps to be ignored.</p></dd>
 
 
-<dt><code>occupancy_mask</code></dt>
+    <dt><code>occupancy_mask</code></dt>
 <dd><p>Optional binary mask array (matrix), data frame, or raster (stack) for each cell at each time-step of the simulation including burn-in.</p></dd>
 
 
-<dt><code>all</code></dt>
+    <dt><code>all</code></dt>
 <dd><p>Nested simulation results for all cells.</p></dd>
 
 
-<dt><code>parent</code></dt>
+    <dt><code>parent</code></dt>
 <dd><p>Parent simulation results for individual cells.</p></dd>
 
 
-<dt><code>default</code></dt>
+    <dt><code>default</code></dt>
 <dd><p>Default value/attribute utilized when applying primitive metric functions (e.g. max) to the results.</p></dd>
 
 
-<dt><code>attribute_aliases</code></dt>
+    <dt><code>attribute_aliases</code></dt>
 <dd><p>A list of alternative alias names for model attributes (form: <code>alias = "attribute"</code>) to be used with the set and get attributes methods.</p></dd>
 
 
-<dt><code>error_messages</code></dt>
+    <dt><code>error_messages</code></dt>
 <dd><p>A vector of error messages encountered when setting model attributes.</p></dd>
 
 
-<dt><code>warning_messages</code></dt>
+    <dt><code>warning_messages</code></dt>
 <dd><p>A vector of warning messages encountered when setting model attributes.</p></dd>
 
 
@@ -118,131 +118,122 @@ spatially-explicit simulation results, as well as optional re-generated
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-SimulationResults-new"><code>SimulationResults$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-SimulationResults-initialize"><code>SimulationResults$new()</code></a></p></li>
 <li><p><a href="#method-SimulationResults-new_clone"><code>SimulationResults$new_clone()</code></a></p></li>
 <li><p><a href="#method-SimulationResults-get_attribute_names"><code>SimulationResults$get_attribute_names()</code></a></p></li>
 <li><p><a href="#method-SimulationResults-get_attributes"><code>SimulationResults$get_attributes()</code></a></p></li>
 <li><p><a href="#method-SimulationResults-set_attributes"><code>SimulationResults$set_attributes()</code></a></p></li>
 <li><p><a href="#method-SimulationResults-clone"><code>SimulationResults$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>poems::GenericModel$get_attribute()</code></a></span></li>
-<li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>poems::GenericModel$get_attribute_aliases()</code></a></span></li>
-</ul></details></p><hr><a id="method-SimulationResults-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute"><a href="GenericModel.html#method-get_attribute"><code>GenericModel$get_attribute()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="get_attribute_aliases"><a href="GenericModel.html#method-get_attribute_aliases"><code>GenericModel$get_attribute_aliases()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="poems" data-topic="GenericModel" data-id="implicitly_attached"><a href="GenericModel.html#method-implicitly_attached"><code>GenericModel$implicitly_attached()</code></a></span></li>
+</ul></details></p><hr><a id="method-SimulationResults-initialize"></a><div class="section">
+<h3 id="simulationresults-new-"><code>SimulationResults$new()</code><a class="anchor" aria-label="anchor" href="#simulationresults-new-"></a></h3>
 <p>Initialization method sets attributes from a results list or file, and sets object attributes individually and/or from a list.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/SimulationResults.html">SimulationResults</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span>results <span class="op">=</span> <span class="cn">NULL</span>, parent <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>results</code></dt>
 <dd><p>A list containing results or a file path to simulation results.</p></dd>
 
-
-<dt><code>parent</code></dt>
+      <dt><code>parent</code></dt>
 <dd><p>Parent simulation results for individual cells (used when nesting a simulation results clone for all cells).</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters passed via a <em>params</em> list or individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationResults-new_clone"></a><div class="section">
-<h3 id="method-new-clone-">Method <code>new_clone()</code><a class="anchor" aria-label="anchor" href="#method-new-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationResults-new_clone"></a><div class="section">
+<h3 id="simulationresults-new-clone-"><code>SimulationResults$new_clone()</code><a class="anchor" aria-label="anchor" href="#simulationresults-new-clone-"></a></h3>
 <p>Creates a new (re-initialized) object of the current (inherited) object class with optionally passed parameters.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationResults</span><span class="op">$</span><span class="fu">new_clone</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>...</code></dt>
 <dd><p>Parameters passed via the inherited class constructor (defined in initialize and run via new).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>New object of the current (inherited) class.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationResults-get_attribute_names"></a><div class="section">
-<h3 id="method-get-attribute-names-">Method <code>get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#method-get-attribute-names-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationResults-get_attribute_names"></a><div class="section">
+<h3 id="simulationresults-get-attribute-names-"><code>SimulationResults$get_attribute_names()</code><a class="anchor" aria-label="anchor" href="#simulationresults-get-attribute-names-"></a></h3>
 <p>Returns an array of all attribute names including public and private model attributes, as well as attached attributes, error and warning messages.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationResults</span><span class="op">$</span><span class="fu">get_attribute_names</span><span class="op">(</span>all <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>all</code></dt>
 <dd><p>Boolean to indicate if a nested list for all cells (when present) should be also listed (default is FALSE).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>Array of all attribute names with optional inclusion of attribute names of nested results for all cells.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationResults-get_attributes"></a><div class="section">
-<h3 id="method-get-attributes-">Method <code>get_attributes()</code><a class="anchor" aria-label="anchor" href="#method-get-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationResults-get_attributes"></a><div class="section">
+<h3 id="simulationresults-get-attributes-"><code>SimulationResults$get_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationresults-get-attributes-"></a></h3>
 <p>Returns a list of values for selected attributes or attribute aliases (when array of parameter names provided) or all attributes (when no params).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationResults</span><span class="op">$</span><span class="fu">get_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="cn">NULL</span>, remove_burn_in <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>Array of attribute names to return (all when NULL).</p></dd>
 
-
-<dt><code>remove_burn_in</code></dt>
+      <dt><code>remove_burn_in</code></dt>
 <dd><p>Boolean to indicate whether or not to remove burn-in steps from the attribute values (default = TRUE; mostly for internal use).</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
 <p>List of selected or all attributes values.</p>
 </div>
 
-</div><p></p><hr><a id="method-SimulationResults-set_attributes"></a><div class="section">
-<h3 id="method-set-attributes-">Method <code>set_attributes()</code><a class="anchor" aria-label="anchor" href="#method-set-attributes-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationResults-set_attributes"></a><div class="section">
+<h3 id="simulationresults-set-attributes-"><code>SimulationResults$set_attributes()</code><a class="anchor" aria-label="anchor" href="#simulationresults-set-attributes-"></a></h3>
 <p>Sets given attributes (optionally via alias names) individually and/or from a list.</p><div class="section">
 <h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationResults</span><span class="op">$</span><span class="fu">set_attributes</span><span class="op">(</span>params <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>params</code></dt>
 <dd><p>List of parameters/attributes.</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Parameters/attributes passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-SimulationResults-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-SimulationResults-clone"></a><div class="section">
+<h3 id="simulationresults-clone-"><code>SimulationResults$clone()</code><a class="anchor" aria-label="anchor" href="#simulationresults-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationResults</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -252,6 +243,7 @@ spatially-explicit simulation results, as well as optional re-generated
 </div>
 
 </div>
+
 
     </div>
 

@@ -15,9 +15,9 @@ analysis, and generating diagnostics (see
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
+[`GenericModel`](https://globalecologylab.github.io/poems/reference/GenericModel.md)
 -\> `Validator`
 
 ## Public fields
@@ -109,7 +109,7 @@ analysis, and generating diagnostics (see
 
 ### Public methods
 
-- [`Validator$new()`](#method-Validator-new)
+- [`Validator$new()`](#method-Validator-initialize)
 
 - [`Validator$run()`](#method-Validator-run)
 
@@ -123,16 +123,17 @@ analysis, and generating diagnostics (see
 
 Inherited methods
 
-- [`poems::GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
-- [`poems::GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
-- [`poems::GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
-- [`poems::GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
-- [`poems::GenericModel$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-new_clone)
-- [`poems::GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
+- [`GenericModel$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute)
+- [`GenericModel$get_attribute_aliases()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_aliases)
+- [`GenericModel$get_attribute_names()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attribute_names)
+- [`GenericModel$get_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-get_attributes)
+- [`GenericModel$implicitly_attached()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-implicitly_attached)
+- [`GenericModel$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-new_clone)
+- [`GenericModel$set_attributes()`](https://globalecologylab.github.io/poems/reference/GenericModel.html#method-set_attributes)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `Validator$new()`
 
 Initialization method sets given attributes individually and/or from a
 list.
@@ -153,7 +154,7 @@ list.
 
 ------------------------------------------------------------------------
 
-### Method `run()`
+### `Validator$run()`
 
 Pre-processes inputs, runs validator function for input parameters, and
 stores the function (and optionally diagnostic) outputs (see
@@ -209,7 +210,7 @@ default).
 
 ------------------------------------------------------------------------
 
-### Method `resolve_nonfinite_metrics()`
+### `Validator$resolve_nonfinite_metrics()`
 
 Attempts to resolve any non-finite simulation summary metric values (and
 optionally changing them to NAs) via the non finite replacements
@@ -228,7 +229,7 @@ parameter (a list of values/functions for replacing non-finite values).
 
 ------------------------------------------------------------------------
 
-### Method `center_scale_inputs()`
+### `Validator$center_scale_inputs()`
 
 Centers and scales the model parameters, result summary metrics and
 observed targets.
@@ -239,7 +240,7 @@ observed targets.
 
 ------------------------------------------------------------------------
 
-### Method `generate_diagnostics()`
+### `Validator$generate_diagnostics()`
 
 Generates the validation diagnostics (see
 [`abc`](https://rdrr.io/pkg/abc/man/abc.html) documentation if using
@@ -258,7 +259,7 @@ default) as a PDF file in the output directory.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `Validator$clone()`
 
 The objects of this class are cloneable with this method.
 

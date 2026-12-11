@@ -1,5 +1,21 @@
 # Changelog
 
+## version 1.4.1
+
+### Bug fixes
+
+- Fixed a bug where if neither distance classes or maximum dispersal
+  distance were set in `DispersalGenerator` it would start an infinite
+  recursion between the getters for those values.
+- Fixed a bug where `DispersalGenerator` would fail if there were no
+  cells out-of-range of dispersal.
+- Fixed a bug where attached attribute names that didn’t point toward
+  any real value, or that were set to `NA` when they needed to have a
+  real value, would pass through silently without any messages or
+  errors. This issue now brings up useful reminders and error messages.
+  There is an option to set whether these should be messages, warnings,
+  or errors.
+
 ## version 1.4.0
 
 CRAN release: 2025-11-12

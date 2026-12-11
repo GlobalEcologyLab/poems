@@ -51,7 +51,7 @@ defined via a list of longitude/latitude cell coordinates (WGS84), or a
 
     <div class="section level2">
     <h2 id="super-class">Super class<a class="anchor" aria-label="anchor" href="#super-class"></a></h2>
-    <p><code><a href="GenericClass.html">poems::GenericClass</a></code> -&gt; <code>Region</code></p>
+    <p><code><a href="GenericClass.html">GenericClass</a></code> -&gt; <code>Region</code></p>
     </div>
     <div class="section level2">
     <h2 id="public-fields">Public fields<a class="anchor" aria-label="anchor" href="#public-fields"></a></h2>
@@ -67,23 +67,23 @@ defined via a list of longitude/latitude cell coordinates (WGS84), or a
 <dd><p>Data frame (or matrix) of X-Y population (WGS84) coordinates in longitude (degrees West) and latitude (degrees North) (get and set), or distance-based coordinates dynamically returned by region raster (get only).</p></dd>
 
 
-<dt><code>region_raster</code></dt>
+    <dt><code>region_raster</code></dt>
 <dd><p>A <em>RasterLayer</em> object (see <code><a href="https://rdrr.io/pkg/raster/man/raster-package.html" class="external-link">raster</a></code>) defining the region with finite values (NAs elsewhere).</p></dd>
 
 
-<dt><code>use_raster</code></dt>
+    <dt><code>use_raster</code></dt>
 <dd><p>Boolean to indicate that a raster is to be used to define the region (default TRUE).</p></dd>
 
 
-<dt><code>strict_consistency</code></dt>
+    <dt><code>strict_consistency</code></dt>
 <dd><p>Boolean to indicate that, as well as resolution, extent and CRS, consistency checks also ensure that a raster's finite/occupiable cells are the same or a subset of those defined by the region (default TRUE).</p></dd>
 
 
-<dt><code>region_cells</code></dt>
+    <dt><code>region_cells</code></dt>
 <dd><p>Dynamically calculated number of region coordinates or raster cells with finite/non-NA values.</p></dd>
 
 
-<dt><code>region_indices</code></dt>
+    <dt><code>region_indices</code></dt>
 <dd><p>Dynamically calculated region indices for raster cells with finite/non-NA values (all if not a raster).</p></dd>
 
 
@@ -94,14 +94,13 @@ defined via a list of longitude/latitude cell coordinates (WGS84), or a
 
 <div class="section">
 <h3 id="public-methods">Public methods<a class="anchor" aria-label="anchor" href="#public-methods"></a></h3>
-
-<ul><li><p><a href="#method-Region-new"><code>Region$new()</code></a></p></li>
+<p></p><ul><li><p><a href="#method-Region-initialize"><code>Region$new()</code></a></p></li>
 <li><p><a href="#method-Region-raster_is_consistent"><code>Region$raster_is_consistent()</code></a></p></li>
 <li><p><a href="#method-Region-raster_from_values"><code>Region$raster_from_values()</code></a></p></li>
 <li><p><a href="#method-Region-clone"><code>Region$clone()</code></a></p></li>
-</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>poems::GenericClass$new_clone()</code></a></span></li>
-</ul></details></p><hr><a id="method-Region-new"></a><div class="section">
-<h3 id="method-new-">Method <code>new()</code><a class="anchor" aria-label="anchor" href="#method-new-"></a></h3>
+</ul></div><p><details open><summary>Inherited methods</summary><ul><li><span class="pkg-link" data-pkg="poems" data-topic="GenericClass" data-id="new_clone"><a href="GenericClass.html#method-new_clone"><code>GenericClass$new_clone()</code></a></span></li>
+</ul></details></p><hr><a id="method-Region-initialize"></a><div class="section">
+<h3 id="region-new-"><code>Region$new()</code><a class="anchor" aria-label="anchor" href="#region-new-"></a></h3>
 <p>Initialization method sets coordinates or raster for region.</p><div class="section">
 <h4 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va"><a href="../reference/Region.html">Region</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
@@ -111,81 +110,73 @@ defined via a list of longitude/latitude cell coordinates (WGS84), or a
 <span>  use_raster <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>coordinates</code></dt>
 <dd><p>Data frame (or matrix) of X-Y coordinates (WGS84) in longitude (degrees West) and latitude (degrees North).</p></dd>
 
-
-<dt><code>template_raster</code></dt>
+      <dt><code>template_raster</code></dt>
 <dd><p>A <em>RasterLayer</em> object (see <code><a href="https://rdrr.io/pkg/raster/man/raster-package.html" class="external-link">raster</a></code>) defining the region with example finite values (NAs elsewhere)</p></dd>
 
-
-<dt><code>region_raster</code></dt>
+      <dt><code>region_raster</code></dt>
 <dd><p>A <em>RasterLayer</em> object (see <code><a href="https://rdrr.io/pkg/raster/man/raster-package.html" class="external-link">raster</a></code>) defining the region with finite cell indices (NAs elsewhere).</p></dd>
 
-
-<dt><code>use_raster</code></dt>
+      <dt><code>use_raster</code></dt>
 <dd><p>Boolean to indicate that a raster is to be used to define the region (default TRUE).</p></dd>
 
-
-<dt><code>...</code></dt>
+      <dt><code>...</code></dt>
 <dd><p>Additional parameters passed individually.</p></dd>
 
 
 </dl><p></p></div>
 </div>
 
-</div><p></p><hr><a id="method-Region-raster_is_consistent"></a><div class="section">
-<h3 id="method-raster-is-consistent-">Method <code>raster_is_consistent()</code><a class="anchor" aria-label="anchor" href="#method-raster-is-consistent-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Region-raster_is_consistent"></a><div class="section">
+<h3 id="region-raster-is-consistent-"><code>Region$raster_is_consistent()</code><a class="anchor" aria-label="anchor" href="#region-raster-is-consistent-"></a></h3>
 <p>Returns a boolean to indicate if a raster is consistent with the region raster (matching extent, resolution, and finite/NA cells).</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Region</span><span class="op">$</span><span class="fu">raster_is_consistent</span><span class="op">(</span><span class="va">check_raster</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>check_raster</code></dt>
 <dd><p>A <em>RasterLayer</em>, <em>RasterStack</em> or <em>RasterBrick</em> object (see <code><a href="https://rdrr.io/pkg/raster/man/raster-package.html" class="external-link">raster</a></code>) to check for consistency with the region raster.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns">Returns<a class="anchor" aria-label="anchor" href="#returns"></a></h4>
 <p>Boolean to indicate if the raster is consistent with the region raster.</p>
 </div>
 
-</div><p></p><hr><a id="method-Region-raster_from_values"></a><div class="section">
-<h3 id="method-raster-from-values-">Method <code>raster_from_values()</code><a class="anchor" aria-label="anchor" href="#method-raster-from-values-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Region-raster_from_values"></a><div class="section">
+<h3 id="region-raster-from-values-"><code>Region$raster_from_values()</code><a class="anchor" aria-label="anchor" href="#region-raster-from-values-"></a></h3>
 <p>Converts an array (or matrix) of values into a raster (or stack) consistent with the region raster (matching extent, resolution, and finite/NA cells).</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Region</span><span class="op">$</span><span class="fu">raster_from_values</span><span class="op">(</span><span class="va">values</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-2">Arguments<a class="anchor" aria-label="anchor" href="#arguments-2"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>values</code></dt>
 <dd><p>An array (or matrix) of values to be placed in the raster (or stack) having dimensions consistent with the region cell number.</p></dd>
 
 
 </dl><p></p></div>
-</div>
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="returns-1">Returns<a class="anchor" aria-label="anchor" href="#returns-1"></a></h4>
 <p>A <em>RasterLayer</em> (or <em>RasterStack/Brick</em>) object consistent with the region raster.</p>
 </div>
 
-</div><p></p><hr><a id="method-Region-clone"></a><div class="section">
-<h3 id="method-clone-">Method <code>clone()</code><a class="anchor" aria-label="anchor" href="#method-clone-"></a></h3>
+</div>
+
+<p></p><hr><a id="method-Region-clone"></a><div class="section">
+<h3 id="region-clone-"><code>Region$clone()</code><a class="anchor" aria-label="anchor" href="#region-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">Region</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div>
-
-<div class="section">
+</div><p></p><div class="section">
 <h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
@@ -195,6 +186,7 @@ defined via a list of longitude/latitude cell coordinates (WGS84), or a
 </div>
 
 </div>
+
 
     </div>
 

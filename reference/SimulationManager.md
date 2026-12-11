@@ -5,9 +5,9 @@ manager for running multiple model simulations and saving results.
 
 ## Super classes
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\>
-[`poems::GenericManager`](https://globalecologylab.github.io/poems/reference/GenericManager.md)
+[`GenericManager`](https://globalecologylab.github.io/poems/reference/GenericManager.md)
 -\> `SimulationManager`
 
 ## Public fields
@@ -77,11 +77,13 @@ manager for running multiple model simulations and saving results.
 
 ### Public methods
 
-- [`SimulationManager$new()`](#method-SimulationManager-new)
+- [`SimulationManager$new()`](#method-SimulationManager-initialize)
 
 - [`SimulationManager$run()`](#method-SimulationManager-run)
 
 - [`SimulationManager$set_model_sample()`](#method-SimulationManager-set_model_sample)
+
+- [`SimulationManager$check_sample_columns()`](#method-SimulationManager-check_sample_columns)
 
 - [`SimulationManager$log_simulation()`](#method-SimulationManager-log_simulation)
 
@@ -89,14 +91,14 @@ manager for running multiple model simulations and saving results.
 
 Inherited methods
 
-- [`poems::GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
-- [`poems::GenericManager$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_attribute)
-- [`poems::GenericManager$get_message_sample()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_message_sample)
-- [`poems::GenericManager$get_results_filename()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_results_filename)
+- [`GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
+- [`GenericManager$get_attribute()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_attribute)
+- [`GenericManager$get_message_sample()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_message_sample)
+- [`GenericManager$get_results_filename()`](https://globalecologylab.github.io/poems/reference/GenericManager.html#method-get_results_filename)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `SimulationManager$new()`
 
 Initialization method sets any included attributes (*sample_data*,
 *model_template*, *generators*, *model_simulator*, *parallel_cores*,
@@ -120,7 +122,7 @@ attributes individually listed.
 
 ------------------------------------------------------------------------
 
-### Method `run()`
+### `SimulationManager$run()`
 
 Runs the multiple population simulations (via the set function), stores
 the results, and creates/writes a simulation log.
@@ -142,7 +144,7 @@ Simulator log as a list.
 
 ------------------------------------------------------------------------
 
-### Method `set_model_sample()`
+### `SimulationManager$set_model_sample()`
 
 Sets the model sample attributes via the sample data frame and the
 generators.
@@ -164,7 +166,26 @@ generators.
 
 ------------------------------------------------------------------------
 
-### Method `log_simulation()`
+### `SimulationManager$check_sample_columns()`
+
+Checks that every column of the sample data is read by the nested model
+(as an attribute or alias) or by a generator. Called by `run` before any
+simulations start. Reports (by default as an error) sample columns that
+nothing reads, and generators that are skipped because only some of
+their inputs are sample columns. The reporting level can be changed with
+`options(poems.unused_attributes = "warn")` (or `"silent"`).
+
+#### Usage
+
+    SimulationManager$check_sample_columns()
+
+#### Returns
+
+`NULL` invisibly.
+
+------------------------------------------------------------------------
+
+### `SimulationManager$log_simulation()`
 
 Summarizes the simulation log generated within the run method and writes
 it to a text file in the results directory.
@@ -181,7 +202,7 @@ it to a text file in the results directory.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `SimulationManager$clone()`
 
 The objects of this class are cloneable with this method.
 

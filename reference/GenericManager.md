@@ -6,7 +6,7 @@ results, as well as optionally generating values via generators.
 
 ## Super class
 
-[`poems::GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
+[`GenericClass`](https://globalecologylab.github.io/poems/reference/GenericClass.md)
 -\> `GenericManager`
 
 ## Public fields
@@ -56,7 +56,7 @@ results, as well as optionally generating values via generators.
 
 ### Public methods
 
-- [`GenericManager$new()`](#method-GenericManager-new)
+- [`GenericManager$new()`](#method-GenericManager-initialize)
 
 - [`GenericManager$get_attribute()`](#method-GenericManager-get_attribute)
 
@@ -68,11 +68,11 @@ results, as well as optionally generating values via generators.
 
 Inherited methods
 
-- [`poems::GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
+- [`GenericClass$new_clone()`](https://globalecologylab.github.io/poems/reference/GenericClass.html#method-new_clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `GenericManager$new()`
 
 Initialization method sets any included attributes (*sample_data*,
 *generators*, *parallel_cores*, *results_dir*,
@@ -91,7 +91,7 @@ individually listed.
 
 ------------------------------------------------------------------------
 
-### Method `get_attribute()`
+### `GenericManager$get_attribute()`
 
 Returns a named manager or attached attribute.
 
@@ -111,7 +111,7 @@ Selected attribute value.
 
 ------------------------------------------------------------------------
 
-### Method `get_message_sample()`
+### `GenericManager$get_message_sample()`
 
 Substitutes the specified sample details into a status message (using
 sprintf) and returns the result.
@@ -137,7 +137,7 @@ Status message with substituted sample details.
 
 ------------------------------------------------------------------------
 
-### Method `get_results_filename()`
+### `GenericManager$get_results_filename()`
 
 Constructs and returns the results filename based on the sample data
 frame index and results filename attributes.
@@ -159,7 +159,7 @@ Results filename with substituted sample details.
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `GenericManager$clone()`
 
 The objects of this class are cloneable with this method.
 
