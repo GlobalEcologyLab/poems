@@ -205,6 +205,9 @@ SimulationManager <- R6Class(
         }
       }
 
+      # Check that every sample column is read by the model or a generator
+      self$check_sample_columns()
+
       # Check the completeness/consistency of the first sample only
       model <- self$nested_model$clone()
       self$set_model_sample(model, 1)
@@ -229,6 +232,16 @@ SimulationManager <- R6Class(
           paste(model$incomplete_attributes(), collapse = ", ")
         )
         stop(incomplete_message, call. = FALSE)
+      }
+
+      # Check the first sample for values the population simulator will not read
+      if (
+        "PopulationModel" %in%
+          class(model) &&
+          (identical(self$model_simulator$simulation_function, population_simulator) ||
+            identical(self$model_simulator$simulation_function, "population_simulator"))
+      ) {
+        check_population_model_inputs(model)
       }
       model <- NULL # release from memory
 
@@ -344,6 +357,80 @@ SimulationManager <- R6Class(
           }
         }
       }
+    },
+
+    #' @description
+    #' Checks that every column of the sample data is read by the nested model
+    #' (as an attribute or alias) or by a generator. Called by \code{run} before
+    #' any simulations start. Reports (by default as an error) sample columns
+    #' that nothing reads, and generators that are skipped because only some of
+    #' their inputs are sample columns. The reporting level can be changed with
+    #' \code{options(poems.unused_attributes = "warn")} (or \code{"silent"}).
+    #' @return \code{NULL} invisibly.
+    check_sample_columns = function() {
+      model <- self$nested_model
+      if (is.null(model)) {
+        model <- self$model_template$new_clone(template = self$model_template)
+      }
+      columns <- names(self$sample_data)
+      messages <- character(0)
+
+      # Generators that are skipped because only some of their inputs are sampled
+      generator_inputs <- character(0)
+      if (!is.null(self$generators)) {
+        for (generator in self$generators) {
+          present <- generator$inputs %in% columns
+          if (any(present) && !all(present)) {
+            messages <- c(
+              messages,
+              sprintf(
+                "Generator \"%s\" will not run, because only some of its inputs are sample columns. Missing input(s): %s.%s",
+                generator$description,
+                paste(generator$inputs[!present], collapse = ", "),
+                did_you_mean(generator$inputs[!present][1], columns)
+              )
+            )
+          }
+          generator_inputs <- c(generator_inputs, generator$inputs)
+        }
+      }
+
+      # Sample columns that neither the model nor a generator will read
+      used <- c(model$get_attribute_aliases(), generator_inputs)
+      unused <- setdiff(columns, used)
+      if (length(unused)) {
+        hooks <- c(.transformation_hooks, "dispersal", "density_dependence")
+        if ("PopulationModel" %in% class(model)) {
+          hooks <- c(hooks, user_process_names(model))
+        }
+        candidates <- c(
+          model$model_attributes,
+          names(model$attribute_aliases),
+          generator_inputs,
+          nested_hook_paths(model, hooks)
+        )
+        for (column in unused) {
+          alias_note <- ""
+          if (column %in% names(model$attribute_aliases)) {
+            alias_note <- sprintf(
+              " The alias `%s` points to `%s`, which is not a model attribute.",
+              column,
+              model$attribute_aliases[[column]]
+            )
+          }
+          messages <- c(
+            messages,
+            sprintf(
+              "Sample column `%s` is not read by the model or by any generator, so its values would be ignored.%s%s",
+              column,
+              alias_note,
+              if (nzchar(alias_note)) "" else did_you_mean(column, candidates)
+            )
+          )
+        }
+      }
+
+      report_unused(messages, default = "error")
     },
 
     #' @description

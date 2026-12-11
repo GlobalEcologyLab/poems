@@ -246,6 +246,10 @@ SimulationModel <- R6Class(
               param_alias %in% names(self$attached))
           ) {
             self$attached[[params[i]]] <- NA # attach any attributes not present
+            private$.implicitly_attached <- unique(c(
+              private$.implicitly_attached,
+              params[i]
+            ))
           }
         } else {
           self$sample_attributes <- unique(c(self$sample_attributes, params[i]))
@@ -255,6 +259,10 @@ SimulationModel <- R6Class(
               params[i] %in% names(self$attached))
           ) {
             self$attached[[params[i]]] <- NA # attach any attributes not present
+            private$.implicitly_attached <- unique(c(
+              private$.implicitly_attached,
+              params[i]
+            ))
           }
         }
       }

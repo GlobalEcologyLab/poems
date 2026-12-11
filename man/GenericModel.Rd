@@ -62,6 +62,7 @@ model2$attribute_aliases
 \item \href{#method-GenericModel-get_attribute}{\code{GenericModel$get_attribute()}}
 \item \href{#method-GenericModel-get_attribute_aliases}{\code{GenericModel$get_attribute_aliases()}}
 \item \href{#method-GenericModel-set_attributes}{\code{GenericModel$set_attributes()}}
+\item \href{#method-GenericModel-implicitly_attached}{\code{GenericModel$implicitly_attached()}}
 \item \href{#method-GenericModel-clone}{\code{GenericModel$clone()}}
 }
 }
@@ -203,6 +204,22 @@ Sets given attributes (optionally via alias names) individually and/or from a li
 \item{\code{...}}{Parameters/attributes passed individually.}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-GenericModel-implicitly_attached"></a>}}
+\if{latex}{\out{\hypertarget{method-GenericModel-implicitly_attached}{}}}
+\subsection{Method \code{implicitly_attached()}}{
+Returns the names of values that were set via \code{set_attributes} (or a
+constructor) but matched no model attribute or alias, and so were placed
+in the \emph{attached} list. Values assigned directly to
+\code{model$attached} are not included.
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{GenericModel$implicitly_attached()}\if{html}{\out{</div>}}
+}
+
+\subsection{Returns}{
+Character vector of implicitly attached attribute names.
 }
 }
 \if{html}{\out{<hr>}}

@@ -53,6 +53,7 @@ Collate:
     'SimulatorReference.R'
     'SpatialCorrelation.R'
     'Validator.R'
+    'attribute_checks.R'
     'data.R'
     'poems-package.R'
     'population_density.R'

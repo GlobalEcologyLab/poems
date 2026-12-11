@@ -174,6 +174,12 @@
 #' @export population_simulator
 
 population_simulator <- function(inputs) {
+  # Check a stand-alone model for values the simulator will not read
+  # (models managed by a SimulationManager are checked once before the run)
+  if ("PopulationModel" %in% class(inputs) && is.null(inputs$template_model)) {
+    check_population_model_inputs(inputs)
+  }
+
   # Stop if minimal inputs are not present
   if (
     is.null(inputs$time_steps) ||

@@ -228,8 +228,26 @@ GenericModel <- R6Class(
           eval(parse(
             text = sprintf("self$attached$%s <- params$%s", attribute, param)
           ))
+          # record that the value was attached implicitly (not a known attribute or alias)
+          private$.implicitly_attached <- unique(c(
+            private$.implicitly_attached,
+            attribute_root
+          ))
         }
       }
+    },
+
+    #' @description
+    #' Returns the names of values that were set via \code{set_attributes} (or a
+    #' constructor) but matched no model attribute or alias, and so were placed
+    #' in the \emph{attached} list. Values assigned directly to
+    #' \code{model$attached} are not included.
+    #' @return Character vector of implicitly attached attribute names.
+    implicitly_attached = function() {
+      as.character(intersect(
+        private$.implicitly_attached,
+        names(self$attached)
+      ))
     }
   ), # end public
 
@@ -247,7 +265,10 @@ GenericModel <- R6Class(
 
     # Errors and warnings #
     .error_messages = NULL,
-    .warning_messages = NULL
+    .warning_messages = NULL,
+
+    # Names of values attached implicitly via set_attributes #
+    .implicitly_attached = NULL
   ), # end private
 
   # Active binding accessors for private attributes (above) #

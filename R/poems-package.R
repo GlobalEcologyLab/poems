@@ -112,6 +112,32 @@
 #'     additional derived results.
 #' }
 #'
+#' @section Checks for unused attributes:
+#' Values that are set but never read are a common source of silent errors,
+#' e.g. a misspelled attribute name, a sampled parameter that never reaches a
+#' user-defined function, or an \code{NA} placeholder that is never filled in.
+#' \emph{poems} checks for these before simulations run:
+#' \itemize{
+#'   \item \code{SimulationManager$run()} stops (by default) when a sample data
+#'     column is not read by the model (as an attribute or alias) or by any
+#'     generator, or when a generator is skipped because only some of its inputs
+#'     are sampled. See \code{SimulationManager$check_sample_columns()}.
+#'   \item Before a \code{\link{PopulationModel}} is run via
+#'     \code{\link{population_simulator}} (on its own, or on the first sample of
+#'     a \code{\link{SimulationManager}} run), warnings are given for values
+#'     attached to the model that the simulator never reads (see the model's
+#'     \code{implicitly_attached()} method), aliases that point to something the
+#'     simulator never reads or that hide an attribute of the same name, and
+#'     \code{NA} values left in the parameter list of a user-defined function.
+#'     A user-defined process list without a function is always an error.
+#' }
+#' Custom aliases are fully supported: a name is reported only when nothing
+#' will read it. Values assigned directly (\code{model$attached$x <- value})
+#' are treated as intentional and never reported. The reporting level is set by
+#' the \code{poems.unused_attributes} option: \code{"warn"} (the default for
+#' model checks), \code{"error"}, or \code{"silent"}. The sample column check
+#' is an error unless this option is set.
+#'
 #' @section References:
 #' Beaumont, M. A., Zhang, W., & Balding, D. J. (2002). 'Approximate Bayesian
 #' computation in population genetics'. \emph{Genetics}, vol. 162, no. 4, pp, 2025–2035.

@@ -126,6 +126,7 @@ dir(tempdir(), "*.txt") # plus simulation log
 \item \href{#method-SimulationManager-new}{\code{SimulationManager$new()}}
 \item \href{#method-SimulationManager-run}{\code{SimulationManager$run()}}
 \item \href{#method-SimulationManager-set_model_sample}{\code{SimulationManager$set_model_sample()}}
+\item \href{#method-SimulationManager-check_sample_columns}{\code{SimulationManager$check_sample_columns()}}
 \item \href{#method-SimulationManager-log_simulation}{\code{SimulationManager$log_simulation()}}
 \item \href{#method-SimulationManager-clone}{\code{SimulationManager$clone()}}
 }
@@ -196,6 +197,24 @@ Sets the model sample attributes via the sample data frame and the generators.
 \item{\code{sample_index}}{Index of sample from data frame.}
 }
 \if{html}{\out{</div>}}
+}
+}
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-SimulationManager-check_sample_columns"></a>}}
+\if{latex}{\out{\hypertarget{method-SimulationManager-check_sample_columns}{}}}
+\subsection{Method \code{check_sample_columns()}}{
+Checks that every column of the sample data is read by the nested model
+(as an attribute or alias) or by a generator. Called by \code{run} before
+any simulations start. Reports (by default as an error) sample columns
+that nothing reads, and generators that are skipped because only some of
+their inputs are sample columns. The reporting level can be changed with
+\code{options(poems.unused_attributes = "warn")} (or \code{"silent"}).
+\subsection{Usage}{
+\if{html}{\out{<div class="r">}}\preformatted{SimulationManager$check_sample_columns()}\if{html}{\out{</div>}}
+}
+
+\subsection{Returns}{
+\code{NULL} invisibly.
 }
 }
 \if{html}{\out{<hr>}}
