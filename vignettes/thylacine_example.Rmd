@@ -1,7 +1,7 @@
 ---
 title: "Workflow example for the Tasmanian thylacine"
 author: "Global ChEC Lab"
-date: "2025-05-07"
+date: "2026-12-11"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Thylacine example}
@@ -150,15 +150,16 @@ ibra_indices <- lapply(
 )
 ibra_indices[1:2] # examine
 #> [[1]]
-#>  [1]  13  14  15  25  26  27  28  29  30  31  44  45  46  47  48  50  52  53  54
-#> [20]  55  71  72  73  74  75  76  77  78  79  85  86  87 105 106 107 108 109 110
-#> [39] 124 143 161 197 198 233 234 270
+#>  [1]  13  14  15  25  26  27  28  29  30  31  44  45  46  47  48  50  52
+#> [18]  53  54  55  71  72  73  74  75  76  77  78  79  85  86  87 105 106
+#> [35] 107 108 109 110 124 143 161 197 198 233 234 270
 #> 
 #> [[2]]
-#>  [1]  49  51  80  81  82  83  84 111 112 113 114 115 116 117 118 119 120 121 122
-#> [20] 123 148 149 150 151 152 153 154 155 156 157 158 159 160 187 188 189 190 191
-#> [39] 192 193 194 195 196 225 226 227 228 229 230 231 232 261 262 263 264 265 266
-#> [58] 267 268 269 296 297 298 299 300 301 302 303 304 305 332 333 334 335 336 337
+#>  [1]  49  51  80  81  82  83  84 111 112 113 114 115 116 117 118 119 120
+#> [18] 121 122 123 148 149 150 151 152 153 154 155 156 157 158 159 160 187
+#> [35] 188 189 190 191 192 193 194 195 196 225 226 227 228 229 230 231 232
+#> [52] 261 262 263 264 265 266 267 268 269 296 297 298 299 300 301 302 303
+#> [69] 304 305 332 333 334 335 336 337
 ibra_cells <- unlist(lapply(ibra_indices, length))
 ibra_cells # examine
 #> [1]  46  76  40 147 188  72  93  86  47
@@ -717,13 +718,20 @@ head(sample_data) # examine
 #> 4   2733     0.042  0.87     0.25          23.5       0.057       0.63
 #> 5   3048     0.040  0.64     0.19          46.4       0.074       0.74
 #> 6   3250     0.031  0.76     0.21          38.5       0.081       0.99
-#>   harvest_w harvest_E0 harvest_q harvest_v1 harvest_v2 dispersal_p dispersal_b
-#> 1       3.3         30    0.0025      0.020      0.555        0.59         5.5
-#> 2       2.9         23    0.0009      0.017      0.534        0.33         5.1
-#> 3       3.8         29    0.0023      0.019      0.406        0.68         8.1
-#> 4       4.0         26    0.0008      0.017      0.510        0.54         4.8
-#> 5       3.1         21    0.0049      0.019      0.444        0.54         5.0
-#> 6       2.9         24    0.0021      0.016      0.463        0.57         6.7
+#>   harvest_w harvest_E0 harvest_q harvest_v1 harvest_v2 dispersal_p
+#> 1       3.3         30    0.0025      0.020      0.555        0.59
+#> 2       2.9         23    0.0009      0.017      0.534        0.33
+#> 3       3.8         29    0.0023      0.019      0.406        0.68
+#> 4       4.0         26    0.0008      0.017      0.510        0.54
+#> 5       3.1         21    0.0049      0.019      0.444        0.54
+#> 6       2.9         24    0.0021      0.016      0.463        0.57
+#>   dispersal_b
+#> 1         5.5
+#> 2         5.1
+#> 3         8.1
+#> 4         4.8
+#> 5         5.0
+#> 6         6.7
 dim(sample_data) # dimensions
 #> [1] 20000    14
 ```
@@ -751,23 +759,19 @@ if (DEMONSTRATION) {
   sim_manager$sample_data <- sample_data[1:2, ]
 }
 run_output <- sim_manager$run()
+#> Error:
+#> ! Can't fork the R session in Positron.
+#> Use a backend that starts fresh R processes instead: PSOCK clusters,
+#> `future::multisession()`, mirai, or `purrr::in_parallel()`.
 run_output$summary
-#> [1] "2 of 2 sample models ran and saved results successfully"
+#> Error:
+#> ! object 'run_output' not found
 if (DEMONSTRATION) {
   dir(OUTPUT_DIR, "*.RData") # includes 2 result files
 }
-#>  [1] "multipliers_1.RData"     "multipliers_10.RData"   
-#>  [3] "multipliers_2.RData"     "multipliers_3.RData"    
-#>  [5] "multipliers_4.RData"     "multipliers_5.RData"    
-#>  [7] "multipliers_6.RData"     "multipliers_7.RData"    
-#>  [9] "multipliers_8.RData"     "multipliers_9.RData"    
-#> [11] "sample_1_results.RData"  "sample_10_results.RData"
-#> [13] "sample_2_results.RData"  "sample_3_results.RData" 
-#> [15] "sample_4_results.RData"  "sample_5_results.RData" 
-#> [17] "sample_6_results.RData"  "sample_7_results.RData" 
-#> [19] "sample_8_results.RData"  "sample_9_results.RData"
+#> character(0)
 dir(OUTPUT_DIR, "*.txt") # plus simulation log
-#> [1] "generation_log.txt" "simulation_log.txt"
+#> character(0)
 ```
 
 Note that the output directory contains a R-data result files for each sample simulation
@@ -810,7 +814,7 @@ ibra_bounty_clone <- p_results$new_clone(
   trend_interval = (1888:1894) - 1887
 )
 ibra_bounty_clone$all$abundance_trend # 1888-1894 total bounty slope
-#> [1] -4
+#> [1] -2.833333
 ibra_abundance <- t(array(unlist(lapply(
   p_results$get_attribute("ibra_indices"),
   function(indices) {
@@ -819,9 +823,9 @@ ibra_abundance <- t(array(unlist(lapply(
 )), c(80, 9)))
 ibra_abundance_clone <- p_results$new_clone(results = list(abundance = ibra_abundance))
 (1888:1967)[ibra_abundance_clone$extirpation] # IBRA extirpation
-#> [1] 1934 1935 1931 1942 1944 1941 1938 1943 1940
+#> [1] 1926 1919 1935 1934 1938 1934 1937 1938 1933
 (1888:1967)[p_results$all$extirpation] # total extinction
-#> [1] 1944
+#> [1] 1938
 ```
 
 ##### Generating summary metrics and matrices
@@ -955,39 +959,23 @@ results_manager <- ResultsManager$new(
 
 # Generate the summary metrics and matrices
 gen_output <- results_manager$generate()
+#> Error:
+#> ! Could not find (first) results file /var/folders/xr/33gp0wsn1896y8467251h62h0000gn/T//RtmpZRmbKR/sample_1_results.RData. Ensure results_filename_attributes is set to match the filename pattern
 gen_output$summary
-#> [1] "2 of 2 summary metrics/matrices generated from sample results successfully"
+#> Error:
+#> ! object 'gen_output' not found
 dir(OUTPUT_DIR, "*.txt") # plus generation log
-#> [1] "generation_log.txt" "simulation_log.txt"
+#> character(0)
 summary_metric_data <- results_manager$summary_metric_data
 summary_matrix_list <- results_manager$summary_matrix_list
 head(summary_metric_data) # examine
-#>   index bounty_slope_error ibra_extirpation_error total_extinction
-#> 1     1          10.772639               27.30842               NA
-#> 2     2           9.627893               31.34884               NA
+#> NULL
 lapply(summary_matrix_list, dim) # dimensions
-#> $extirpation
-#> [1]   2 795
-#> 
-#> $total_bounty
-#> [1]  2 80
-#> 
-#> $ibra_bounty
-#> [1] 2 9
-#> 
-#> $bounty_slope
-#> [1] 2 3
-#> 
-#> $ibra_extirpation
-#> [1] 2 9
+#> list()
 head(summary_matrix_list$bounty_slope) # examine
-#>           [,1] [,2]      [,3]
-#> [1,]  1.833333  -10 -4.583333
-#> [2,] -1.000000   -3 -2.619048
+#> NULL
 head(summary_matrix_list$ibra_extirpation) # examine
-#>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9]
-#> [1,] 1944 1947 1954 1955   NA 1964 1961   NA 1965
-#> [2,] 1954 1946 1964 1964   NA   NA   NA   NA   NA
+#> NULL
 ```
 
 Note that the summary matrix list collates the specified result for each simulation 
@@ -1023,9 +1011,8 @@ if (DEMONSTRATION) { # Calculate RMSE for bounty slopes
     bounty_slope_error2
   ) # examine
 }
-#>      bounty_slope_error bounty_slope_error2
-#> [1,]          10.772639           10.772639
-#> [2,]           9.627893            9.627893
+#> Error in `base::rowMeans()`:
+#> ! 'x' must be an array of at least two dimensions
 if (DEMONSTRATION) { # Calculate RMSE for IBRA extirpation
   ibra_extirpation <- summary_matrix_list$ibra_extirpation
   ibra_extirpation[is.na(ibra_extirpation)] <- 1968
@@ -1040,9 +1027,8 @@ if (DEMONSTRATION) { # Calculate RMSE for IBRA extirpation
     ibra_extirpation_error2
   ) # examine
 }
-#>      ibra_extirpation_error ibra_extirpation_error2
-#> [1,]               27.30842                27.30842
-#> [2,]               31.34884                31.34884
+#> Error in `base::rowMeans()`:
+#> ! 'x' must be an array of at least two dimensions
 
 # Load full example metrics
 if (DEMONSTRATION) {
@@ -1405,22 +1391,17 @@ if (DEMONSTRATION) {
 }
 sim_manager$results_filename_attributes <- c("sample", "rerun")
 run_output <- sim_manager$run()
+#> Error:
+#> ! Can't fork the R session in Positron.
+#> Use a backend that starts fresh R processes instead: PSOCK clusters,
+#> `future::multisession()`, mirai, or `purrr::in_parallel()`.
 run_output$summary
-#> [1] "2 of 2 sample models ran and saved results successfully"
+#> Error:
+#> ! object 'run_output' not found
 if (DEMONSTRATION) {
   dir(OUTPUT_DIR, "*.RData") # includes 2 new result files
 }
-#>  [1] "multipliers_1.RData"             "multipliers_10.RData"           
-#>  [3] "multipliers_2.RData"             "multipliers_3.RData"            
-#>  [5] "multipliers_4.RData"             "multipliers_5.RData"            
-#>  [7] "multipliers_6.RData"             "multipliers_7.RData"            
-#>  [9] "multipliers_8.RData"             "multipliers_9.RData"            
-#> [11] "sample_1_results.RData"          "sample_10_results.RData"        
-#> [13] "sample_2_results.RData"          "sample_3_results.RData"         
-#> [15] "sample_4_results.RData"          "sample_5_results.RData"         
-#> [17] "sample_6_results.RData"          "sample_7_results.RData"         
-#> [19] "sample_8_results.RData"          "sample_9_results.RData"         
-#> [21] "sample_93_rerun_1_results.RData" "sample_93_rerun_2_results.RData"
+#> character(0)
 
 # Collate summary metrics for re-runs
 if (DEMONSTRATION) {
@@ -1431,14 +1412,15 @@ if (DEMONSTRATION) {
 results_manager$summary_matrices <- c("bounty_slope", "ibra_extirpation")
 results_manager$results_filename_attributes <- c("sample", "rerun")
 gen_output <- results_manager$generate()
+#> Error:
+#> ! Could not find (first) results file /var/folders/xr/33gp0wsn1896y8467251h62h0000gn/T//RtmpZRmbKR/sample_93_rerun_1_results.RData. Ensure results_filename_attributes is set to match the filename pattern
 gen_output$summary
-#> [1] "2 of 2 summary metrics/matrices generated from sample results successfully"
+#> Error:
+#> ! object 'gen_output' not found
 if (DEMONSTRATION) {
   results_manager$summary_metric_data # examine demo
 }
-#>   index bounty_slope_error ibra_extirpation_error total_extinction
-#> 1     1           10.29672               4.123106             1937
-#> 2     2           10.68613               5.852350             1932
+#> NULL
 if (DEMONSTRATION) { # load full example metrics and (some) matrices
   data(thylacine_example_metrics_rerun)
   summary_metric_data_rerun <- thylacine_example_metrics_rerun
