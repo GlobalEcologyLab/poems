@@ -175,6 +175,30 @@ test_that("unread sample columns stop a simulation manager run", {
   expect_silent(sim_manager$run())
 })
 
+test_that("sample columns used only in results file names are not reported", {
+  TEST_DIRECTORY <- file.path(tempdir(), "filename_attributes")
+  dir.create(TEST_DIRECTORY, showWarnings = FALSE)
+  model <- make_test_model()
+  sim_manager <- SimulationManager$new(
+    model_template = model,
+    sample_data = data.frame(sample_id = c("a", "b"), time_steps = c(4, 5)),
+    results_filename_attributes = c("run", "sample_id", "results"),
+    results_dir = TEST_DIRECTORY
+  )
+  expect_silent(sim_manager$run())
+  expect_true(all(file.exists(file.path(
+    TEST_DIRECTORY,
+    c("run_sample_id_a_results.RData", "run_sample_id_b_results.RData")
+  ))))
+  # a column that is neither read nor in the file names is still reported
+  sim_manager$sample_data <- data.frame(
+    sample_id = c("a", "b"),
+    notes = c("x", "y")
+  )
+  expect_error(sim_manager$run(), "Sample column `notes` is not read")
+  expect_false(any(grepl("`sample_id`", tryCatch(sim_manager$run(), error = conditionMessage))))
+})
+
 test_that("sample columns behind a broken alias are explained", {
   TEST_DIRECTORY <- tempdir()
   model <- make_test_model(

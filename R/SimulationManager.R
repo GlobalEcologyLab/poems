@@ -361,7 +361,8 @@ SimulationManager <- R6Class(
 
     #' @description
     #' Checks that every column of the sample data is read by the nested model
-    #' (as an attribute or alias) or by a generator. Called by \code{run} before
+    #' (as an attribute or alias), by a generator, or for results file names (via
+    #' \emph{results_filename_attributes}). Called by \code{run} before
     #' any simulations start. Reports (by default as an error) sample columns
     #' that nothing reads, and generators that are skipped because only some of
     #' their inputs are sample columns. The reporting level can be changed with
@@ -396,7 +397,12 @@ SimulationManager <- R6Class(
       }
 
       # Sample columns that neither the model nor a generator will read
-      used <- c(model$get_attribute_aliases(), generator_inputs)
+      # (columns named in results_filename_attributes are read for file names)
+      used <- c(
+        model$get_attribute_aliases(),
+        generator_inputs,
+        self$results_filename_attributes
+      )
       unused <- setdiff(columns, used)
       if (length(unused)) {
         hooks <- c(.transformation_hooks, "dispersal", "density_dependence")
@@ -421,7 +427,7 @@ SimulationManager <- R6Class(
           messages <- c(
             messages,
             sprintf(
-              "Sample column `%s` is not read by the model or by any generator, so its values would be ignored.%s%s",
+              "Sample column `%s` is not read by the model or by any generator, and is not one of the results_filename_attributes, so its values would be ignored.%s%s",
               column,
               alias_note,
               if (nzchar(alias_note)) "" else did_you_mean(column, candidates)
