@@ -126,8 +126,9 @@ user-defined function, or an \code{NA} placeholder that is never filled in.
 \emph{poems} checks for these before simulations run:
 \itemize{
 \item \code{SimulationManager$run()} stops (by default) when a sample data
-column is not read by the model (as an attribute or alias) or by any
-generator, or when a generator is skipped because only some of its inputs
+column is not read by the model (as an attribute or alias), by any
+generator, or for results file names (\emph{results_filename_attributes}),
+or when a generator is skipped because only some of its inputs
 are sampled. See \code{SimulationManager$check_sample_columns()}.
 \item Before a \code{\link{PopulationModel}} is run via
 \code{\link{population_simulator}} (on its own, or on the first sample of
