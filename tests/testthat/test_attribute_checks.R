@@ -149,7 +149,7 @@ test_that("list inputs to population_simulator are not checked", {
   expect_silent(population_simulator(model$get_attributes()))
 })
 
-test_that("unread sample columns stop a simulation manager run", {
+test_that("unread sample columns are reported before a simulation manager run", {
   TEST_DIRECTORY <- tempdir()
   model <- make_test_model(harvest = list(harvest_function, rate = 0.1))
   sim_manager <- SimulationManager$new(
@@ -157,14 +157,15 @@ test_that("unread sample columns stop a simulation manager run", {
     sample_data = data.frame(time_steps = c(4, 5), rate = c(0.1, 0.2)),
     results_dir = TEST_DIRECTORY
   )
-  expect_error(
+  # by default a warning, and the run proceeds (rate is ignored)
+  expect_warning(
     sim_manager$run(),
     "Sample column `rate` is not read.*Did you mean `harvest\\$rate`.*attribute_aliases = list\\(rate = \"harvest\\$rate\"\\)"
   )
-  # downgraded to a warning, the run proceeds (rate is ignored)
+  # as an error, the run stops before any simulations
   with_poems_option(
-    ("warn"),
-    expect_warning(sim_manager$run(), "Sample column `rate` is not read")
+    ("error"),
+    expect_error(sim_manager$run(), "Sample column `rate` is not read")
   )
   # with the suggested alias, the column is read and nothing is reported
   model <- make_test_model(
@@ -195,8 +196,9 @@ test_that("sample columns used only in results file names are not reported", {
     sample_id = c("a", "b"),
     notes = c("x", "y")
   )
-  expect_error(sim_manager$run(), "Sample column `notes` is not read")
-  expect_false(any(grepl("`sample_id`", tryCatch(sim_manager$run(), error = conditionMessage))))
+  w <- capture_warnings(sim_manager$run())
+  expect_true(any(grepl("Sample column `notes` is not read", w)))
+  expect_false(any(grepl("`sample_id`", w)))
 })
 
 test_that("sample columns behind a broken alias are explained", {
@@ -210,14 +212,17 @@ test_that("sample columns behind a broken alias are explained", {
     sample_data = data.frame(rate = c(0.1, 0.2)),
     results_dir = TEST_DIRECTORY
   )
-  expect_error(
-    sim_manager$run(),
-    "Sample column `rate`.*The alias `rate` points to `harvst\\$rate`"
-  )
+  w <- capture_warnings(sim_manager$run())
+  expect_true(any(grepl(
+    "Sample column `rate`.*The alias `rate` points to `harvst\\$rate`",
+    w
+  )))
 })
 
 test_that("generators with only some inputs sampled are reported", {
-  TEST_DIRECTORY <- tempdir()
+  TEST_DIRECTORY <- file.path(tempdir(), "partial_generator")
+  unlink(TEST_DIRECTORY, recursive = TRUE)
+  dir.create(TEST_DIRECTORY)
   model <- make_test_model()
   generator <- Generator$new(
     description = "carrying capacity",
@@ -236,9 +241,14 @@ test_that("generators with only some inputs sampled are reported", {
     sample_data = data.frame(k_mean = c(60, 70), k_sdev = c(1, 2)),
     results_dir = TEST_DIRECTORY
   )
-  w <- tryCatch(sim_manager$run(), error = function(e) conditionMessage(e))
+  w <- paste(capture_warnings(sim_manager$run()), collapse = "\n")
   expect_match(w, "Generator \"carrying capacity\" will not run.*Missing input\\(s\\): k_sd.*Did you mean `k_sdev`")
   expect_match(w, "Sample column `k_sdev` is not read")
+  # the skipped generator does not stop the run
+  expect_true(all(file.exists(file.path(
+    TEST_DIRECTORY,
+    c("sample_1_results.RData", "sample_2_results.RData")
+  ))))
   # with all inputs sampled, the generator runs and nothing is reported
   sim_manager$sample_data <- data.frame(k_mean = c(60, 70), k_sd = c(1, 2))
   expect_silent(sim_manager$run())

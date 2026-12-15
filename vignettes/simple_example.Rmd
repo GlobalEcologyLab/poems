@@ -37,9 +37,9 @@ library(poems)
 The *poems* workflow, which implements a pattern-oriented modeling (POM) approach 
 (Grimm et al., 2005), is achieved via a framework of interoperable components:
 
-\begin{center}
-  \includegraphics[width=6.5in]{workflow.pdf}
-\end{center}
+```{r workflow-diagram, echo = FALSE, out.width = "100%", fig.alt = "Diagram of the poems workflow: generators and a PopulationModel feed a SimulationManager, which uses parameter samples from the LatinHypercubeSampler and the population simulator to write result files; a ResultsManager turns these into summary metrics, which a Validator compares with target patterns to select models."}
+knitr::include_graphics("workflow.png")
+```
 
 The workflow is summarized by the following six steps:
 

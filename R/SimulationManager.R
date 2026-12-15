@@ -331,8 +331,10 @@ SimulationManager <- R6Class(
       }
       if (!is.null(self$generators)) {
         for (i in 1:length(self$generators)) {
+          # (skipped generators at the end of the list have no entry)
           if (
-            !is.null(self$nested_model$attached$sample_generative_names[[i]])
+            i <= length(self$nested_model$attached$sample_generative_names) &&
+              !is.null(self$nested_model$attached$sample_generative_names[[i]])
           ) {
             tryCatch(
               {
@@ -363,10 +365,10 @@ SimulationManager <- R6Class(
     #' Checks that every column of the sample data is read by the nested model
     #' (as an attribute or alias), by a generator, or for results file names (via
     #' \emph{results_filename_attributes}). Called by \code{run} before
-    #' any simulations start. Reports (by default as an error) sample columns
+    #' any simulations start. Reports (by default as a warning) sample columns
     #' that nothing reads, and generators that are skipped because only some of
     #' their inputs are sample columns. The reporting level can be changed with
-    #' \code{options(poems.unused_attributes = "warn")} (or \code{"silent"}).
+    #' \code{options(poems.unused_attributes = "error")} (or \code{"silent"}).
     #' @return \code{NULL} invisibly.
     check_sample_columns = function() {
       model <- self$nested_model
@@ -436,7 +438,7 @@ SimulationManager <- R6Class(
         }
       }
 
-      report_unused(messages, default = "error")
+      report_unused(messages, default = "warn")
     },
 
     #' @description

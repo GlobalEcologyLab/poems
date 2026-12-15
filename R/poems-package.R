@@ -118,7 +118,7 @@
 #' user-defined function, or an \code{NA} placeholder that is never filled in.
 #' \emph{poems} checks for these before simulations run:
 #' \itemize{
-#'   \item \code{SimulationManager$run()} stops (by default) when a sample data
+#'   \item \code{SimulationManager$run()} warns when a sample data
 #'     column is not read by the model (as an attribute or alias), by any
 #'     generator, or for results file names (\emph{results_filename_attributes}),
 #'     or when a generator is skipped because only some of its inputs
@@ -135,9 +135,9 @@
 #' Custom aliases are fully supported: a name is reported only when nothing
 #' will read it. Values assigned directly (\code{model$attached$x <- value})
 #' are treated as intentional and never reported. The reporting level is set by
-#' the \code{poems.unused_attributes} option: \code{"warn"} (the default for
-#' model checks), \code{"error"}, or \code{"silent"}. The sample column check
-#' is an error unless this option is set.
+#' the \code{poems.unused_attributes} option: \code{"warn"} (the default),
+#' \code{"error"}, or \code{"silent"}. Setting it to \code{"error"} stops a
+#' run before any simulations start, which is useful when checking a new setup.
 #'
 #' @section References:
 #' Beaumont, M. A., Zhang, W., & Balding, D. J. (2002). 'Approximate Bayesian
