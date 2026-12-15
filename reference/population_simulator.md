@@ -411,7 +411,7 @@ population_simulator(inputs)
   :   Dispersal rate (r) density dependence via target population
       abundance divided by carrying capacity (n/k), where r is reduced
       via a linear slope (defined by two list items) from n/k \>=
-      *threshold* to n/k \<= *cutoff* (r = 0) or vica versa.
+      *threshold* to n/k \<= *cutoff* (r = 0) or vice versa.
 
   `abundance_threshold`
 

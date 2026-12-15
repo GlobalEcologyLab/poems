@@ -14,7 +14,9 @@
   real value, would pass through silently without any messages or
   errors. This issue now brings up useful reminders and error messages.
   There is an option to set whether these should be messages, warnings,
-  or errors.
+  or errors (`poems.unused_attributes`).
+- The vignette PDFs were years out of date; vignettes are all refreshed
+  now.
 
 ## version 1.4.0
 
