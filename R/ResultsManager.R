@@ -178,7 +178,13 @@ ResultsManager <- R6Class(
       }
 
       # Generate summary metrics in parallel
-      registerDoParallel(cores = self$parallel_cores)
+      # (with one core, run sequentially in this session: on Windows,
+      # registerDoParallel would otherwise start a new cluster on every call)
+      if (isTRUE(self$parallel_cores > 1)) {
+        registerDoParallel(cores = self$parallel_cores)
+      } else {
+        foreach::registerDoSEQ()
+      }
       self <- self # pass object to parallel
       generation_log <- foreach(
         i = 1:nrow(self$sample_data),

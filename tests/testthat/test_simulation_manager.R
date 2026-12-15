@@ -145,6 +145,26 @@ test_that("run with complete attributes", {
   ))
 })
 
+test_that("single-core runs are sequential and start no cluster", {
+  sim_manager <- SimulationManager$new(
+    model_template = SimulationModel$new(
+      time_steps = 10,
+      model_attributes = c("time_steps", "attr1", "attr2")
+    ),
+    sample_data = data.frame(attr1 = 3:4, attr2 = 5:6),
+    parallel_cores = 1,
+    results_dir = tempdir()
+  )
+  sim_manager$model_simulator$simulation_function <- function(model) {
+    list(pid = Sys.getpid())
+  }
+  run_output <- sim_manager$run()
+  expect_length(run_output$failed_indices, 0)
+  expect_equal(foreach::getDoParName(), "doSEQ")
+  results <- readRDS(file.path(tempdir(), "sample_1_results.RData"))
+  expect_equal(results$pid, Sys.getpid()) # ran in this R session
+})
+
 test_that("run with warnings", {
   sim_manager <- SimulationManager$new(
     model_template = SimulationModel$new(
@@ -152,7 +172,7 @@ test_that("run with warnings", {
       model_attributes = c("time_steps", "attr1", "attr2")
     ),
     sample_data = data.frame(attr1 = 3:4, attr2 = 5:6),
-    parallel_cores = 2,
+    parallel_cores = 1, # parallel runs are tested above
     results_dir = tempdir()
   )
   sim_manager$model_simulator$simulation_function <- function(model) {

@@ -26,7 +26,7 @@ test_that("workflow integration", {
   sample_data <- lhs_gen$generate_samples(number = 10, random_seed = 123)
   sim_manager <- SimulationManager$new(
     sample_data = sample_data, model_template = model_template,
-    generators = list(capacity_gen), parallel_cores = 2, results_dir = tempdir()
+    generators = list(capacity_gen), parallel_cores = 1, results_dir = tempdir()
   )
   run_output <- sim_manager$run()
   expect_length(run_output$failed_indices, 0)

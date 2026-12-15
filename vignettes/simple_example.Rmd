@@ -262,7 +262,7 @@ sim_manager <- SimulationManager$new(
   sample_data = sample_data,
   model_template = model_template,
   generators = list(capacity_gen, dispersal_gen),
-  parallel_cores = 2,
+  parallel_cores = 1, # increase to run samples in parallel
   results_dir = OUTPUT_DIR
 )
 run_output <- sim_manager$run()
@@ -303,7 +303,7 @@ results_manager <- ResultsManager$new(
     n = "all$abundance", # string
     h = "all$harvested"
   ),
-  parallel_cores = 2
+  parallel_cores = 1 # increase to process samples in parallel
 )
 gen_output <- results_manager$generate()
 gen_output$summary
