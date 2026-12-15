@@ -171,10 +171,10 @@ generators.
 Checks that every column of the sample data is read by the nested model
 (as an attribute or alias), by a generator, or for results file names
 (via *results_filename_attributes*). Called by `run` before any
-simulations start. Reports (by default as an error) sample columns that
+simulations start. Reports (by default as a message) sample columns that
 nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with
-`options(poems.unused_attributes = "warn")` (or `"silent"`).
+`options(poems.unused_attributes = "warning")` (or `"error"`).
 
 #### Usage
 

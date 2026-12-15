@@ -24,6 +24,12 @@ The *poems* workflow, which implements a pattern-oriented modeling (POM)
 approach (Grimm et al., 2005), is achieved via a framework of
 interoperable components:
 
+![Diagram of the poems workflow: generators and a PopulationModel feed a
+SimulationManager, which uses parameter samples from the
+LatinHypercubeSampler and the population simulator to write result
+files; a ResultsManager turns these into summary metrics, which a
+Validator compares with target patterns to select models.](workflow.png)
+
 The workflow is summarized by the following six steps:
 
 1.  Build the population model for the study region.
@@ -385,48 +391,48 @@ dir(OUTPUT_DIR, "*.txt") # plus generation log
 #> [1] "generation_log.txt" "simulation_log.txt"
 results_manager$summary_metric_data
 #>    index trend_n total_h
-#> 1      1   -7.00     486
-#> 2      2    5.86     327
-#> 3      3   -0.50     454
-#> 4      4   -3.00     489
-#> 5      5   -1.60     296
-#> 6      6    0.00     725
-#> 7      7    2.20     212
-#> 8      8  -14.50     604
-#> 9      9   -3.67     534
-#> 10    10   -4.40     401
-#> 11    11  -10.56     615
-#> 12    12   -5.25     564
+#> 1      1  -10.50     487
+#> 2      2   -0.40     352
+#> 3      3   -6.75     459
+#> 4      4   -7.33     506
+#> 5      5   -0.67     283
+#> 6      6    1.00     753
+#> 7      7    0.00     224
+#> 8      8  -13.50     632
+#> 9      9   -5.22     505
+#> 10    10   -5.40     401
+#> 11    11   -4.11     587
+#> 12    12   -9.20     583
 results_manager$summary_matrix_list
 #> $n
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
-#>  [1,]  542  515  503  507  469  503  489  427  469   479
-#>  [2,]  420  442  404  435  421  433  445  461  476   455
-#>  [3,]  467  441  425  478  460  514  488  423  470   422
-#>  [4,]  436  379  404  367  394  411  391  381  391   382
-#>  [5,]  448  473  472  450  433  472  462  466  442   440
-#>  [6,]  470  498  444  438  432  421  444  448  476   458
-#>  [7,]  390  390  410  425  397  445  435  372  421   408
-#>  [8,]  461  460  434  460  404  389  366  343  380   373
-#>  [9,]  409  396  397  408  389  386  357  361  375   400
-#> [10,]  501  461  472  483  463  474  443  453  472   441
-#> [11,]  543  526  559  515  496  479  466  478  469   448
-#> [12,]  403  331  329  316  288  298  334  295  314   315
+#>  [1,]  527  521  556  483  534  489  464  468  467   425
+#>  [2,]  479  473  465  424  469  427  487  492  452   467
+#>  [3,]  494  463  495  476  467  436  441  442  440   435
+#>  [4,]  441  411  431  410  430  392  401  389  387   357
+#>  [5,]  446  449  456  471  448  469  425  424  436   467
+#>  [6,]  471  485  479  454  456  459  459  458  485   494
+#>  [7,]  443  399  433  445  452  432  474  432  438   432
+#>  [8,]  488  477  429  444  415  429  369  396  373   368
+#>  [9,]  412  401  387  415  325  334  337  357  372   365
+#> [10,]  484  506  485  429  471  413  448  454  466   444
+#> [11,]  507  506  503  453  455  446  417  454  501   470
+#> [12,]  388  351  358  343  339  328  318  324  299   293
 #> 
 #> $h
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
-#>  [1,]   53   52   49   51   46   50   48   43   46    48
-#>  [2,]   32   33   30   31   32   34   31   33   37    34
-#>  [3,]   47   44   43   46   47   50   49   41   46    41
-#>  [4,]   52   46   51   46   49   51   50   47   49    48
-#>  [5,]   32   30   30   27   27   32   30   30   29    29
-#>  [6,]   76   79   71   72   70   68   70   71   77    71
-#>  [7,]   20   20   20   23   21   22   22   20   22    22
-#>  [8,]   71   69   66   65   59   58   54   50   57    55
-#>  [9,]   57   53   55   56   53   54   49   51   50    56
-#> [10,]   41   40   41   42   40   42   37   39   41    38
-#> [11,]   66   64   68   67   62   59   56   58   57    58
-#> [12,]   70   58   58   56   50   51   58   56   53    54
+#>  [1,]   52   52   54   48   52   47   47   46   46    43
+#>  [2,]   36   35   35   31   37   33   36   39   34    36
+#>  [3,]   49   47   50   47   47   42   43   45   46    43
+#>  [4,]   55   52   51   51   53   50   52   49   49    44
+#>  [5,]   27   28   29   29   27   31   28   27   28    29
+#>  [6,]   75   77   76   73   73   73   74   75   78    79
+#>  [7,]   23   20   21   22   23   24   25   22   23    21
+#>  [8,]   73   73   66   66   62   65   55   58   59    55
+#>  [9,]   57   54   53   57   44   47   45   48   51    49
+#> [10,]   41   44   42   37   42   35   42   39   41    38
+#> [11,]   64   60   64   56   59   56   51   57   62    58
+#> [12,]   68   60   64   61   58   57   55   57   51    52
 ```
 
 ### Step 6: Build a validator to select a model ensemble
@@ -464,10 +470,10 @@ suppressWarnings(validator$run(tolerance = 0.25, output_diagnostics = TRUE))
 dir(OUTPUT_DIR, "*.pdf") # plus validation diagnostics (see abc library documentation)
 #> [1] "validation_diagnostics.pdf"
 validator$selected_simulations # top 3 models (stable abundance and high harvest)
-#>   index    weight
-#> 1     3 0.0000000
-#> 2     6 0.2761720
-#> 3     9 0.1227957
+#>   index     weight
+#> 1     6 0.00000000
+#> 2     9 0.07969771
+#> 3    11 0.65664836
 ```
 
 We encourage the user to examine the generated diagnostics (PDF) output

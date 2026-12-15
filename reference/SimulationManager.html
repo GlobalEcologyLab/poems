@@ -183,10 +183,10 @@ simulations and saving results.</p>
 <p>Checks that every column of the sample data is read by the nested model
 (as an attribute or alias), by a generator, or for results file names (via
 <em>results_filename_attributes</em>). Called by <code>run</code> before
-any simulations start. Reports (by default as an error) sample columns
+any simulations start. Reports (by default as a message) sample columns
 that nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with
-<code>options(poems.unused_attributes = "warn")</code> (or <code>"silent"</code>).</p><div class="section">
+<code>options(poems.unused_attributes = "warning")</code> (or <code>"error"</code>).</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">SimulationManager</span><span class="op">$</span><span class="fu">check_sample_columns</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">

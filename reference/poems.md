@@ -166,9 +166,9 @@ e.g. a misspelled attribute name, a sampled parameter that never reaches
 a user-defined function, or an `NA` placeholder that is never filled in.
 *poems* checks for these before simulations run:
 
-- `SimulationManager$run()` stops (by default) when a sample data column
-  is not read by the model (as an attribute or alias), by any generator,
-  or for results file names (*results_filename_attributes*), or when a
+- `SimulationManager$run()` reports when a sample data column is not
+  read by the model (as an attribute or alias), by any generator, or for
+  results file names (*results_filename_attributes*), or when a
   generator is skipped because only some of its inputs are sampled. See
   `SimulationManager$check_sample_columns()`.
 
@@ -178,19 +178,21 @@ a user-defined function, or an `NA` placeholder that is never filled in.
   [`population_simulator`](https://globalecologylab.github.io/poems/reference/population_simulator.md)
   (on its own, or on the first sample of a
   [`SimulationManager`](https://globalecologylab.github.io/poems/reference/SimulationManager.md)
-  run), warnings are given for values attached to the model that the
-  simulator never reads (see the model's `implicitly_attached()`
-  method), aliases that point to something the simulator never reads or
-  that hide an attribute of the same name, and `NA` values left in the
-  parameter list of a user-defined function. A user-defined process list
-  without a function is always an error.
+  run), *poems* reports values attached to the model that the simulator
+  never reads (see the model's `implicitly_attached()` method), aliases
+  that point to something the simulator never reads or that hide an
+  attribute of the same name, and `NA` values left in the parameter list
+  of a user-defined function. A user-defined process list without a
+  function is always an error.
 
 Custom aliases are fully supported: a name is reported only when nothing
 will read it. Values assigned directly (`model$attached$x <- value`) are
 treated as intentional and never reported. The reporting level is set by
-the `poems.unused_attributes` option: `"warn"` (the default for model
-checks), `"error"`, or `"silent"`. The sample column check is an error
-unless this option is set.
+the `poems.unused_attributes` option: `"message"` (the default),
+`"warning"`, or `"error"`. Setting it to `"error"` stops a run before
+any simulations start, which is useful when checking a new setup.
+Messages can be hidden with
+[`suppressMessages`](https://rdrr.io/r/base/message.html).
 
 ## References
 
