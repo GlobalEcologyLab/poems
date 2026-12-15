@@ -125,14 +125,14 @@ e.g. a misspelled attribute name, a sampled parameter that never reaches a
 user-defined function, or an \code{NA} placeholder that is never filled in.
 \emph{poems} checks for these before simulations run:
 \itemize{
-\item \code{SimulationManager$run()} stops (by default) when a sample data
+\item \code{SimulationManager$run()} reports when a sample data
 column is not read by the model (as an attribute or alias), by any
 generator, or for results file names (\emph{results_filename_attributes}),
 or when a generator is skipped because only some of its inputs
 are sampled. See \code{SimulationManager$check_sample_columns()}.
 \item Before a \code{\link{PopulationModel}} is run via
 \code{\link{population_simulator}} (on its own, or on the first sample of
-a \code{\link{SimulationManager}} run), warnings are given for values
+a \code{\link{SimulationManager}} run), \emph{poems} reports values
 attached to the model that the simulator never reads (see the model's
 \code{implicitly_attached()} method), aliases that point to something the
 simulator never reads or that hide an attribute of the same name, and
@@ -142,9 +142,10 @@ A user-defined process list without a function is always an error.
 Custom aliases are fully supported: a name is reported only when nothing
 will read it. Values assigned directly (\code{model$attached$x <- value})
 are treated as intentional and never reported. The reporting level is set by
-the \code{poems.unused_attributes} option: \code{"warn"} (the default for
-model checks), \code{"error"}, or \code{"silent"}. The sample column check
-is an error unless this option is set.
+the \code{poems.unused_attributes} option: \code{"message"} (the default),
+\code{"warning"}, or \code{"error"}. Setting it to \code{"error"} stops a
+run before any simulations start, which is useful when checking a new setup.
+Messages can be hidden with \code{\link[base]{suppressMessages}}.
 }
 
 \section{References}{

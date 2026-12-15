@@ -208,10 +208,10 @@ dir(tempdir(), "*.txt") # plus simulation log
   Checks that every column of the sample data is read by the nested model
 (as an attribute or alias), by a generator, or for results file names (via
 \emph{results_filename_attributes}). Called by \code{run} before
-any simulations start. Reports (by default as an error) sample columns
+any simulations start. Reports (by default as a message) sample columns
 that nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with
-\code{options(poems.unused_attributes = "warn")} (or \code{"silent"}).
+\code{options(poems.unused_attributes = "warning")} (or \code{"error"}).
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{SimulationManager$check_sample_columns()}
