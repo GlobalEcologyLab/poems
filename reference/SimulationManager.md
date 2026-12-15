@@ -169,7 +169,8 @@ generators.
 ### `SimulationManager$check_sample_columns()`
 
 Checks that every column of the sample data is read by the nested model
-(as an attribute or alias) or by a generator. Called by `run` before any
+(as an attribute or alias), by a generator, or for results file names
+(via *results_filename_attributes*). Called by `run` before any
 simulations start. Reports (by default as an error) sample columns that
 nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with

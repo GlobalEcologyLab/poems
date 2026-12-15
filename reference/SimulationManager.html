@@ -9,7 +9,7 @@ simulations and saving results."><meta property="og:image" content="https://glob
 
     <a class="navbar-brand me-2" href="../index.html">poems</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -181,7 +181,8 @@ simulations and saving results.</p>
 <p></p><hr><a id="method-SimulationManager-check_sample_columns"></a><div class="section">
 <h3 id="simulationmanager-check-sample-columns-"><code>SimulationManager$check_sample_columns()</code><a class="anchor" aria-label="anchor" href="#simulationmanager-check-sample-columns-"></a></h3>
 <p>Checks that every column of the sample data is read by the nested model
-(as an attribute or alias) or by a generator. Called by <code>run</code> before
+(as an attribute or alias), by a generator, or for results file names (via
+<em>results_filename_attributes</em>). Called by <code>run</code> before
 any simulations start. Reports (by default as an error) sample columns
 that nothing reads, and generators that are skipped because only some of
 their inputs are sample columns. The reporting level can be changed with

@@ -167,9 +167,10 @@ a user-defined function, or an `NA` placeholder that is never filled in.
 *poems* checks for these before simulations run:
 
 - `SimulationManager$run()` stops (by default) when a sample data column
-  is not read by the model (as an attribute or alias) or by any
-  generator, or when a generator is skipped because only some of its
-  inputs are sampled. See `SimulationManager$check_sample_columns()`.
+  is not read by the model (as an attribute or alias), by any generator,
+  or for results file names (*results_filename_attributes*), or when a
+  generator is skipped because only some of its inputs are sampled. See
+  `SimulationManager$check_sample_columns()`.
 
 - Before a
   [`PopulationModel`](https://globalecologylab.github.io/poems/reference/PopulationModel.md)

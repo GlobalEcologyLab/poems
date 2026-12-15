@@ -39,7 +39,7 @@ by utilizing its extendable (inheritable) base classes."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">poems</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -191,8 +191,9 @@ additional derived results.</p></li>
 e.g. a misspelled attribute name, a sampled parameter that never reaches a
 user-defined function, or an <code>NA</code> placeholder that is never filled in.
 <em>poems</em> checks for these before simulations run:</p><ul><li><p><code>SimulationManager$run()</code> stops (by default) when a sample data
-column is not read by the model (as an attribute or alias) or by any
-generator, or when a generator is skipped because only some of its inputs
+column is not read by the model (as an attribute or alias), by any
+generator, or for results file names (<em>results_filename_attributes</em>),
+or when a generator is skipped because only some of its inputs
 are sampled. See <code>SimulationManager$check_sample_columns()</code>.</p></li>
 <li><p>Before a <code><a href="PopulationModel.html">PopulationModel</a></code> is run via
 <code><a href="population_simulator.html">population_simulator</a></code> (on its own, or on the first sample of
