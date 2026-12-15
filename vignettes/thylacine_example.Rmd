@@ -1,7 +1,7 @@
 ---
 title: "Workflow example for the Tasmanian thylacine"
 author: "Global ChEC Lab"
-date: "2026-12-11"
+date: "2026-12-15"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Thylacine example}
@@ -764,8 +764,7 @@ run_output <- sim_manager$run()
 #> Use a backend that starts fresh R processes instead: PSOCK clusters,
 #> `future::multisession()`, mirai, or `purrr::in_parallel()`.
 run_output$summary
-#> Error:
-#> ! object 'run_output' not found
+#> [1] "10 of 10 sample models ran and saved results successfully with warnings"
 if (DEMONSTRATION) {
   dir(OUTPUT_DIR, "*.RData") # includes 2 result files
 }
@@ -814,7 +813,7 @@ ibra_bounty_clone <- p_results$new_clone(
   trend_interval = (1888:1894) - 1887
 )
 ibra_bounty_clone$all$abundance_trend # 1888-1894 total bounty slope
-#> [1] -2.833333
+#> [1] -2
 ibra_abundance <- t(array(unlist(lapply(
   p_results$get_attribute("ibra_indices"),
   function(indices) {
@@ -823,9 +822,9 @@ ibra_abundance <- t(array(unlist(lapply(
 )), c(80, 9)))
 ibra_abundance_clone <- p_results$new_clone(results = list(abundance = ibra_abundance))
 (1888:1967)[ibra_abundance_clone$extirpation] # IBRA extirpation
-#> [1] 1926 1919 1935 1934 1938 1934 1937 1938 1933
+#> [1] 1923 1922 1925 1929 1935 1926 1933 1933 1929
 (1888:1967)[p_results$all$extirpation] # total extinction
-#> [1] 1938
+#> [1] 1935
 ```
 
 ##### Generating summary metrics and matrices
@@ -1396,8 +1395,7 @@ run_output <- sim_manager$run()
 #> Use a backend that starts fresh R processes instead: PSOCK clusters,
 #> `future::multisession()`, mirai, or `purrr::in_parallel()`.
 run_output$summary
-#> Error:
-#> ! object 'run_output' not found
+#> [1] "10 of 10 sample models ran and saved results successfully with warnings"
 if (DEMONSTRATION) {
   dir(OUTPUT_DIR, "*.RData") # includes 2 new result files
 }

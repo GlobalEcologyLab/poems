@@ -30,7 +30,6 @@ As before, We begin by loading the necessary packages.
 library(poems)
 library(raster)
 library(sf)
-#> Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
 library(scales)
 library(stringi) # for randomly generating file names.
 
@@ -1199,7 +1198,7 @@ system.time({
   run_output <- sim_manager$run()
 })
 #>    user  system elapsed 
-#>   1.167   0.040   1.242
+#>   2.611   0.103   2.777
 run_output$summary
 #> [1] "10 of 10 sample models ran and saved results successfully with warnings"
 ```

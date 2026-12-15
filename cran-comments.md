@@ -1,7 +1,6 @@
 ## Test environments
 * local macOS 27.0.1 install, Apple Silicon chip, R 4.6.2
 * Windows, R-devel (via win-builder)
-* macOS 26.7.3 Apple Silicon chip, R 4.6.2 (via Github Actions)
 * Ubuntu 26.04, R-devel (via Github Actions)
 * Ubuntu 26.04, R 4.6.2 (via Github Actions)
 * Ubuntu 26.04, R 4.5.3 (via Github Actions)
@@ -25,5 +24,8 @@ for too long. They have all been tested locally and run without error.
 
 I checked 2 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
 
- * I saw 0 new problems
- * I failed to check 0 packages
+── CHECK ─────────────────────────────────────────────────── 2 packages ──
+✔ epizootic 2.1.0                        ── E: 0     | W: 0     | N: 0    
+✔ paleopop 2.1.7                         ── E: 0     | W: 0     | N: 0    
+OK: 2
+BROKEN: 0

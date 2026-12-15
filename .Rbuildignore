@@ -13,3 +13,4 @@
 ^pkgdown$
 ^rebuild-long-running-vignette\.R$
 ^.*\.Rmd\.orig$
+^revdep$
