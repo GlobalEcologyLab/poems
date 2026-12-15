@@ -12,17 +12,17 @@
 # Process hooks that take a user-defined function (optionally in a list)
 .transformation_hooks <- c("translocation", "harvest", "mortality")
 
-# Resolve the reporting level for unused attribute checks.
-# `default` is used when the option is not set.
-unused_attribute_level <- function(default = "warn") {
-  level <- getOption("poems.unused_attributes", default)
+# Resolve the reporting level for unused attribute checks:
+# "message" (default), "warning" or "error".
+unused_attribute_level <- function() {
+  level <- getOption("poems.unused_attributes", "message")
   if (
     !is.character(level) ||
       length(level) != 1 ||
-      !level %in% c("warn", "error", "silent")
+      !level %in% c("message", "warning", "error")
   ) {
     stop(
-      "Option poems.unused_attributes must be one of \"warn\", \"error\" or \"silent\"",
+      "Option poems.unused_attributes must be one of \"message\", \"warning\" or \"error\"",
       call. = FALSE
     )
   }
@@ -30,20 +30,20 @@ unused_attribute_level <- function(default = "warn") {
 }
 
 # Report messages at the configured level
-report_unused <- function(messages, default = "warn") {
+report_unused <- function(messages) {
   messages <- unique(messages)
   if (!length(messages)) {
     return(invisible(NULL))
   }
-  level <- unused_attribute_level(default)
-  if (level == "silent") {
-    return(invisible(NULL))
-  }
+  level <- unused_attribute_level()
   text <- paste(messages, collapse = "\n")
   if (level == "error") {
     stop(text, call. = FALSE)
+  } else if (level == "warning") {
+    warning(text, call. = FALSE)
+  } else {
+    message(text)
   }
-  warning(text, call. = FALSE)
   invisible(NULL)
 }
 
@@ -139,7 +139,7 @@ user_process_names <- function(model) {
 #'   \item process lists that contain no function (always an error).
 #' }
 #' @param model A \code{\link{PopulationModel}} object.
-#' @return \code{NULL} invisibly. Problems are reported as warnings or errors
+#' @return \code{NULL} invisibly. Problems are reported as messages, warnings or errors
 #'   according to the \code{poems.unused_attributes} option.
 #' @noRd
 check_population_model_inputs <- function(model) {
@@ -269,5 +269,5 @@ check_population_model_inputs <- function(model) {
     }
   }
 
-  report_unused(messages, default = "warn")
+  report_unused(messages)
 }
