@@ -173,7 +173,13 @@ DispersalFriction <- R6Class(
           })
 
           # Calculate the (within range) distance multipliers for each time step in parallel
-          registerDoParallel(cores = self$parallel_cores)
+          # (with one core, run sequentially in this session: on Windows,
+          # registerDoParallel would otherwise start a new cluster on every call)
+          if (isTRUE(self$parallel_cores > 1)) {
+            registerDoParallel(cores = self$parallel_cores)
+          } else {
+            foreach::registerDoSEQ()
+          }
           self <- self # Ensure that this object consistently becomes available within each parallel thread
           distance_multipliers <- foreach(
             i = 1:ncol(as.matrix(self$conductance[])),
