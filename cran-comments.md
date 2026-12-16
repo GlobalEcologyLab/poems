@@ -1,6 +1,7 @@
 ## Test environments
 * local macOS 27.0.1 install, Apple Silicon chip, R 4.6.2
 * Windows, R-devel (via win-builder)
+* macOS 26, Apple silicon chip, R 4.6.2 (via Github Actions)
 * Ubuntu 26.04, R-devel (via Github Actions)
 * Ubuntu 26.04, R 4.6.2 (via Github Actions)
 * Ubuntu 26.04, R 4.5.3 (via Github Actions)
