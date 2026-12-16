@@ -18,7 +18,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/GlobalEcologyLab/poems/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/GlobalEcologyLab/poems/blob/v1.4.1/inst/CITATION)
 
 Fordham D, Haythorne S, Brown S, Buettel J, Brook B (2021). “poems: R
 package for simulating species' range dynamics using pattern-oriented

@@ -62,7 +62,7 @@ Lab</h4>
             
             <h4 data-toc-skip class="date">2026-12-16</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/main/vignettes/simple_example.Rmd" class="external-link"><code>vignettes/simple_example.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/v1.4.1/vignettes/simple_example.Rmd" class="external-link"><code>vignettes/simple_example.Rmd</code></a></small>
       <div class="d-none name"><code>simple_example.Rmd</code></div>
     </div>
 
@@ -372,7 +372,7 @@ simulation’s success and any errors or warnings encountered.</p>
 <span>  sample_data <span class="op">=</span> <span class="va">sample_data</span>,</span>
 <span>  model_template <span class="op">=</span> <span class="va">model_template</span>,</span>
 <span>  generators <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">capacity_gen</span>, <span class="va">dispersal_gen</span><span class="op">)</span>,</span>
-<span>  parallel_cores <span class="op">=</span> <span class="fl">1</span>, <span class="co"># increase to run samples in parallel</span></span>
+<span>  parallel_cores <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  results_dir <span class="op">=</span> <span class="va">OUTPUT_DIR</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">run_output</span> <span class="op">&lt;-</span> <span class="va">sim_manager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
@@ -424,7 +424,7 @@ to (with) known or desired target patterns (in step 6).</p>
 <span>    n <span class="op">=</span> <span class="st">"all$abundance"</span>, <span class="co"># string</span></span>
 <span>    h <span class="op">=</span> <span class="st">"all$harvested"</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  parallel_cores <span class="op">=</span> <span class="fl">1</span> <span class="co"># increase to process samples in parallel</span></span>
+<span>  parallel_cores <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">gen_output</span> <span class="op">&lt;-</span> <span class="va">results_manager</span><span class="op">$</span><span class="fu">generate</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">gen_output</span><span class="op">$</span><span class="va">summary</span></span>
@@ -433,48 +433,48 @@ to (with) known or desired target patterns (in step 6).</p>
 <span><span class="co">#&gt; [1] "generation_log.txt" "simulation_log.txt"</span></span>
 <span><span class="va">results_manager</span><span class="op">$</span><span class="va">summary_metric_data</span></span>
 <span><span class="co">#&gt;    index trend_n total_h</span></span>
-<span><span class="co">#&gt; 1      1   -0.67     498</span></span>
-<span><span class="co">#&gt; 2      2   -0.43     328</span></span>
-<span><span class="co">#&gt; 3      3    4.00     457</span></span>
-<span><span class="co">#&gt; 4      4   -5.00     477</span></span>
-<span><span class="co">#&gt; 5      5    0.25     277</span></span>
-<span><span class="co">#&gt; 6      6   -3.62     694</span></span>
-<span><span class="co">#&gt; 7      7    1.40     235</span></span>
-<span><span class="co">#&gt; 8      8  -14.50     637</span></span>
-<span><span class="co">#&gt; 9      9   -7.67     541</span></span>
-<span><span class="co">#&gt; 10    10   -3.80     387</span></span>
-<span><span class="co">#&gt; 11    11    1.80     602</span></span>
-<span><span class="co">#&gt; 12    12   -9.60     626</span></span>
+<span><span class="co">#&gt; 1      1   -3.00     476</span></span>
+<span><span class="co">#&gt; 2      2    3.00     336</span></span>
+<span><span class="co">#&gt; 3      3   -9.62     433</span></span>
+<span><span class="co">#&gt; 4      4   -6.50     503</span></span>
+<span><span class="co">#&gt; 5      5   -1.00     282</span></span>
+<span><span class="co">#&gt; 6      6   -2.75     698</span></span>
+<span><span class="co">#&gt; 7      7    4.60     222</span></span>
+<span><span class="co">#&gt; 8      8  -11.00     667</span></span>
+<span><span class="co">#&gt; 9      9    3.00     536</span></span>
+<span><span class="co">#&gt; 10    10    1.00     402</span></span>
+<span><span class="co">#&gt; 11    11   -0.25     635</span></span>
+<span><span class="co">#&gt; 12    12   -7.00     583</span></span>
 <span><span class="va">results_manager</span><span class="op">$</span><span class="va">summary_matrix_list</span></span>
 <span><span class="co">#&gt; $n</span></span>
 <span><span class="co">#&gt;       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]</span></span>
-<span><span class="co">#&gt;  [1,]  562  487  519  491  485  534  495  496  488   504</span></span>
-<span><span class="co">#&gt;  [2,]  466  419  417  409  396  429  438  425  438   414</span></span>
-<span><span class="co">#&gt;  [3,]  465  483  443  410  414  449  457  498  488   477</span></span>
-<span><span class="co">#&gt;  [4,]  430  422  395  400  326  378  350  379  393   385</span></span>
-<span><span class="co">#&gt;  [5,]  448  459  455  394  421  425  456  449  450   452</span></span>
-<span><span class="co">#&gt;  [6,]  457  436  423  432  450  414  420  403  428   413</span></span>
-<span><span class="co">#&gt;  [7,]  421  436  420  435  483  438  439  443  442   438</span></span>
-<span><span class="co">#&gt;  [8,]  502  464  473  433  444  381  391  369  384   378</span></span>
-<span><span class="co">#&gt;  [9,]  446  449  392  413  385  369  375  363  375   376</span></span>
-<span><span class="co">#&gt; [10,]  530  511  424  419  410  412  411  405  419   450</span></span>
-<span><span class="co">#&gt; [11,]  519  492  489  431  468  486  501  507  478   509</span></span>
-<span><span class="co">#&gt; [12,]  421  380  363  390  384  342  310  324  342   312</span></span>
+<span><span class="co">#&gt;  [1,]  502  483  502  482  477  476  478  470  488   454</span></span>
+<span><span class="co">#&gt;  [2,]  456  424  401  404  422  467  436  459  431   463</span></span>
+<span><span class="co">#&gt;  [3,]  485  504  452  431  454  403  374  412  408   449</span></span>
+<span><span class="co">#&gt;  [4,]  449  430  387  424  374  430  355  385  369   441</span></span>
+<span><span class="co">#&gt;  [5,]  443  456  431  441  437  461  399  446  420   448</span></span>
+<span><span class="co">#&gt;  [6,]  449  437  421  464  438  438  421  427  411   446</span></span>
+<span><span class="co">#&gt;  [7,]  412  396  422  407  446  457  412  443  430   453</span></span>
+<span><span class="co">#&gt;  [8,]  490  479  484  409  454  483  434  413  403   389</span></span>
+<span><span class="co">#&gt;  [9,]  414  372  386  361  394  361  404  407  393   408</span></span>
+<span><span class="co">#&gt; [10,]  515  470  439  436  409  446  436  476  449   516</span></span>
+<span><span class="co">#&gt; [11,]  523  504  466  523  528  512  492  523  492   511</span></span>
+<span><span class="co">#&gt; [12,]  380  340  333  348  336  328  301  324  289   323</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $h</span></span>
 <span><span class="co">#&gt;       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]</span></span>
-<span><span class="co">#&gt;  [1,]   54   48   51   50   47   52   48   51   47    50</span></span>
-<span><span class="co">#&gt;  [2,]   36   32   30   31   32   34   35   31   34    33</span></span>
-<span><span class="co">#&gt;  [3,]   44   50   43   41   42   45   45   48   51    48</span></span>
-<span><span class="co">#&gt;  [4,]   51   51   49   51   40   45   45   47   49    49</span></span>
-<span><span class="co">#&gt;  [5,]   28   28   29   25   25   26   30   29   30    27</span></span>
-<span><span class="co">#&gt;  [6,]   75   71   67   70   73   67   70   63   70    68</span></span>
-<span><span class="co">#&gt;  [7,]   22   22   22   24   26   26   22   25   25    21</span></span>
-<span><span class="co">#&gt;  [8,]   74   68   72   65   67   59   59   55   58    60</span></span>
-<span><span class="co">#&gt;  [9,]   61   61   54   56   53   51   51   49   54    51</span></span>
-<span><span class="co">#&gt; [10,]   47   46   39   37   35   36   34   35   38    40</span></span>
-<span><span class="co">#&gt; [11,]   64   61   60   51   59   61   60   63   60    63</span></span>
-<span><span class="co">#&gt; [12,]   75   65   66   70   64   59   54   58   61    54</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1,]   50   49   51   47   48   47   47   45   48    44</span></span>
+<span><span class="co">#&gt;  [2,]   35   33   28   30   33   36   33   37   34    37</span></span>
+<span><span class="co">#&gt;  [3,]   47   50   45   43   45   40   36   40   43    44</span></span>
+<span><span class="co">#&gt;  [4,]   57   55   48   53   45   53   43   47   46    56</span></span>
+<span><span class="co">#&gt;  [5,]   28   28   27   29   27   30   26   29   28    30</span></span>
+<span><span class="co">#&gt;  [6,]   72   69   65   76   71   72   67   70   65    71</span></span>
+<span><span class="co">#&gt;  [7,]   22   21   21   21   21   25   22   23   21    25</span></span>
+<span><span class="co">#&gt;  [8,]   76   72   72   61   67   73   66   62   61    57</span></span>
+<span><span class="co">#&gt;  [9,]   55   50   53   49   54   50   56   58   53    58</span></span>
+<span><span class="co">#&gt; [10,]   45   39   39   37   36   40   38   43   40    45</span></span>
+<span><span class="co">#&gt; [11,]   66   64   58   65   66   64   60   66   63    63</span></span>
+<span><span class="co">#&gt; [12,]   67   60   59   61   60   58   54   55   52    57</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="step-6-build-a-validator-to-select-a-model-ensemble">Step 6: Build a validator to select a model ensemble<a class="anchor" aria-label="anchor" href="#step-6-build-a-validator-to-select-a-model-ensemble"></a>
@@ -512,9 +512,9 @@ advanced vignettes).</p>
 <span><span class="co">#&gt; [1] "validation_diagnostics.pdf"</span></span>
 <span><span class="va">validator</span><span class="op">$</span><span class="va">selected_simulations</span> <span class="co"># top 3 models (stable abundance and high harvest)</span></span>
 <span><span class="co">#&gt;   index    weight</span></span>
-<span><span class="co">#&gt; 1     1 0.6211601</span></span>
-<span><span class="co">#&gt; 2     6 0.0000000</span></span>
-<span><span class="co">#&gt; 3    11 0.8271432</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     6 0.0000000</span></span>
+<span><span class="co">#&gt; 2     9 0.3195297</span></span>
+<span><span class="co">#&gt; 3    11 0.9121253</span></span></code></pre></div>
 <p>We encourage the user to examine the generated diagnostics (PDF)
 output file, and to become acquainted with the analysis that this
 information facilitates (see the <em>abc</em> documentation). As our

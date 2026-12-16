@@ -17,10 +17,6 @@
   or errors (`poems.unused_attributes`).
 - The vignette PDFs were years out of date; vignettes are all refreshed
   now.
-- There was an issue with parallelism on Windows where a cluster would
-  get spun up even if the number of cores was set to 1. This has now
-  been fixed so that everything runs sequentially on Windows if
-  `parallel_cores == 1`.
 
 ## version 1.4.0
 
