@@ -206,78 +206,138 @@ test_that("user-defined dispersal calculations", {
       occupied_indices = occupied_indices
     )
   )
-  # Errors and warnings
-  test_function <- function(params) {
-    stop("test error")
+  # Errors name the function, time step and replicate
+  make_dispersal <- function(test_function) {
+    population_dispersal(
+      replicates = 4,
+      time_steps = 10,
+      years_per_step = 1,
+      populations = 7,
+      demographic_stochasticity = TRUE,
+      density_stages = c(0, 1, 1),
+      dispersal = list(a = 1, test_function, b = 2),
+      dispersal_stages = c(0, 1, 0.5),
+      dispersal_source_n_k = list(cutoff = -0.5, threshold = 1.5),
+      dispersal_target_k = 5,
+      dispersal_target_n = list(threshold = 10, cutoff = 15),
+      simulator = simulator
+    )
   }
-  dispersal_function <- population_dispersal(
-    replicates = 4,
-    time_steps = 10,
-    years_per_step = 1,
-    populations = 7,
-    demographic_stochasticity = TRUE,
-    density_stages = c(0, 1, 1),
-    dispersal = list(a = 1, test_function, b = 2),
-    dispersal_stages = c(0, 1, 0.5),
-    dispersal_source_n_k = list(cutoff = -0.5, threshold = 1.5),
-    dispersal_target_k = 5,
-    dispersal_target_n = list(threshold = 10, cutoff = 15),
-    simulator = simulator
+  run_dispersal <- function(dispersal_function) {
+    dispersal_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices)
+  }
+  expect_error(
+    run_dispersal(make_dispersal(function(params) stop("test error"))),
+    "^Error produced within user-defined dispersal function at time step 6 \\(replicate 2\\): test error$"
   )
   expect_error(
-    dispersal_function(
-      r = 2,
-      tm = 6,
-      carrying_capacity,
-      stage_abundance,
-      occupied_indices
-    ),
-    "Error produced within user-defined dispersal function"
+    run_dispersal(make_dispersal(function(params) NULL)),
+    "^User-defined dispersal function at time step 6 \\(replicate 2\\) returned NULL instead of stage abundances"
   )
-  test_function <- function(params) {
-    params$stage_abundance
-  }
-  dispersal_function <- population_dispersal(
-    replicates = 4,
-    time_steps = 10,
-    years_per_step = 1,
-    populations = 7,
-    demographic_stochasticity = TRUE,
-    density_stages = c(0, 1, 1),
-    dispersal = list(a = 1, test_function, b = 2),
-    dispersal_stages = c(0, 1, 0.5),
-    dispersal_source_n_k = list(cutoff = -0.5, threshold = 1.5),
-    dispersal_target_k = 5,
-    dispersal_target_n = list(threshold = 10, cutoff = 15),
-    simulator = simulator
+  expect_error(
+    run_dispersal(make_dispersal(function(params) t(params$stage_abundance))),
+    "^Stage abundances returned by user-defined dispersal function at time step 6 \\(replicate 2\\) have dimensions 7 x 3, expected 3 x 7$"
   )
-  stage_abundance[1] <- NA
-  expect_warning(
-    dispersal_function(
-      r = 2,
-      tm = 6,
-      carrying_capacity,
-      stage_abundance,
-      occupied_indices
-    ),
-    "Non-finite abundances returned by user-defined dispersal function"
+  expect_error(
+    run_dispersal(make_dispersal(function(params) {
+      params$stage_abundance[1] <- NA
+      params$stage_abundance
+    })),
+    "^Non-finite stage abundances returned by user-defined dispersal function at time step 6 \\(replicate 2\\): 1 value is NA, NaN or Inf$"
   )
-  stage_abundance[2] <- -1
-  expect_setequal(
-    capture_warnings(
-      dispersal_function(
-        r = 2,
-        tm = 6,
-        carrying_capacity,
-        stage_abundance,
-        occupied_indices
-      )
-    ),
-    c(
-      "Non-finite abundances returned by user-defined dispersal function",
-      "Negative abundances returned by user-defined dispersal function"
+  expect_error(
+    run_dispersal(make_dispersal(function(params) {
+      params$stage_abundance[1, 1] <- -1
+      params$stage_abundance
+    })),
+    "^Negative stage abundances returned by user-defined dispersal function at time step 6 \\(replicate 2\\): 1 value is below zero$"
+  )
+
+  # Dispersal must keep the number of individuals in each stage (totals 132, 41, 32)
+  expect_error(
+    run_dispersal(make_dispersal(function(params) {
+      params$stage_abundance[2, 1] <- params$stage_abundance[2, 1] - 2 # two individuals lost
+      params$stage_abundance
+    })),
+    paste0(
+      "^Number of individuals changed by user-defined dispersal function at time step 6 \\(replicate 2\\): ",
+      "stage 2 went from 41 to 39\\. Dispersal should move individuals between populations, not add or remove them\\.$"
     )
   )
+  expect_error(
+    run_dispersal(make_dispersal(function(params) {
+      params$stage_abundance[1, 2] <- params$stage_abundance[1, 2] + 1 # individuals added
+      params$stage_abundance[3, 4] <- params$stage_abundance[3, 4] + 3
+      params$stage_abundance
+    })),
+    "stage 1 went from 132 to 133, stage 3 went from 32 to 35\\."
+  )
+  # moving individuals between stages changes stage totals, even with the same overall total
+  expect_error(
+    run_dispersal(make_dispersal(function(params) {
+      params$stage_abundance[1, 1] <- params$stage_abundance[1, 1] - 1
+      params$stage_abundance[2, 1] <- params$stage_abundance[2, 1] + 1
+      params$stage_abundance
+    })),
+    "stage 1 went from 132 to 131, stage 2 went from 41 to 42\\."
+  )
+})
+
+test_that("user-defined dispersal in a single-stage model can return a vector", {
+  dispersal_function <- population_dispersal(
+    replicates = 1,
+    time_steps = 10,
+    years_per_step = 1,
+    populations = 4,
+    demographic_stochasticity = TRUE,
+    density_stages = 1,
+    dispersal = function(params) as.vector(params$stage_abundance)[c(4, 1:3)],
+    dispersal_stages = 1,
+    dispersal_source_n_k = NULL,
+    dispersal_target_k = NULL,
+    dispersal_target_n = NULL,
+    dispersal_target_n_k = NULL,
+    simulator = SimulatorReference$new()
+  )
+  stage_abundance <- matrix(c(5, 0, 7, 2), nrow = 1)
+  expect_equal(
+    dispersal_function(r = 1, tm = 1, rep(10, 4), stage_abundance, c(1, 3, 4)),
+    matrix(c(2, 5, 0, 7), nrow = 1)
+  )
+})
+
+test_that("default dispersal keeps the number of individuals in each stage", {
+  populations <- 7
+  coordinates <- array(c(1:4, 4:1), c(7, 2))
+  distances <- as.matrix(stats::dist(coordinates))
+  dispersal_matrix <- 0.2 * exp(-distances / 2)
+  diag(dispersal_matrix) <- 0
+  for (stochastic in c(TRUE, FALSE)) {
+    dispersal_function <- population_dispersal(
+      replicates = 1,
+      time_steps = 10,
+      years_per_step = 1,
+      populations = populations,
+      demographic_stochasticity = stochastic,
+      density_stages = c(0, 1, 1),
+      dispersal = dispersal_matrix,
+      dispersal_stages = c(1, 0.5, 0.25),
+      dispersal_source_n_k = list(threshold = 0.5, cutoff = 0),
+      dispersal_target_k = 10,
+      dispersal_target_n = list(threshold = 50, cutoff = 100),
+      dispersal_target_n_k = list(threshold = 1, cutoff = 0.5),
+      simulator = SimulatorReference$new()
+    )
+    set.seed(11)
+    for (i in 1:200) {
+      stage_abundance <- matrix(stats::rpois(3 * populations, 40), 3, populations)
+      carrying_capacity <- sample(c(0, 5, 100, 200), populations, replace = TRUE)
+      result <- dispersal_function(
+        r = 1, tm = 1, carrying_capacity, stage_abundance, 1:populations
+      )
+      expect_equal(rowSums(result), rowSums(stage_abundance))
+    }
+  }
 })
 
 test_that("setup default function", {

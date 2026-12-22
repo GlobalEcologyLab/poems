@@ -173,34 +173,20 @@ population_dispersal <- function(
         params$occupied_indices <- occupied_indices
 
         # Run user-defined dispersal function
-        tryCatch(
-          {
-            stage_abundance <- dispersal(params)
-          },
-          error = function(e) {
-            stop(
-              paste(
-                "Error produced within user-defined dispersal function:",
-                as.character(e)
-              ),
-              call. = FALSE
-            )
-          }
-        )
+        dispersed <- run_user_function(dispersal, params, "dispersal", r, tm)
 
-        # Warn if any negative or non-finite
-        if (any(!is.finite(stage_abundance))) {
-          warning(
-            "Non-finite abundances returned by user-defined dispersal function",
-            call. = FALSE
-          )
-        }
-        if (any(stage_abundance[which(is.finite(stage_abundance))] < 0)) {
-          warning(
-            "Negative abundances returned by user-defined dispersal function",
-            call. = FALSE
-          )
-        }
+        # Stop if the result is the wrong shape, non-finite or negative, or if
+        # it changed the number of individuals in any stage
+        dispersed <- check_user_result(
+          dispersed,
+          c(stages, populations),
+          "stage abundances",
+          "dispersal",
+          r,
+          tm
+        )
+        check_conservation(stage_abundance, dispersed, "dispersal", r, tm)
+        stage_abundance <- dispersed
 
         return(stage_abundance)
       }
