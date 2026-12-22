@@ -165,6 +165,14 @@ population_simulator(inputs)
       :   Array of indices for populations occupied at (current) time
           step.
 
+      `r`
+
+      :   Simulation replicate.
+
+      `tm`
+
+      :   Simulation time step.
+
       `calculate_multipliers`
 
       :   Function (`function(growth_rates)`) for finding multipliers
@@ -522,6 +530,34 @@ results for each replicate:
 
   Additional results may be attached via user-defined functions (using
   `params$simulator$results`).
+
+## Errors in user-defined functions
+
+User-defined functions for translocation, harvest, mortality, dispersal,
+density dependence and other processes named in `simulation_order` are
+checked each time they run. The simulation stops, with an error naming
+the function, the time step and the replicate, when a function:
+
+- produces an error itself (its own message is included);
+
+- returns `NULL`, non-numeric values, or results of the wrong size or
+  shape: stage abundances must be *stages* by *populations*, carrying
+  capacities must have one value for each population, and transition
+  rates must be the size of the transition array (a plain vector of the
+  right length is accepted);
+
+- returns values that are `NA`, `NaN`, infinite or negative (for density
+  dependence, only the transition rates of occupied populations are
+  checked, as no others are used);
+
+- for dispersal, changes the number of individuals in any stage:
+  dispersal must move individuals between populations, not add or remove
+  them.
+
+When simulations are run by a
+[`SimulationManager`](https://globalecologylab.github.io/poems/reference/SimulationManager.md),
+these messages are recorded for each failed sample in its simulation
+log.
 
 ## Examples
 

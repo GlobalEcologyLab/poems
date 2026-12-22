@@ -61,7 +61,7 @@
 Lab</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/v1.4.1/vignettes/translocation_example.Rmd" class="external-link"><code>vignettes/translocation_example.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/main/vignettes/translocation_example.Rmd" class="external-link"><code>vignettes/translocation_example.Rmd</code></a></small>
       <div class="d-none name"><code>translocation_example.Rmd</code></div>
     </div>
 
@@ -395,16 +395,26 @@ plot of chunk unnamed-chunk-7
 <span>  rmax_upper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">rmax</span> <span class="op">/</span> <span class="fl">0.75</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">ibra_rmax</span></span>
-<span><span class="co">#&gt;   index key abbr                        name rmax_lower rmax_mean rmax_upper</span></span>
-<span><span class="co">#&gt; 1     1   A  FUR                    Furneaux       2.70       4.5       6.00</span></span>
-<span><span class="co">#&gt; 2     2   B  BEN                  Ben Lomond       2.16       3.6       4.80</span></span>
-<span><span class="co">#&gt; 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0       2.67</span></span>
-<span><span class="co">#&gt; 4     4   D  TSE        Tasmanian South East       1.02       1.7       2.27</span></span>
-<span><span class="co">#&gt; 5     5   E   TW              Tasmanian West       1.08       1.8       2.40</span></span>
-<span><span class="co">#&gt; 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8       3.73</span></span>
-<span><span class="co">#&gt; 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6       3.47</span></span>
-<span><span class="co">#&gt; 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6       4.80</span></span>
-<span><span class="co">#&gt; 9     9   I  KIN                        King       2.94       4.9       6.53</span></span></code></pre></div>
+<span><span class="co">#&gt;   index key abbr                        name rmax_lower rmax_mean</span></span>
+<span><span class="co">#&gt; 1     1   A  FUR                    Furneaux       2.70       4.5</span></span>
+<span><span class="co">#&gt; 2     2   B  BEN                  Ben Lomond       2.16       3.6</span></span>
+<span><span class="co">#&gt; 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0</span></span>
+<span><span class="co">#&gt; 4     4   D  TSE        Tasmanian South East       1.02       1.7</span></span>
+<span><span class="co">#&gt; 5     5   E   TW              Tasmanian West       1.08       1.8</span></span>
+<span><span class="co">#&gt; 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8</span></span>
+<span><span class="co">#&gt; 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6</span></span>
+<span><span class="co">#&gt; 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6</span></span>
+<span><span class="co">#&gt; 9     9   I  KIN                        King       2.94       4.9</span></span>
+<span><span class="co">#&gt;   rmax_upper</span></span>
+<span><span class="co">#&gt; 1       6.00</span></span>
+<span><span class="co">#&gt; 2       4.80</span></span>
+<span><span class="co">#&gt; 3       2.67</span></span>
+<span><span class="co">#&gt; 4       2.27</span></span>
+<span><span class="co">#&gt; 5       2.40</span></span>
+<span><span class="co">#&gt; 6       3.73</span></span>
+<span><span class="co">#&gt; 7       3.47</span></span>
+<span><span class="co">#&gt; 8       4.80</span></span>
+<span><span class="co">#&gt; 9       6.53</span></span></code></pre></div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -662,10 +672,10 @@ dispersal distance and proportion of dispersers.</p>
 <span><span class="co">#&gt; X13         13          1          10              3</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">dispersal_gen</span><span class="op">$</span><span class="va">distance_data</span><span class="op">$</span><span class="va">base</span><span class="op">$</span><span class="va">distance_class</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     2     3     4     5     6     7     8     9    10    11    12    13    14 </span></span>
-<span><span class="co">#&gt;  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 28286 </span></span>
-<span><span class="co">#&gt;    15 </span></span>
-<span><span class="co">#&gt; 26086</span></span></code></pre></div>
+<span><span class="co">#&gt;     2     3     4     5     6     7     8     9    10    11    12    13 </span></span>
+<span><span class="co">#&gt;  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 </span></span>
+<span><span class="co">#&gt;    14    15 </span></span>
+<span><span class="co">#&gt; 28286 26086</span></span></code></pre></div>
 <p>Like with the <code>rmax_gen</code> defined above, we can test our
 dispersal generator over a range of values to make sure the dispersal
 curve looks appropriate. We can see in the plot below that as the
@@ -934,7 +944,7 @@ population model works as expected.</p>
 <span><span class="co"># run poems simulator</span></span>
 <span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/population_simulator.html">population_simulator</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="va">results</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">abundance</span></span>
-<span><span class="co">#&gt;  [1]    60   461  1687  4826  6058  9342 10085 17090 13115 18711 12527</span></span>
+<span><span class="co">#&gt;  [1]    60   578  1931  5018  5417 10116  9186 17775 12425 19356 12050</span></span>
 <span></span>
 <span><span class="co"># timeseries of total abundance</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">11</span>, <span class="va">results</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">abundance</span>,</span>
@@ -960,7 +970,7 @@ introduction.</p>
 <span><span class="co">#&gt; source     : memory</span></span>
 <span><span class="co">#&gt; names      : layer.1, layer.6, layer.11 </span></span>
 <span><span class="co">#&gt; min values :       0,       0,        0 </span></span>
-<span><span class="co">#&gt; max values :      60,     250,      345</span></span>
+<span><span class="co">#&gt; max values :      60,     261,      303</span></span>
 <span><span class="va">abd_max</span> <span class="op">&lt;-</span> <span class="fu">round_any</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">abund_ras</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">20</span>, f <span class="op">=</span> <span class="va">ceiling</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># plot of abundances. log(x+1) transformed.</span></span>
@@ -990,9 +1000,9 @@ correctly, we can run the template model again but with the
 <span><span class="op">)</span></span>
 <span><span class="va">results_notransn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/population_simulator.html">population_simulator</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span> <span class="co"># run poems simulator</span></span>
 <span><span class="va">results_notransn</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">abundance</span></span>
-<span><span class="co">#&gt;  [1]    60   386  1614  4651  5532  8984  9672 15588 13801 17901 13641</span></span>
+<span><span class="co">#&gt;  [1]    60   503  1869  4258  6989  8268 11442 15485 15271 16206 14474</span></span>
 <span><span class="va">results</span><span class="op">$</span><span class="va">all</span><span class="op">$</span><span class="va">abundance</span></span>
-<span><span class="co">#&gt;  [1]    60   461  1687  4826  6058  9342 10085 17090 13115 18711 12527</span></span>
+<span><span class="co">#&gt;  [1]    60   578  1931  5018  5417 10116  9186 17775 12425 19356 12050</span></span>
 <span><span class="va">abund_ras_notransn</span> <span class="op">&lt;-</span> <span class="va">region</span><span class="op">$</span><span class="fu">raster_from_values</span><span class="op">(</span><span class="va">results_notransn</span><span class="op">$</span><span class="va">abundance</span><span class="op">)</span></span>
 <span><span class="va">abund_ras_notransn</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">6</span>, <span class="fl">11</span><span class="op">)</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co">#&gt; class      : RasterBrick </span></span>
@@ -1003,7 +1013,7 @@ correctly, we can run the template model again but with the
 <span><span class="co">#&gt; source     : memory</span></span>
 <span><span class="co">#&gt; names      : layer.1, layer.6, layer.11 </span></span>
 <span><span class="co">#&gt; min values :       0,       0,        0 </span></span>
-<span><span class="co">#&gt; max values :      60,     278,      298</span></span>
+<span><span class="co">#&gt; max values :      60,     230,      398</span></span>
 <span><span class="va">diff_ras</span> <span class="op">&lt;-</span> <span class="va">abund_ras</span> <span class="op">-</span> <span class="va">abund_ras_notransn</span></span>
 <span><span class="va">diff_ras</span><span class="op">[[</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co">#&gt; class      : RasterBrick </span></span>
@@ -1105,28 +1115,28 @@ need to generate thousands to tens of thousands, of samples.</p>
 <span><span class="op">}</span></span>
 <span><span class="va">sample_data</span> <span class="op">&lt;-</span> <span class="va">sample_data</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">sample_data</span></span>
-<span><span class="co">#&gt;    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p dispersal_b</span></span>
-<span><span class="co">#&gt; 1  GFUR0745     0.97          0.72               0.31        0.21          15</span></span>
-<span><span class="co">#&gt; 2  PEZO0880     0.92          0.33               0.12        0.26           6</span></span>
-<span><span class="co">#&gt; 3  NWRT4531     0.95          0.05               0.47        0.32          21</span></span>
-<span><span class="co">#&gt; 4  QFAA0197     0.94          0.50               0.61        0.15          10</span></span>
-<span><span class="co">#&gt; 5  TDPB8128     0.98          0.85               0.39        0.38          37</span></span>
-<span><span class="co">#&gt; 6  ZWCU8467     0.98          0.94               0.67        0.18          32</span></span>
-<span><span class="co">#&gt; 7  HQPY9567     0.96          0.17               0.06        0.07          28</span></span>
-<span><span class="co">#&gt; 8  LROH7589     0.93          0.21               0.54        0.11          23</span></span>
-<span><span class="co">#&gt; 9  CETL2983     0.91          0.58               0.22        0.26          34</span></span>
-<span><span class="co">#&gt; 10 ZOXX4201     0.92          0.64               0.19        0.36          16</span></span>
-<span><span class="co">#&gt;    dispersal_n_k_threshold max_dens trans_n</span></span>
-<span><span class="co">#&gt; 1                     0.84      300      92</span></span>
-<span><span class="co">#&gt; 2                     0.94      497      71</span></span>
-<span><span class="co">#&gt; 3                     0.95      341      14</span></span>
-<span><span class="co">#&gt; 4                     0.70      232      27</span></span>
-<span><span class="co">#&gt; 5                     0.74      106      53</span></span>
-<span><span class="co">#&gt; 6                     0.77      455      37</span></span>
-<span><span class="co">#&gt; 7                     1.00      200      78</span></span>
-<span><span class="co">#&gt; 8                     0.88      393      44</span></span>
-<span><span class="co">#&gt; 9                     0.85      278      85</span></span>
-<span><span class="co">#&gt; 10                    0.79      128      61</span></span></code></pre></div>
+<span><span class="co">#&gt;    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p</span></span>
+<span><span class="co">#&gt; 1  GFUR0745     0.97          0.72               0.31        0.21</span></span>
+<span><span class="co">#&gt; 2  PEZO0880     0.92          0.33               0.12        0.26</span></span>
+<span><span class="co">#&gt; 3  NWRT4531     0.95          0.05               0.47        0.32</span></span>
+<span><span class="co">#&gt; 4  QFAA0197     0.94          0.50               0.61        0.15</span></span>
+<span><span class="co">#&gt; 5  TDPB8128     0.98          0.85               0.39        0.38</span></span>
+<span><span class="co">#&gt; 6  ZWCU8467     0.98          0.94               0.67        0.18</span></span>
+<span><span class="co">#&gt; 7  HQPY9567     0.96          0.17               0.06        0.07</span></span>
+<span><span class="co">#&gt; 8  LROH7589     0.93          0.21               0.54        0.11</span></span>
+<span><span class="co">#&gt; 9  CETL2983     0.91          0.58               0.22        0.26</span></span>
+<span><span class="co">#&gt; 10 ZOXX4201     0.92          0.64               0.19        0.36</span></span>
+<span><span class="co">#&gt;    dispersal_b dispersal_n_k_threshold max_dens trans_n</span></span>
+<span><span class="co">#&gt; 1           15                    0.84      300      92</span></span>
+<span><span class="co">#&gt; 2            6                    0.94      497      71</span></span>
+<span><span class="co">#&gt; 3           21                    0.95      341      14</span></span>
+<span><span class="co">#&gt; 4           10                    0.70      232      27</span></span>
+<span><span class="co">#&gt; 5           37                    0.74      106      53</span></span>
+<span><span class="co">#&gt; 6           32                    0.77      455      37</span></span>
+<span><span class="co">#&gt; 7           28                    1.00      200      78</span></span>
+<span><span class="co">#&gt; 8           23                    0.88      393      44</span></span>
+<span><span class="co">#&gt; 9           34                    0.85      278      85</span></span>
+<span><span class="co">#&gt; 10          16                    0.79      128      61</span></span></code></pre></div>
 <p>We we can run a simulation for each set (or row) of sampled
 parameters. The <em>SimulationManager</em> class manages the generation
 of parameters (via the generators), the running the model simulations,
@@ -1159,9 +1169,9 @@ simulation’s success and any errors or warnings encountered.</p>
 <span>  <span class="va">run_output</span> <span class="op">&lt;-</span> <span class="va">sim_manager</span><span class="op">$</span><span class="fu">run</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   2.110   0.025   2.171</span></span>
+<span><span class="co">#&gt;   1.362   0.068   1.474</span></span>
 <span><span class="va">run_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "10 of 10 sample models ran and saved results successfully with warnings"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "10 of 10 sample models ran and saved results successfully"</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -1180,7 +1190,7 @@ that there were a number of simulations that didn’t complete
 successfully:</p>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">run_output</span><span class="op">$</span><span class="va">summary</span></span>
-<span><span class="co">#&gt; [1] "10 of 10 sample models ran and saved results successfully with warnings"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "10 of 10 sample models ran and saved results successfully"</span></span></code></pre></div>
 <p>The <code>run_output$full_log</code> shows that some simulations
 produced NA values when calculating population abundances:</p>
 <p><code>"Warning: Non-finite stage abundances returned by user-defined translocation function"</code></p>
@@ -1225,17 +1235,28 @@ them as the latter.</p>
 <span><span class="co"># matrix of total population abundances</span></span>
 <span><span class="co">## each row is a sim, each column a timestep</span></span>
 <span><span class="va">res_manager</span><span class="op">$</span><span class="va">summary_matrix_list</span><span class="op">$</span><span class="va">n</span></span>
-<span><span class="co">#&gt;       [,1] [,2]  [,3]  [,4]  [,5]  [,6]   [,7]  [,8]  [,9] [,10] [,11]</span></span>
-<span><span class="co">#&gt;  [1,]   92 3323  7026 15041 26668 22664  41992 41696 62850 41843 59052</span></span>
-<span><span class="co">#&gt;  [2,]   71 1967  2021  3882  7892 10605  20999 25497 38943 43938 47138</span></span>
-<span><span class="co">#&gt;  [3,]   14  264   420  2109  6779 13228  13882 25794 24008 32783 26782</span></span>
-<span><span class="co">#&gt;  [4,]   27 1364  1799  3694  7062 12462  17371 29558 24840 34150 27849</span></span>
-<span><span class="co">#&gt;  [5,]   53  961  6666  8417  9409 19195  14169 30511 17347 28239    NA</span></span>
-<span><span class="co">#&gt;  [6,]   37 7833 45987 31579 88186 55046 128827 97272    NA    NA    NA</span></span>
-<span><span class="co">#&gt;  [7,]   78  687   388   707  1804  3405   6199 10775 12983 14604 13386</span></span>
-<span><span class="co">#&gt;  [8,]   44 1024   989  3589  7830 14645  17947 29238 28654 36924 32740</span></span>
-<span><span class="co">#&gt;  [9,]   85 2270  8646 15371 20338 29326  33191 52467    NA    NA    NA</span></span>
-<span><span class="co">#&gt; [10,]   61  875  2541  6666  8545 12917  14238 23607 20734 22180 21780</span></span>
+<span><span class="co">#&gt;       [,1]  [,2]  [,3]  [,4]   [,5]  [,6]   [,7]  [,8]   [,9] [,10]</span></span>
+<span><span class="co">#&gt;  [1,]   92  5536  8206 15460  23951 35360  36163 59245  49340 70621</span></span>
+<span><span class="co">#&gt;  [2,]   71  2420  1830  4059   8668 11056  20319 26042  40208 40893</span></span>
+<span><span class="co">#&gt;  [3,]   14   513   859  4420   9907 11629  17434 24615  27346 30763</span></span>
+<span><span class="co">#&gt;  [4,]   27  3319  1973  3980   8554 15294  14602 28365  22578 35731</span></span>
+<span><span class="co">#&gt;  [5,]   53  1714  8115  5635  15847  9813  23310 20191  28338 23080</span></span>
+<span><span class="co">#&gt;  [6,]   37 21013 52373 19193 107777 28968 162374 42472 222813 39511</span></span>
+<span><span class="co">#&gt;  [7,]   78   748   457  1137   2115  3702   8184 10907  13306 14374</span></span>
+<span><span class="co">#&gt;  [8,]   44  2212  2000  4721  10011 17300  22766 30117  32291 42775</span></span>
+<span><span class="co">#&gt;  [9,]   85  3275 10645 13982  23173 24453  37543 44621  53424 42103</span></span>
+<span><span class="co">#&gt; [10,]   61  1175  2392  6726   6967 14130  10880 25896  16299 18649</span></span>
+<span><span class="co">#&gt;        [,11]</span></span>
+<span><span class="co">#&gt;  [1,]  47357</span></span>
+<span><span class="co">#&gt;  [2,]  46946</span></span>
+<span><span class="co">#&gt;  [3,]  30002</span></span>
+<span><span class="co">#&gt;  [4,]  24373</span></span>
+<span><span class="co">#&gt;  [5,]  25462</span></span>
+<span><span class="co">#&gt;  [6,] 195632</span></span>
+<span><span class="co">#&gt;  [7,]  16021</span></span>
+<span><span class="co">#&gt;  [8,]  37575</span></span>
+<span><span class="co">#&gt;  [9,]  51405</span></span>
+<span><span class="co">#&gt; [10,]  26852</span></span>
 <span></span>
 <span><span class="co"># plot</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span></span>
@@ -1284,7 +1305,7 @@ generate averages of the simulations as rasters</p>
 <span><span class="co">#&gt; source     : memory</span></span>
 <span><span class="co">#&gt; names      : layer.1, layer.6, layer.11 </span></span>
 <span><span class="co">#&gt; min values :       0,       0,        0 </span></span>
-<span><span class="co">#&gt; max values :      39,     407,      634</span></span>
+<span><span class="co">#&gt; max values :      39,     314,      610</span></span>
 <span></span>
 <span><span class="va">abd_max</span> <span class="op">&lt;-</span> <span class="fu">round_any</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/values.html" class="external-link">values</a></span><span class="op">(</span><span class="va">best_abund</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>  accuracy <span class="op">=</span> <span class="fl">100</span>, <span class="va">ceiling</span></span>

@@ -56,7 +56,7 @@ Results collection
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Runs a stage-based demographic population model simulation.</h1>
-      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/v1.4.1/R/population_simulator.R" class="external-link"><code>R/population_simulator.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GlobalEcologyLab/poems/blob/main/R/population_simulator.R" class="external-link"><code>R/population_simulator.R</code></a></small>
       <div class="d-none name"><code>population_simulator.Rd</code></div>
     </div>
 
@@ -160,6 +160,12 @@ the region raster. A vector can be provided that will be forced to a matrix. Req
 
 <dt><code>occupied_indices</code></dt>
 <dd><p>Array of indices for populations occupied at (current) time step.</p></dd>
+
+<dt><code>r</code></dt>
+<dd><p>Simulation replicate.</p></dd>
+
+<dt><code>tm</code></dt>
+<dd><p>Simulation time step.</p></dd>
 
 <dt><code>calculate_multipliers</code></dt>
 <dd><p>Function (<code>function(growth_rates)</code>) for finding multipliers (when stages &gt; 1) to apply to affected transitions that result in target growth rates (dominant eigenvalues).</p></dd>
@@ -371,6 +377,28 @@ proportion, not dispersal rate.</p></dd>
 
 
 </dl></div>
+    <div class="section level2">
+    <h2 id="errors-in-user-defined-functions">Errors in user-defined functions<a class="anchor" aria-label="anchor" href="#errors-in-user-defined-functions"></a></h2>
+
+
+<p>User-defined functions for translocation, harvest, mortality, dispersal,
+density dependence and other processes named in <code>simulation_order</code> are
+checked each time they run. The simulation stops, with an error naming the
+function, the time step and the replicate, when a function:</p><ul><li><p>produces an error itself (its own message is included);</p></li>
+<li><p>returns <code>NULL</code>, non-numeric values, or results of the wrong
+size or shape: stage abundances must be <em>stages</em> by
+<em>populations</em>, carrying capacities must have one value for each
+population, and transition rates must be the size of the transition
+array (a plain vector of the right length is accepted);</p></li>
+<li><p>returns values that are <code>NA</code>, <code>NaN</code>, infinite or
+negative (for density dependence, only the transition rates of occupied
+populations are checked, as no others are used);</p></li>
+<li><p>for dispersal, changes the number of individuals in any stage:
+dispersal must move individuals between populations, not add or remove
+them.</p></li>
+</ul><p>When simulations are run by a <code><a href="SimulationManager.html">SimulationManager</a></code>, these
+messages are recorded for each failed sample in its simulation log.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

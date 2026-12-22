@@ -86,6 +86,14 @@ population_density(
 
   :   Array of indices for populations occupied at (current) time step.
 
+  `r`
+
+  :   Simulation replicate (when given to the returned function).
+
+  `tm`
+
+  :   Simulation time step (when given to the returned function).
+
   `calculate_multipliers`
 
   :   Function (`function(growth_rates)`) for finding multipliers (when
@@ -143,9 +151,9 @@ Density dependent calculation function, either:
 
   For ceiling density dependence function, OR
 
-- `function(transition_array, carrying_capacity, stage_abundance, occupied_indices)`:
+- `function(transition_array, carrying_capacity, stage_abundance, occupied_indices, r = NULL, tm = NULL)`:
 
-  For user-defined density dependence function, where:
+  For logistic or user-defined density dependence function, where:
 
   `transition_array`
 
@@ -163,6 +171,20 @@ Density dependent calculation function, either:
   `occupied_indices`
 
   :   Array of indices for populations occupied.
+
+  `r`
+
+  :   Optional simulation replicate, passed on to a user-defined
+      function and named in its error messages.
+
+  `tm`
+
+  :   Optional simulation time step, passed on to a user-defined
+      function and named in its error messages.
+
+  A user-defined function must return transition rates of the same size
+  as `transition_array`. The run stops if it returns rates for occupied
+  populations that are non-finite or negative.
 
 ## Examples
 
