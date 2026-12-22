@@ -9,7 +9,7 @@ test_that("setup function", {
     growth_rate_max = NULL, density_affects = NULL, density_stages = NULL,
     density_precision = 2, simulator = simulator
   )
-  expect_is(density_function, "function")
+  expect_type(density_function, "closure")
   expect_named(formals(density_function), c("carrying_capacity", "stage_abundance"))
   expect_equal(environment(density_function)[["density_stage_indices"]], 1:3)
   expect_equal(environment(density_function)[["density_stages"]], 3)
@@ -21,7 +21,7 @@ test_that("setup function", {
     growth_rate_max = NULL, density_affects = NULL, density_stages = c(0, 1, 1),
     density_precision = NULL, simulator = simulator
   )
-  expect_is(density_function, "function")
+  expect_type(density_function, "closure")
   expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
   expect_equal(environment(density_function)[["density_stage_indices"]], 2:3)
   expect_equal(environment(density_function)[["density_stages"]], 2)
@@ -43,9 +43,9 @@ test_that("setup function", {
       multiplier = multipliers
     )
   )
-  expect_is(environment(density_function)[["calculate_multipliers"]], "function")
+  expect_type(environment(density_function)[["calculate_multipliers"]], "closure")
   expect_named(formals(environment(density_function)[["calculate_multipliers"]]), c("growth_rates"))
-  expect_is(environment(density_function)[["apply_multipliers"]], "function")
+  expect_type(environment(density_function)[["apply_multipliers"]], "closure")
   expect_named(formals(environment(density_function)[["apply_multipliers"]]), c("transition_array", "multipliers"))
   # Logistic density dependence (stages == 1)
   density_function <- population_density(
@@ -54,7 +54,7 @@ test_that("setup function", {
     growth_rate_max = NULL, density_affects = NULL, density_stages = NULL,
     density_precision = NULL, simulator = simulator
   )
-  expect_is(density_function, "function")
+  expect_type(density_function, "closure")
   expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
   expect_equal(environment(density_function)[["density_stage_indices"]], 1)
   expect_equal(environment(density_function)[["density_stages"]], 1)
@@ -71,7 +71,7 @@ test_that("setup function", {
     growth_rate_max = NULL, density_affects = NULL, density_stages = NULL,
     density_precision = NULL, simulator = simulator
   )
-  expect_is(density_function, "function")
+  expect_type(density_function, "closure")
   expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
   expect_equal(environment(density_function)[["additional_attributes"]], list())
   # User-defined density dependence as list with function
@@ -81,7 +81,7 @@ test_that("setup function", {
     growth_rate_max = NULL, density_affects = NULL, density_stages = NULL,
     density_precision = NULL, simulator = simulator
   )
-  expect_is(density_function, "function")
+  expect_type(density_function, "closure")
   expect_equal(environment(density_function)[["additional_attributes"]], list(a = 1, b = 2))
 })
 
@@ -297,8 +297,13 @@ test_that("user-defined density dependence", {
     "Non-finite transition rates returned by user-defined density dependence function"
   )
   stage_array[2] <- -1
-  expect_warning(
-    density_function(transition_array = stage_array, carrying_capacity, stage_abundance, occupied_indices),
-    "Negative transition rates returned by user-defined density dependence function"
+  expect_setequal(
+    capture_warnings(
+      density_function(transition_array = stage_array, carrying_capacity, stage_abundance, occupied_indices)
+    ),
+    c(
+      "Non-finite transition rates returned by user-defined density dependence function",
+      "Negative transition rates returned by user-defined density dependence function"
+    )
   )
 })

@@ -1,5 +1,3 @@
-context("Generic Manager")
-
 test_that("initialization and parameter setting", {
   TEST_DIRECTORY <- test_path("test_results")
   generic_manager <- GenericManager$new(results_dir = TEST_DIRECTORY, attr1 = 22)
@@ -7,7 +5,7 @@ test_that("initialization and parameter setting", {
   expect_equal(generic_manager$get_attribute("attr1"), 22)
   expect_error(generic_manager$sample_data <- "dummy", "Sample data should be a data frame")
   generic_manager$sample_data <- as.matrix(data.frame(a = 1:4, b = 5:8))
-  expect_is(generic_manager$sample_data, "data.frame")
+  expect_s3_class(generic_manager$sample_data, "data.frame")
   expect_silent(generic_manager$sample_data <- NULL)
   expect_error(
     generic_manager$generators <- "dummy",
@@ -19,7 +17,7 @@ test_that("initialization and parameter setting", {
   )
   generic_manager$generators <- list(gen1 = Generator$new(), gen2 = Generator$new())
   expect_named(generic_manager$generators, c("gen1", "gen2"))
-  expect_is(generic_manager$generators$gen1, "Generator")
+  expect_s3_class(generic_manager$generators$gen1, "Generator")
   expect_silent(generic_manager$generators <- NULL)
 })
 

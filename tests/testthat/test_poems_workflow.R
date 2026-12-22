@@ -1,5 +1,3 @@
-context("Poems Population Model Workflow")
-
 test_that("workflow integration", {
   model_template <- PopulationModel$new(
     time_steps = 10, populations = 1, initial_abundance = 20,

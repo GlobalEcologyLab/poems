@@ -68,6 +68,7 @@ Suggests:
     sf,
     scales,
     stringi,
-    testthat
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr, rmarkdown
 Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3

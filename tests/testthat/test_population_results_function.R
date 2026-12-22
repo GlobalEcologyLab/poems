@@ -1,5 +1,3 @@
-context("Population Results (function)")
-
 test_that("setup result functions", {
   coordinates <- array(c(1:4, 4:1), c(7, 2))
   initial_abundance <- matrix(c(
@@ -17,15 +15,15 @@ test_that("setup result functions", {
     "initialize_attributes", "initialize_replicate", "calculate_at_timestep",
     "calculate_at_replicate", "finalize_attributes"
   ))
-  expect_is(result_functions$initialize_attributes, "function")
+  expect_type(result_functions$initialize_attributes, "closure")
   expect_null(formals(result_functions$initialize_attributes))
-  expect_is(result_functions$initialize_replicate, "function")
+  expect_type(result_functions$initialize_replicate, "closure")
   expect_named(formals(result_functions$initialize_replicate), c("results"))
-  expect_is(result_functions$calculate_at_timestep, "function")
+  expect_type(result_functions$calculate_at_timestep, "closure")
   expect_named(formals(result_functions$calculate_at_timestep), c("r", "tm", "stage_abundance", "harvested", "results"))
-  expect_is(result_functions$calculate_at_replicate, "function")
+  expect_type(result_functions$calculate_at_replicate, "closure")
   expect_named(formals(result_functions$calculate_at_replicate), c("r", "stage_abundance", "results"))
-  expect_is(result_functions$finalize_attributes, "function")
+  expect_type(result_functions$finalize_attributes, "closure")
   expect_named(formals(result_functions$finalize_attributes), c("results"))
   initial_abundance_count <- as.array(colSums(initial_abundance[c(2, 3), ]))
   for (i in 1:length(result_functions)) {

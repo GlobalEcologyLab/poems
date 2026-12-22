@@ -1,5 +1,3 @@
-context("Validator")
-
 test_that("initialization and parameter setting", {
   TEST_DIRECTORY <- test_path("test_inputs")
   # Default initialization
@@ -96,7 +94,7 @@ test_that("initialization and parameter setting", {
   )
   expect_named(validator$non_finite_replacements, c("m1", "m2", "m3"))
   expect_equal(validator$non_finite_replacements[c("m1", "m2")], list(m1 = 1, m2 = "min"))
-  expect_is(validator$non_finite_replacements$m3, "function")
+  expect_type(validator$non_finite_replacements$m3, "closure")
   # Output directory
   expect_error(
     validator$output_dir <- file.path(TEST_DIRECTORY, "no_such_directory"),

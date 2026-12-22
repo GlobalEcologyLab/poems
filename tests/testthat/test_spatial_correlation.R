@@ -1,5 +1,3 @@
-context("Spatial Correlation")
-
 test_that("initialization and parameter setting", {
   expect_warning(
     spatial_correlation <- SpatialCorrelation$new(region = Region$new()),

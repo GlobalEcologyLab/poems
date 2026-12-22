@@ -122,7 +122,7 @@ test_that("Latin hypercube sample generation", {
   lhs_generator$set_truncnorm_parameter("param_truncnorm", lower = -1, upper = 1, decimals = 2)
   lhs_generator$set_poisson_parameter("param_pois", lambda = 2)
   sample_data <- lhs_generator$generate_samples(random_seed = 1234)
-  expect_is(sample_data, "data.frame")
+  expect_s3_class(sample_data, "data.frame")
   expect_named(sample_data, c(
     "param_class", "param_uniform", "param_norm",
     "param_lognorm", "param_beta", "param_triang",

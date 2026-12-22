@@ -1,5 +1,3 @@
-context("Generator")
-
 test_that("initialization and parameter setting", {
   coordinates <- data.frame(x = c(1:4, 4:2), y = c(1, 1:4, 4:3))
   generator <- Generator$new(
@@ -62,7 +60,7 @@ test_that("file template reading data frame", {
   )
   expect_null(generator$read_file("none1"))
   test_data <- generator$read_file("attr3")
-  expect_is(test_data, "data.frame")
+  expect_s3_class(test_data, "data.frame")
   expect_equal(generator$attached$attr3, test_data)
   generator$attached$attr3 <- test_data * 2
   expect_equal(generator$get_attribute("attr3"), test_data * 2)
@@ -149,7 +147,7 @@ test_that("file template reading raster", {
   generator$attached$attr3 <- test_raster * 2
   expect_equal(generator$get_attribute("attr3")[], test_raster[] * 2)
   generator$attached$attr3 <- NULL # clear
-  expect_is(test_raster, "RasterBrick")
+  expect_s4_class(test_raster, "RasterBrick")
   expect_equal(generator$file_templates$attr3$file_type, "GRD")
   expect_equal(generator$get_attribute("attr3")[], test_raster[])
   generator$attached$attr3 <- NULL # clear
@@ -160,7 +158,7 @@ test_that("file template reading raster", {
   )
   test_raster <- generator$read_file("attr3")
   generator$attached$attr3 <- NULL # clear
-  expect_is(test_raster, "RasterBrick")
+  expect_s4_class(test_raster, "RasterBrick")
   expect_equal(generator$get_attribute("attr3")[], test_raster[])
   generator$attached$attr3 <- NULL # clear
   # Via nested aliases
@@ -214,7 +212,7 @@ test_that("file template reading QS2 data frame", {
     path_params = c("attr1", "attr2"), file_type = "QS2"
   )
   test_data <- generator$read_file("attr3")
-  expect_is(test_data, "data.frame")
+  expect_s3_class(test_data, "data.frame")
   expect_equal(generator$attached$attr3, test_data)
   expect_equal(generator$file_templates$attr3$file_type, "QS2")
   generator$attached$attr3 <- test_data * 2
@@ -285,7 +283,7 @@ test_that("file template reading QS2 raster", {
     path_params = c("attr1", "attr2"), file_type = "QS2"
   )
   test_raster <- generator$read_file("attr3")
-  expect_is(test_raster, "RasterBrick")
+  expect_s4_class(test_raster, "RasterBrick")
   expect_equal(generator$file_templates$attr3$file_type, "QS2")
   expect_equal(generator$attached$attr3[], test_raster[])
   generator$attached$attr3 <- test_raster * 2
@@ -576,7 +574,7 @@ test_that("sample distribution template with rasters (uniform)", {
     lower = region$region_raster * 0,
     upper = "attr3"
   )
-  expect_is(generator$sample_distribution("attr5"), "RasterBrick")
+  expect_s4_class(generator$sample_distribution("attr5"), "RasterBrick")
   generator$attached$attr5 <- NULL # clear
   attr3_matrix <- unname(generator$get_attribute("attr3")[region$region_indices])
   expect_equal(unname(generator$sample_distribution("attr5")[region$region_indices]), {
@@ -1001,7 +999,7 @@ test_that("inheritance", {
     path_template = file.path(TEST_DIRECTORY, "Test_%s_%s.RData"),
     path_params = c("attr1", "attr2"), file_type = "RDS"
   )
-  expect_is(generator$read_file("attr3"), "RasterBrick")
+  expect_s4_class(generator$read_file("attr3"), "RasterBrick")
   expect_null(generator$attached$attr3) # not attached
   expect_null(generator$attr3) # not set automatically
   expect_equal(generator$get_attribute("attr3")[], generator$read_file("attr3")[])

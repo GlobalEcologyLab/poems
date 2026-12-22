@@ -1,8 +1,6 @@
-context("Region")
-
 test_that("non-raster coordinates", {
   region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)), use_raster = FALSE)
-  expect_is(region$coordinates, "data.frame")
+  expect_s3_class(region$coordinates, "data.frame")
   expect_equal(region$coordinates, data.frame(x = c(1:4, 4:2), y = c(1, 1:4, 4:3)))
   expect_null(region$region_raster)
   expect_equal(region$region_cells, 7)
@@ -14,7 +12,7 @@ test_that("non-raster coordinates", {
 test_that("raster via coordinates", {
   region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)), use_raster = TRUE)
   expect_equal(region$coordinates, data.frame(x = c(1:4, 4:2), y = c(1, 1:4, 4:3)))
-  expect_is(region$region_raster, "RasterLayer")
+  expect_s4_class(region$region_raster, "RasterLayer")
   expect_equal(region$region_raster[region$region_indices], 1:7)
   expect_equal(region$region_cells, 7)
   expect_true(region$raster_is_consistent(region$region_raster))
@@ -63,7 +61,7 @@ test_that("via template raster", {
     "Region should be specified with a set of coordinates or a raster, not both"
   )
   region <- Region$new(template_raster = raster2)
-  expect_is(region$region_raster, "RasterLayer")
+  expect_s4_class(region$region_raster, "RasterLayer")
   expect_equal(region$region_raster[region$region_indices], 1:7)
   expect_equal(region$region_cells, 7)
   expect_equal(region$coordinates, as.data.frame(raster::coordinates(region$region_raster)[region$region_indices, ]))
@@ -84,7 +82,7 @@ test_that("via region raster", {
     "Region should be specified with a set of coordinates or a raster, not both"
   )
   region <- Region$new(region_raster = raster2)
-  expect_is(region$region_raster, "RasterLayer")
+  expect_s4_class(region$region_raster, "RasterLayer")
   expect_equal(region$region_raster[region$region_indices], 1:7)
   expect_equal(region$region_cells, 7)
   expect_equal(region$coordinates, as.data.frame(raster::coordinates(region$region_raster)[region$region_indices, ]))
@@ -106,7 +104,7 @@ test_that("raster from values", {
   )
   # Array
   value_raster <- region$raster_from_values(1:7)
-  expect_is(value_raster, "RasterLayer")
+  expect_s4_class(value_raster, "RasterLayer")
   expect_equal(value_raster[region$region_indices], 1:7)
   expect_true(region$raster_is_consistent(value_raster))
   # Matrix
@@ -116,7 +114,7 @@ test_that("raster from values", {
   )
   value_matrix <- array(1:35, c(7, 5), dimnames = list(NULL, paste0("t", 1:5)))
   value_raster <- region$raster_from_values(value_matrix)
-  expect_is(value_raster, "RasterBrick")
+  expect_s4_class(value_raster, "RasterBrick")
   expect_equal(value_raster[region$region_indices], value_matrix)
   expect_true(region$raster_is_consistent(value_raster))
 })

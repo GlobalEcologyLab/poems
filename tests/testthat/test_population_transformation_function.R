@@ -1,5 +1,3 @@
-context("Population Transformation (function)")
-
 test_that("setup function", {
   simulator <- SimulatorReference$new()
   # User-defined transformation as a function
@@ -10,7 +8,7 @@ test_that("setup function", {
     transformation = function(params) 0.33,
     simulator
   )
-  expect_is(transformation_function, "function")
+  expect_type(transformation_function, "closure")
   expect_named(formals(transformation_function), c("r", "tm", "carrying_capacity", "stage_abundance", "occupied_indices"))
   expect_named(
     environment(transformation_function)[["params"]],
@@ -38,7 +36,7 @@ test_that("setup function", {
     transformation = list(a = 1, function(params) 0.33, b = 2),
     simulator
   )
-  expect_is(transformation_function, "function")
+  expect_type(transformation_function, "closure")
   expect_named(
     environment(transformation_function)[["params"]],
     c(
@@ -136,9 +134,14 @@ test_that("user-defined transformation", {
     "Non-finite stage abundances returned by user-defined test_transf function"
   )
   stage_abundance[2] <- -1
-  expect_warning(
-    transformation_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices),
-    "Negative stage abundances returned by user-defined test_transf function"
+  expect_setequal(
+    capture_warnings(
+      transformation_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices)
+    ),
+    c(
+      "Non-finite stage abundances returned by user-defined test_transf function",
+      "Negative stage abundances returned by user-defined test_transf function"
+    )
   )
   test_function <- function(params) list(stage_abundance = params$stage_abundance, carrying_capacity = params$carrying_capacity)
   transformation_function <- population_transformation(
@@ -149,12 +152,15 @@ test_that("user-defined transformation", {
     simulator, name = "test_transf"
   )
   carrying_capacity[1:2] <- c(NA, -10)
-  expect_warning(
-    transformation_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices),
-    "Non-finite carrying capacities returned by user-defined test_transf function"
-  )
-  expect_warning(
-    transformation_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices),
-    "Negative carrying capacities returned by user-defined test_transf function"
+  expect_setequal(
+    capture_warnings(
+      transformation_function(r = 2, tm = 6, carrying_capacity, stage_abundance, occupied_indices)
+    ),
+    c(
+      "Non-finite stage abundances returned by user-defined test_transf function",
+      "Negative stage abundances returned by user-defined test_transf function",
+      "Non-finite carrying capacities returned by user-defined test_transf function",
+      "Negative carrying capacities returned by user-defined test_transf function"
+    )
   )
 })

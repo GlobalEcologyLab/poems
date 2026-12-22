@@ -1,5 +1,3 @@
-context("Unused attribute checks")
-
 make_test_model <- function(...) {
   region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)))
   PopulationModel$new(

@@ -1,5 +1,3 @@
-context("Dispersal Friction")
-
 test_that("initialization and parameter setting", {
   coordinates <- data.frame(x = rep(1:4, 4), y = rep(1:4, each = 4))
   # Region defined as coordinates not raster

@@ -146,7 +146,7 @@ test_that("calculate dispersals", {
   dispersal_gen$set_attributes(proportion = 0.4, breadth = 110, max_distance = 300)
   dispersal_gen$calculate_dispersals()
   # Dispersal data
-  expect_is(dispersal_gen$dispersal_data, "list")
+  expect_type(dispersal_gen$dispersal_data, "list")
   expect_length(dispersal_gen$dispersal_data, 1)
   expect_named(dispersal_gen$dispersal_data[[1]], c("target_pop", "source_pop", "emigrant_row", "immigrant_row", "dispersal_rate"))
   expect_equal(dispersal_gen$dispersal_data[[1]][c("target_pop", "source_pop", "dispersal_rate")], dispersal_data)
@@ -318,7 +318,7 @@ test_that("calculate dispersals with dispersal friction", {
   }
   # Calculate dispersal data
   dispersal_gen$calculate_dispersals()
-  expect_is(dispersal_gen$dispersal_data, "list")
+  expect_type(dispersal_gen$dispersal_data, "list")
   expect_length(dispersal_gen$dispersal_data, 10)
   for (i in 2:10) {
     expect_equal(dispersal_gen$dispersal_data[[i]][c("target_pop", "source_pop", "dispersal_rate")], dispersal_data[[i]])
@@ -361,7 +361,7 @@ test_that("cloning and generation", {
   # Cloning
   dispersal_clone <- dispersal_gen$new_clone(proportion = 0.4, breadth = 110, max_distance = 300)
   expect_true(dispersal_clone$generative_requirements_satisfied()[[1]])
-  expect_is(dispersal_clone$dispersal_data[[1]], "data.frame") # generated
+  expect_s3_class(dispersal_clone$dispersal_data[[1]], "data.frame") # generated
   expect_equal(dim(dispersal_clone$dispersal_data[[1]]), c(164, 5))
   expect_null(dispersal_clone$error_messages)
   # Generation
@@ -381,7 +381,7 @@ test_that("cloning and generation", {
   # Cloning
   dispersal_clone <- dispersal_gen$new_clone(breadth = 120)
   expect_true(dispersal_clone$generative_requirements_satisfied()[[1]])
-  expect_is(dispersal_clone$dispersal_data[[1]], "data.frame") # generated
+  expect_s3_class(dispersal_clone$dispersal_data[[1]], "data.frame") # generated
   expect_equal(dim(dispersal_clone$dispersal_data[[1]]), c(220, 5))
   expect_null(dispersal_clone$error_messages)
   # Generation

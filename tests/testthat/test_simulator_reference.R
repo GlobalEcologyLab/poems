@@ -1,5 +1,3 @@
-context("Simulator Reference")
-
 test_that("attributes", {
   test_class <- SimulatorReference$new()
   test_class$attached$attr1 <- "test1"

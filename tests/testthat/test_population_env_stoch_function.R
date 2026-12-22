@@ -1,5 +1,3 @@
-context("Population Environmental Stochasticity (function)")
-
 test_that("setup function", {
   fecundity_matrix <- array(c(0, 0, 0, 3, 0, 0, 4, 0, 0), c(3, 3))
   survival_matrix <- array(c(0, 0.5, 0, 0, 0, 0.7, 0, 0, 0.8), c(3, 3))
@@ -9,7 +7,7 @@ test_that("setup function", {
     populations = 7, fecundity_matrix, fecundity_max = NULL, survival_matrix,
     standard_deviation, correlation = NULL
   )
-  expect_is(env_stoch_function, "function")
+  expect_type(env_stoch_function, "closure")
   expect_named(formals(env_stoch_function), c("fecundity_array", "survival_array", "occupied_indices"))
   expect_false(environment(env_stoch_function)[["use_env_correlation"]])
   # With correlation

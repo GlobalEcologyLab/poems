@@ -1,5 +1,3 @@
-context("Simulation Model")
-
 test_that("initialization, get and set", {
   region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)))
   attribute_aliases <- list(coords = "region$coordinates", a1_a = "attr1$a", a1_b = "attr1$b", a2 = "attr2")
@@ -29,7 +27,7 @@ test_that("template nesting via list", {
     model_attributes = model_attributes, required_attributes = required_attributes,
     attribute_aliases = attribute_aliases
   )
-  expect_is(nested_model$template_model, "SimulationModel")
+  expect_s3_class(nested_model$template_model, "SimulationModel")
   expect_equal(nested_model$template_model$model_attributes, model_attributes)
   expect_equal(nested_model$template_model$required_attributes, required_attributes)
   expect_equal(nested_model$template_model$attribute_aliases, attribute_aliases)

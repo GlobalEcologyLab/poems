@@ -1,5 +1,3 @@
-context("Generic Class")
-
 test_that("inheritance, attributes, and new cloning", {
   # Inheritance
   TestInheritedClass <- R6::R6Class("TestInheritedClass",
@@ -7,9 +5,9 @@ test_that("inheritance, attributes, and new cloning", {
     public = list(attr1 = NULL, attr2 = NULL)
   )
   test_class <- TestInheritedClass$new(object_generator = TestInheritedClass) # for check only
-  expect_is(test_class, "TestInheritedClass")
-  expect_is(test_class, "GenericClass")
-  expect_is(test_class, "R6")
+  expect_s3_class(test_class, "TestInheritedClass")
+  expect_s3_class(test_class, "GenericClass")
+  expect_s3_class(test_class, "R6")
 
   # Attributes
   test_class$attr1 <- "test1"
@@ -21,7 +19,7 @@ test_that("inheritance, attributes, and new cloning", {
 
   # New cloning
   expect_silent(test_clone <- test_class$new_clone())
-  expect_is(test_clone, "TestInheritedClass")
+  expect_s3_class(test_clone, "TestInheritedClass")
   expect_null(test_clone$attr1)
   expect_null(test_clone$attr2)
   expect_equal(test_clone$attached, list())

@@ -1,5 +1,3 @@
-context("Generic Model")
-
 test_that("inheritance", {
   TestInheritedModel <- R6::R6Class("TestInheritedModel",
     inherit = GenericModel,
@@ -14,10 +12,10 @@ test_that("inheritance", {
     })
   )
   test_model <- TestInheritedModel$new(object_generator = TestInheritedModel) # for check only
-  expect_is(test_model, "TestInheritedModel")
-  expect_is(test_model, "GenericModel")
-  expect_is(test_model, "GenericClass")
-  expect_is(test_model, "R6")
+  expect_s3_class(test_model, "TestInheritedModel")
+  expect_s3_class(test_model, "GenericModel")
+  expect_s3_class(test_model, "GenericClass")
+  expect_s3_class(test_model, "R6")
 })
 
 test_that("attribute get and set methods", {
@@ -121,7 +119,7 @@ test_that("new cloning", {
     attr2 = c(11, 22, 33), attr3 = list(a = 9, b = 10), dog = c("woof", "bark")
   )
   expect_silent(test_clone <- test_model$new_clone())
-  expect_is(test_clone, "TestInheritedModel")
+  expect_s3_class(test_clone, "TestInheritedModel")
   expect_equal(test_clone$model_attributes, c("attr1", "attr2", "attr3", "dog", "cat"))
   expect_equal(
     test_clone$get_attribute_names(),

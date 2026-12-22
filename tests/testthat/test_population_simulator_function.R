@@ -1,5 +1,3 @@
-context("Population Simulator (function)")
-
 test_that("minimal inputs", {
   expect_error(
     population_simulator(list()),

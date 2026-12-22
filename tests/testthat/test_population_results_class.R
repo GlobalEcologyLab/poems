@@ -1,5 +1,3 @@
-context("Population Results (class)")
-
 test_that("parameter generation with single replicate", {
   TEST_DIRECTORY <- test_path("test_results")
   abundance <- SimulationResults$new(results = file.path(TEST_DIRECTORY, "sample_1_results.RData"))$attached$abundance

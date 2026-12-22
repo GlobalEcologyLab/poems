@@ -1,5 +1,3 @@
-context("Results Manager")
-
 test_that("initialization and parameter setting", {
   TEST_DIRECTORY <- test_path("test_inputs")
   # Default initialization
@@ -111,9 +109,9 @@ test_that("initialization and parameter setting", {
       max_results = "max"
     )
   )
-  expect_is(results_manager$summary_functions$bad_test, "function")
-  expect_is(results_manager$summary_functions$total_n, "function")
-  expect_is(results_manager$summary_functions$abundance, "function")
+  expect_type(results_manager$summary_functions$bad_test, "closure")
+  expect_type(results_manager$summary_functions$total_n, "closure")
+  expect_type(results_manager$summary_functions$abundance, "closure")
   expect_equal(
     results_manager$summary_metrics,
     c(
@@ -141,7 +139,7 @@ test_that("initialization and parameter setting", {
   )
   results_manager <- ResultsManager$new(simulation_manager = sim_manager)
   expect_equal(results_manager$sample_data, data.frame(a = 1:3, b = 4:6))
-  expect_is(results_manager$generators[[1]], "Generator")
+  expect_s3_class(results_manager$generators[[1]], "Generator")
   expect_equal(results_manager$parallel_cores, 4)
   expect_equal(results_manager$results_dir, test_path("test_results"))
   expect_equal(results_manager$results_filename_attributes, "test")

@@ -1,5 +1,3 @@
-context("Model Simulator (class)")
-
 test_that("initialization and parameter setting", {
   TEST_DIRECTORY <- test_path("test_inputs")
   # Default initialization

@@ -1,5 +1,3 @@
-context("Spatial Model")
-
 test_that("initialization", {
   expect_warning(
     spatial_model <- SpatialModel$new(region = Region$new()),
@@ -14,7 +12,7 @@ test_that("initialization", {
   expect_true(spatial_model$region$use_raster)
   expect_silent(spatial_model$region <- NULL)
   spatial_model <- SpatialModel$new(coordinates = array(c(1:4, 4:1), c(7, 2)))
-  expect_is(spatial_model$region, "Region")
+  expect_s3_class(spatial_model$region, "Region")
   expect_false(spatial_model$region$use_raster)
   expect_equal(spatial_model$region$coordinates, data.frame(x = c(1:4, 4:2), y = c(1, 1:4, 4:3)))
 })
@@ -56,6 +54,6 @@ test_that("inheritance and cloning", {
   expect_null(spatial_clone$attr1)
   expect_silent(spatial_clone <- spatial_model$new_clone(attr1 = 44))
   expect_equal(spatial_clone$attr1, 44)
-  expect_is(spatial_clone$region, "Region")
+  expect_s3_class(spatial_clone$region, "Region")
   expect_equal(spatial_clone$coordinates, data.frame(x = c(1:4, 4:2), y = c(1, 1:4, 4:3)))
 })

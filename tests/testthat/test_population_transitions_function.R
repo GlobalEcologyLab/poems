@@ -1,5 +1,3 @@
-context("Population Transitions (function)")
-
 test_that("setup function", {
   fecundity_matrix <- array(c(0, 0, 0, 3, 0, 0, 4, 0, 0), c(3, 3))
   survival_matrix <- array(c(0, 0.5, 0, 0, 0, 0.7, 0, 0, 0.8), c(3, 3))
@@ -10,7 +8,7 @@ test_that("setup function", {
     fecundity_max = NULL,
     survival_matrix = survival_matrix
   )
-  expect_is(transition_function, "function")
+  expect_type(transition_function, "closure")
   expect_named(
     formals(transition_function),
     c(

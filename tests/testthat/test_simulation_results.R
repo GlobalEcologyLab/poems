@@ -1,13 +1,11 @@
-context("Simulation Results")
-
 test_that("initialization and parameter setting", {
   TEST_DIRECTORY <- test_path("test_results")
   # Default initialization
   sim_results <- SimulationResults$new()
-  expect_is(sim_results$all, "SimulationResults")
+  expect_s3_class(sim_results$all, "SimulationResults")
   expect_null(sim_results$all$all)
   expect_null(sim_results$parent)
-  expect_is(sim_results$all$parent, "SimulationResults")
+  expect_s3_class(sim_results$all$parent, "SimulationResults")
   # Attributes
   attributes <- c("region", "time_steps", "burn_in_steps", "occupancy_mask", "error_messages", "warning_messages")
   expect_equal(sim_results$get_attribute_names(), attributes)
@@ -348,8 +346,8 @@ test_that("new cloning", {
   )
   expect_equal(clone_all_attributes[["abundance"]], colSums(sample_results$abundance * sim_results$occupancy_mask)[3:10])
   expect_equal(clone_all_attributes[["extra1"]], sample_results$all$extra1)
-  expect_is(results_clone$all, "SimulationResults")
+  expect_s3_class(results_clone$all, "SimulationResults")
   expect_null(results_clone$all$all)
   expect_null(results_clone$parent)
-  expect_is(results_clone$all$parent, "SimulationResults")
+  expect_s3_class(results_clone$all$parent, "SimulationResults")
 })

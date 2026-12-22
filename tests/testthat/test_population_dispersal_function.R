@@ -1,5 +1,3 @@
-context("Population Dispersal (function)")
-
 test_that("setup user-defined function", {
   simulator <- SimulatorReference$new()
   # User-defined dispersal as a function
@@ -19,7 +17,7 @@ test_that("setup user-defined function", {
     dispersal_target_n = list(threshold = 10, cutoff = 15),
     simulator = simulator
   )
-  expect_is(dispersal_function, "function")
+  expect_type(dispersal_function, "closure")
   expect_named(
     formals(dispersal_function),
     c(
@@ -93,7 +91,7 @@ test_that("setup user-defined function", {
     dispersal_target_n = list(threshold = 10, cutoff = 15),
     simulator = simulator
   )
-  expect_is(dispersal_function, "function")
+  expect_type(dispersal_function, "closure")
   expect_named(
     environment(dispersal_function)[["params"]],
     c(
@@ -265,15 +263,20 @@ test_that("user-defined dispersal calculations", {
     "Non-finite abundances returned by user-defined dispersal function"
   )
   stage_abundance[2] <- -1
-  expect_warning(
-    dispersal_function(
-      r = 2,
-      tm = 6,
-      carrying_capacity,
-      stage_abundance,
-      occupied_indices
+  expect_setequal(
+    capture_warnings(
+      dispersal_function(
+        r = 2,
+        tm = 6,
+        carrying_capacity,
+        stage_abundance,
+        occupied_indices
+      )
     ),
-    "Negative abundances returned by user-defined dispersal function"
+    c(
+      "Non-finite abundances returned by user-defined dispersal function",
+      "Negative abundances returned by user-defined dispersal function"
+    )
   )
 })
 
@@ -326,7 +329,7 @@ test_that("setup default function", {
     dispersal_target_n = list(threshold = 10, cutoff = 15),
     simulator = simulator
   )
-  expect_is(dispersal_function, "function")
+  expect_type(dispersal_function, "closure")
   expect_equal(environment(dispersal_function)[["dispersal_compact_rows"]], expected_compact_rows)
   expect_equal(environment(dispersal_function)[["dispersal_compact_matrix"]], expected_compact_matrix)
   expect_true(environment(dispersal_function)[["dispersals_change_over_time"]])
@@ -366,7 +369,7 @@ test_that("setup default function", {
     dispersal_target_n = NULL,
     simulator = simulator
   )
-  expect_is(dispersal_function, "function")
+  expect_type(dispersal_function, "closure")
   expect_equal(environment(dispersal_function)[["dispersal_compact_rows"]], expected_compact_rows)
   expect_equal(environment(dispersal_function)[["dispersal_compact_matrix"]], expected_compact_matrix)
   expect_false(environment(dispersal_function)[["dispersals_change_over_time"]])

@@ -1,7 +1,7 @@
 test_that("initialization and parameter setting", {
   # Default initialization
   sim_manager <- SimulationManager$new()
-  expect_is(sim_manager$model_simulator, "ModelSimulator")
+  expect_s3_class(sim_manager$model_simulator, "ModelSimulator")
   expect_null(sim_manager$model_simulator$simulation_function)
   sim_manager$model_template <- PopulationModel$new()
   expect_true(is.function(sim_manager$model_simulator$simulation_function))
@@ -64,7 +64,7 @@ test_that("attempt run with incomplete attributes", {
   sim_manager$generators <- list(gen3 = generator)
   expect_error(sim_manager$run(),
                "Model attributes are incomplete: time_steps")
-  expect_is(sim_manager$nested_model, "SimulationModel")
+  expect_s3_class(sim_manager$nested_model, "SimulationModel")
   expect_equal(
     sim_manager$nested_model$attached,
     list(
