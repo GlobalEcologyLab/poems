@@ -22,7 +22,7 @@ test_that("setup function", {
     density_precision = NULL, simulator = simulator
   )
   expect_type(density_function, "closure")
-  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
+  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices", "r", "tm"))
   expect_equal(environment(density_function)[["density_stage_indices"]], 2:3)
   expect_equal(environment(density_function)[["density_stages"]], 2)
   expect_equal(environment(density_function)[["density_precision"]], 3)
@@ -55,7 +55,7 @@ test_that("setup function", {
     density_precision = NULL, simulator = simulator
   )
   expect_type(density_function, "closure")
-  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
+  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices", "r", "tm"))
   expect_equal(environment(density_function)[["density_stage_indices"]], 1)
   expect_equal(environment(density_function)[["density_stages"]], 1)
   expect_equal(environment(density_function)[["density_precision"]], 3)
@@ -72,7 +72,7 @@ test_that("setup function", {
     density_precision = NULL, simulator = simulator
   )
   expect_type(density_function, "closure")
-  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices"))
+  expect_named(formals(density_function), c("transition_array", "carrying_capacity", "stage_abundance", "occupied_indices", "r", "tm"))
   expect_equal(environment(density_function)[["additional_attributes"]], list())
   # User-defined density dependence as list with function
   density_function <- population_density(
@@ -272,38 +272,73 @@ test_that("user-defined density dependence", {
       growth_rate_max = 0.5
     )
   )
-  # Errors and warnings
-  test_density_function <- function(params) stop("test error")
+  # The time step and replicate are passed on when given
+  test_density_function <- function(params) {
+    params$simulator$attached$params <- params
+    params$transition_array
+  }
   density_function <- population_density(
     populations = 7, stage_matrix = stage_matrix, fecundity_mask = fecundity_mask,
     fecundity_max = 4, density_dependence = list(a = 1, test_density_function, b = 2),
     growth_rate_max = 0.5, density_affects = (1 - fecundity_mask),
     density_stages = c(0, 1, 1), density_precision = NULL, simulator = simulator
+  )
+  density_function(stage_array, carrying_capacity, stage_abundance, occupied_indices, r = 1, tm = 8)
+  expect_equal(simulator$attached$params[c("r", "tm")], list(r = 1, tm = 8))
+  # the logistic function accepts them too
+  expect_no_error(
+    logistic_function(stage_array, carrying_capacity, stage_abundance, occupied_indices, r = 1, tm = 8)
+  )
+
+  # Errors name the function, time step and replicate
+  make_density <- function(test_density_function) {
+    population_density(
+      populations = 7, stage_matrix = stage_matrix, fecundity_mask = fecundity_mask,
+      fecundity_max = 4, density_dependence = list(a = 1, test_density_function, b = 2),
+      growth_rate_max = 0.5, density_affects = (1 - fecundity_mask),
+      density_stages = c(0, 1, 1), density_precision = NULL, simulator = simulator
+    )
+  }
+  run_density <- function(density_function, ...) {
+    density_function(stage_array, carrying_capacity, stage_abundance, occupied_indices, ...)
+  }
+  expect_error(
+    run_density(make_density(function(params) stop("test error")), r = 1, tm = 8),
+    "^Error produced within user-defined density dependence function at time step 8 \\(replicate 1\\): test error$"
+  )
+  # without a time step and replicate, the message has no location
+  expect_error(
+    run_density(make_density(function(params) stop("test error"))),
+    "^Error produced within user-defined density dependence function: test error$"
   )
   expect_error(
-    density_function(transition_array = stage_array, carrying_capacity, stage_abundance, occupied_indices),
-    "Error produced within user-defined density dependence function"
+    run_density(make_density(function(params) NULL), r = 1, tm = 8),
+    "^User-defined density dependence function at time step 8 \\(replicate 1\\) returned NULL instead of transition rates"
   )
-  test_density_function <- function(params) params$transition_array
-  density_function <- population_density(
-    populations = 7, stage_matrix = stage_matrix, fecundity_mask = fecundity_mask,
-    fecundity_max = 4, density_dependence = list(a = 1, test_density_function, b = 2),
-    growth_rate_max = 0.5, density_affects = (1 - fecundity_mask),
-    density_stages = c(0, 1, 1), density_precision = NULL, simulator = simulator
+  # a result of the wrong length is an error (it was previously recycled)
+  expect_error(
+    run_density(make_density(function(params) params$transition_array[1:5]), r = 1, tm = 8),
+    "^Transition rates returned by user-defined density dependence function at time step 8 \\(replicate 1\\) have length 5, expected 63 \\(3 x 3 x 7\\)$"
   )
-  stage_array[1] <- NA
-  expect_warning(
-    density_function(transition_array = stage_array, carrying_capacity, stage_abundance, occupied_indices),
-    "Non-finite transition rates returned by user-defined density dependence function"
+  expect_error(
+    run_density(make_density(function(params) {
+      params$transition_array[2, 1, 1] <- NA # occupied population 1
+      params$transition_array
+    }), r = 1, tm = 8),
+    "^Non-finite transition rates returned by user-defined density dependence function at time step 8 \\(replicate 1\\): 1 value is NA, NaN or Inf$"
   )
-  stage_array[2] <- -1
-  expect_setequal(
-    capture_warnings(
-      density_function(transition_array = stage_array, carrying_capacity, stage_abundance, occupied_indices)
-    ),
-    c(
-      "Non-finite transition rates returned by user-defined density dependence function",
-      "Negative transition rates returned by user-defined density dependence function"
-    )
+  expect_error(
+    run_density(make_density(function(params) {
+      params$transition_array[2, 1, 1] <- -0.1
+      params$transition_array
+    }), r = 1, tm = 8),
+    "^Negative transition rates returned by user-defined density dependence function at time step 8 \\(replicate 1\\): 1 value is below zero$"
   )
+  # values in unoccupied populations (here population 5) are not used, so are not checked
+  result <- run_density(make_density(function(params) {
+    params$transition_array[, , 5] <- NaN
+    params$transition_array
+  }), r = 1, tm = 8)
+  expect_true(all(is.nan(result[, , 5])))
+  expect_equal(result[, , occupied_indices], stage_array[, , occupied_indices])
 })

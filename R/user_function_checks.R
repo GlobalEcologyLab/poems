@@ -51,9 +51,19 @@ count_values <- function(n) {
 # expected length (for a vector) or dimensions (for a matrix or array); `what`
 # describes the result in lower case and plural, e.g. "stage abundances".
 # Stops when the result is NULL, not numeric, the wrong size or shape, or
-# contains non-finite or negative values. Returns the result, with a plain
+# contains non-finite or negative values. `value_index` optionally limits the
+# value checks to those (linear) indices, e.g. occupied populations; the size
+# and shape are always checked in full. Returns the result, with a plain
 # vector of the right length given the expected dimensions.
-check_user_result <- function(x, expected_dim, what, name, r = NULL, tm = NULL) {
+check_user_result <- function(
+  x,
+  expected_dim,
+  what,
+  name,
+  r = NULL,
+  tm = NULL,
+  value_index = NULL
+) {
   location <- user_function_location(r, tm)
   source <- sprintf("returned by user-defined %s function%s", name, location)
   if (is.null(x)) {
@@ -114,7 +124,8 @@ check_user_result <- function(x, expected_dim, what, name, r = NULL, tm = NULL) 
       )
     }
   }
-  non_finite <- sum(!is.finite(x))
+  values <- if (is.null(value_index)) x else x[value_index]
+  non_finite <- sum(!is.finite(values))
   if (non_finite > 0) {
     stop(
       sprintf(
@@ -126,7 +137,7 @@ check_user_result <- function(x, expected_dim, what, name, r = NULL, tm = NULL) 
       call. = FALSE
     )
   }
-  negative <- sum(x < 0)
+  negative <- sum(values < 0)
   if (negative > 0) {
     stop(
       sprintf(

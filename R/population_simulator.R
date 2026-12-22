@@ -45,6 +45,8 @@
 #'         \item{\code{density_abundance}}{Array of summed population abundances for stages affected by density.}
 #'         \item{\code{growth_rate_max}}{Maximum growth rate value or array for populations.}
 #'         \item{\code{occupied_indices}}{Array of indices for populations occupied at (current) time step.}
+#'         \item{\code{r}}{Simulation replicate.}
+#'         \item{\code{tm}}{Simulation time step.}
 #'         \item{\code{calculate_multipliers}}{Function (\code{function(growth_rates)}) for finding multipliers (when stages > 1) to apply to affected transitions that result in target growth rates (dominant eigenvalues).}
 #'         \item{\code{apply_multipliers}}{Function (\code{function(transition_array, multipliers}) for applying multipliers (when stages > 1) to the affected transition rates within a transition array (returns multiplied array).}
 #'         \item{\code{simulator}}{\code{\link{SimulatorReference}} object with dynamically accessible \emph{attached} and \emph{results} lists.}
@@ -601,7 +603,9 @@ population_simulator <- function(inputs) {
                 transition_array,
                 carrying_capacity,
                 stage_abundance,
-                occupied_indices
+                occupied_indices,
+                r = r,
+                tm = tm
               )
               fecundity_array <- transition_array *
                 array(fecundity_mask, c(stages, stages, populations))

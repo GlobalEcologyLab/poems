@@ -165,7 +165,9 @@ test_that("module parameter passing and order", {
     "population_abundance",
     "density_abundance",
     "occupied_indices",
-    "growth_rate_max"
+    "growth_rate_max",
+    "r",
+    "tm"
   )
   expected_transform_params <- c(
     "replicates",
@@ -277,5 +279,26 @@ test_that("module parameter passing and order", {
       transl_params = expected_transform_params,
       density_params = expected_density_params
     )
+  )
+})
+
+test_that("errors in user-defined density dependence name the time step and replicate", {
+  region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)))
+  model <- PopulationModel$new(
+    region = region,
+    time_steps = 5,
+    replicates = 2,
+    populations = 7,
+    stage_matrix = matrix(c(0, 2.5, 0.8, 0.5), nrow = 2, byrow = TRUE),
+    initial_abundance = rep(10, 7),
+    carrying_capacity = rep(70, 7),
+    density_dependence = function(params) {
+      if (params$tm == 3) stop("bad density")
+      params$transition_array
+    }
+  )
+  expect_error(
+    population_simulator(model),
+    "^Error produced within user-defined density dependence function at time step 3 \\(replicate 1\\): bad density$"
   )
 })

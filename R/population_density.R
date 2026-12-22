@@ -39,6 +39,8 @@
 #'     \item{\code{density_abundance}}{Array of summed population abundances for stages affected by density.}
 #'     \item{\code{growth_rate_max}}{Maximum growth rate value or array for populations.}
 #'     \item{\code{occupied_indices}}{Array of indices for populations occupied at (current) time step.}
+#'     \item{\code{r}}{Simulation replicate (when given to the returned function).}
+#'     \item{\code{tm}}{Simulation time step (when given to the returned function).}
 #'     \item{\code{calculate_multipliers}}{Function (\code{function(growth_rates)}) for finding multipliers (when stages > 1) to apply to affected transitions that result in target growth rates (dominant eigenvalues).}
 #'     \item{\code{apply_multipliers}}{Function (\code{function(transition_array, multipliers}) for applying (when stages > 1) multipliers to the affected transition rates within a transition array (returns multiplied transition array).}
 #'     \item{\code{simulator}}{\code{\link{SimulatorReference}} object with dynamically accessible \emph{attached} and \emph{results} lists.}
@@ -53,13 +55,16 @@
 #' @return Density dependent calculation function, either:
 #'   \describe{
 #'     \item{\code{function(carrying_capacity, stage_abundance)}}{For ceiling density dependence function, OR}
-#'     \item{\code{function(transition_array, carrying_capacity, stage_abundance, occupied_indices)}}{For user-defined density dependence function, where:
+#'     \item{\code{function(transition_array, carrying_capacity, stage_abundance, occupied_indices, r = NULL, tm = NULL)}}{For logistic or user-defined density dependence function, where:
 #'       \describe{
 #'         \item{\code{transition_array}}{3D array of transition rates: stages by stages by populations.}
 #'         \item{\code{carrying_capacity}}{Array of carrying capacity values for each population.}
 #'         \item{\code{stage_abundance}}{Matrix of abundance for each stage (rows) and population (columns).}
 #'         \item{\code{occupied_indices}}{Array of indices for populations occupied.}
+#'         \item{\code{r}}{Optional simulation replicate, passed on to a user-defined function and named in its error messages.}
+#'         \item{\code{tm}}{Optional simulation time step, passed on to a user-defined function and named in its error messages.}
 #'       }
+#'       A user-defined function must return transition rates of the same size as \code{transition_array}. The run stops if it returns rates for occupied populations that are non-finite or negative.
 #'     }
 #'   }
 #' @export population_density
@@ -268,7 +273,9 @@ population_density <- function(
         transition_array,
         carrying_capacity,
         stage_abundance,
-        occupied_indices
+        occupied_indices,
+        r = NULL,
+        tm = NULL
       ) {
         # Eliminate zero capacity transitions and update occupied indices
         occupied_zero_indices <- which(carrying_capacity[occupied_indices] <= 0)
@@ -338,7 +345,9 @@ population_density <- function(
         transition_array,
         carrying_capacity,
         stage_abundance,
-        occupied_indices
+        occupied_indices,
+        r = NULL,
+        tm = NULL
       ) {
         # Add/calculate attributes and functions to be made available to the user-defined function
         params$transition_array <- transition_array
@@ -362,36 +371,31 @@ population_density <- function(
           params$calculate_multipliers <- calculate_multipliers
           params$apply_multipliers <- apply_multipliers
         }
+        params$r <- r # (not added when NULL)
+        params$tm <- tm
 
         # Run user-defined function
-        tryCatch(
-          {
-            transition_array[] <- density_dependence(params)
-          },
-          error = function(e) {
-            stop(
-              paste(
-                "Error produced within user-defined density dependence function:",
-                as.character(e)
-              ),
-              call. = FALSE
-            )
-          }
+        result <- run_user_function(
+          density_dependence,
+          params,
+          "density dependence",
+          r,
+          tm
         )
 
-        # Warn if any negative or non-finite
-        if (any(!is.finite(transition_array))) {
-          warning(
-            "Non-finite transition rates returned by user-defined density dependence function",
-            call. = FALSE
+        # Stop if the result is the wrong size or shape, or if the rates of
+        # occupied populations (the only ones used) are non-finite or negative
+        transition_array <- check_user_result(
+          result,
+          dim(transition_array),
+          "transition rates",
+          "density dependence",
+          r,
+          tm,
+          value_index = which(
+            slice.index(transition_array, 3) %in% occupied_indices
           )
-        }
-        if (any(transition_array[which(is.finite(transition_array))] < 0)) {
-          warning(
-            "Negative transition rates returned by user-defined density dependence function",
-            call. = FALSE
-          )
-        }
+        )
 
         return(transition_array)
       }

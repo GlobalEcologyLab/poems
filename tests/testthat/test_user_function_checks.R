@@ -120,3 +120,21 @@ test_that("check_conservation reports stages whose totals changed", {
     "stage 1 went from 15 to 16, stage 2 went from 10 to 8\\."
   )
 })
+
+test_that("check_user_result can check values in a subset only", {
+  x <- array(c(1, 2, NaN, -1), c(1, 1, 4))
+  # only the first two populations are checked for values
+  expect_equal(
+    check_user_result(x, c(1, 1, 4), "transition rates", "density dependence", value_index = 1:2),
+    x
+  )
+  expect_error(
+    check_user_result(x, c(1, 1, 4), "transition rates", "density dependence", value_index = 1:3),
+    "^Non-finite transition rates returned by user-defined density dependence function: 1 value is NA, NaN or Inf$"
+  )
+  # the shape is still checked in full
+  expect_error(
+    check_user_result(x[1:3], c(1, 1, 4), "transition rates", "density dependence", value_index = 1:2),
+    "have length 3, expected 4"
+  )
+})
