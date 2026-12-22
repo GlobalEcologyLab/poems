@@ -142,6 +142,30 @@ across multiple replicate runs. Processes run at each simulation time-step inclu
 \item Results collection
 }
 }
+\section{Errors in user-defined functions}{
+
+User-defined functions for translocation, harvest, mortality, dispersal,
+density dependence and other processes named in \code{simulation_order} are
+checked each time they run. The simulation stops, with an error naming the
+function, the time step and the replicate, when a function:
+\itemize{
+\item produces an error itself (its own message is included);
+\item returns \code{NULL}, non-numeric values, or results of the wrong
+size or shape: stage abundances must be \emph{stages} by
+\emph{populations}, carrying capacities must have one value for each
+population, and transition rates must be the size of the transition
+array (a plain vector of the right length is accepted);
+\item returns values that are \code{NA}, \code{NaN}, infinite or
+negative (for density dependence, only the transition rates of occupied
+populations are checked, as no others are used);
+\item for dispersal, changes the number of individuals in any stage:
+dispersal must move individuals between populations, not add or remove
+them.
+}
+When simulations are run by a \code{\link{SimulationManager}}, these
+messages are recorded for each failed sample in its simulation log.
+}
+
 \examples{
 # U Island example region
 coordinates <- data.frame(

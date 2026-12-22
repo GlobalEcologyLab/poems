@@ -3,7 +3,7 @@
 This version contains major improvements to how errors are thrown in `poems`. Error messages are much more informative about which function, timestep, and replicate failed, with more information as to why. These messages are thrown live in the console, and are also written to log files when run in `SimulationManager`.
 
 ## Enhancements
-- There are now checks to user-defined functions for common issues, such as results with bad dimensions that don't fit the number of populations and timesteps, or dispersal matrices that don't have the same number of individuals per stage as the input matrix. The error messages thrown indicate which function, timestep, and replicate failed, and the reason why whenever feasible.
+- There are now checks to user-defined functions for common issues, such as results with bad dimensions that don't fit the number of populations and life stages, or dispersal matrices that don't have the same number of individuals per stage as the input matrix. The error messages thrown indicate which function, timestep, and replicate failed, and the reason why whenever feasible.
 - `poems` now runs on `testthat` version 3.
 
 ## Bug fixes
