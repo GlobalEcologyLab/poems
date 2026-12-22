@@ -128,22 +128,7 @@ population_transformation <- function(
         params$occupied_indices <- occupied_indices
 
         # Run user-defined transformation function
-        tryCatch(
-          {
-            transformed <- transformation(params)
-          },
-          error = function(e) {
-            stop(
-              paste(
-                "Error produced within user-defined",
-                name,
-                "function:",
-                as.character(e)
-              ),
-              call. = FALSE
-            )
-          }
-        )
+        transformed <- run_user_function(transformation, params, name, r, tm)
 
         # Resolve and check returned transformed values
         if (is.list(transformed)) {
@@ -153,10 +138,12 @@ population_transformation <- function(
             )
           ) {
             stop(
-              paste(
-                "When returning a list, the user-defined",
+              paste0(
+                "When returning a list, the user-defined ",
                 name,
-                "function should contain stage_abundance and carrying_capacity"
+                " function",
+                user_function_location(r, tm),
+                " should contain stage_abundance and carrying_capacity"
               ),
               call. = FALSE
             )
@@ -166,65 +153,23 @@ population_transformation <- function(
           transformed <- list(stage_abundance = transformed)
         }
 
-        # Warn if any negative or non-finite
-        if (any(!is.finite(transformed$stage_abundance))) {
-          warning(
-            paste(
-              "Non-finite stage abundances returned by user-defined",
-              name,
-              "function"
-            ),
-            call. = FALSE
-          )
-        }
-        if (
-          "carrying_capacity" %in%
-            names(transformed) &&
-            any(!is.finite(transformed$carrying_capacity))
-        ) {
-          warning(
-            paste(
-              "Non-finite carrying capacities returned by user-defined",
-              name,
-              "function"
-            ),
-            call. = FALSE
-          )
-        }
-        if (
-          any(
-            transformed$stage_abundance[which(is.finite(
-              transformed$stage_abundance
-            ))] <
-              0
-          )
-        ) {
-          warning(
-            paste(
-              "Negative stage abundances returned by user-defined",
-              name,
-              "function"
-            ),
-            call. = FALSE
-          )
-        }
-        if (
-          "carrying_capacity" %in%
-            names(transformed) &&
-            any(
-              transformed$carrying_capacity[which(is.finite(
-                transformed$carrying_capacity
-              ))] <
-                0
-            )
-        ) {
-          warning(
-            paste(
-              "Negative carrying capacities returned by user-defined",
-              name,
-              "function"
-            ),
-            call. = FALSE
+        # Stop if any are the wrong shape, non-finite or negative
+        transformed$stage_abundance <- check_user_result(
+          transformed$stage_abundance,
+          c(stages, populations),
+          "stage abundances",
+          name,
+          r,
+          tm
+        )
+        if ("carrying_capacity" %in% names(transformed)) {
+          transformed$carrying_capacity <- check_user_result(
+            transformed$carrying_capacity,
+            populations,
+            "carrying capacities",
+            name,
+            r,
+            tm
           )
         }
 
