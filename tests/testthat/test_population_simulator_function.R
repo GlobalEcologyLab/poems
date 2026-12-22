@@ -302,3 +302,40 @@ test_that("errors in user-defined density dependence name the time step and repl
     "^Error produced within user-defined density dependence function at time step 3 \\(replicate 1\\): bad density$"
   )
 })
+
+test_that("the simulation log records where a user-defined function failed", {
+  results_dir <- file.path(tempdir(), "user_function_log")
+  unlink(results_dir, recursive = TRUE)
+  dir.create(results_dir)
+  region <- Region$new(coordinates = array(c(1:4, 4:1), c(7, 2)))
+  model <- PopulationModel$new(
+    region = region,
+    time_steps = 5,
+    populations = 7,
+    stage_matrix = matrix(c(0, 2.5, 0.8, 0.5), nrow = 2, byrow = TRUE),
+    initial_abundance = rep(10, 7),
+    carrying_capacity = rep(70, 7),
+    harvest = function(params) {
+      if (params$tm == 3) stop("bad harvest")
+      params$stage_abundance
+    }
+  )
+  sim_manager <- SimulationManager$new(
+    model_template = model,
+    sample_data = data.frame(time_steps = c(5, 5)),
+    results_dir = results_dir
+  )
+  run_output <- sim_manager$run()
+  expect_equal(run_output$failed_indices, 1:2)
+  errors <- unlist(lapply(run_output$full_log, function(entry) entry$errors))
+  expect_length(errors, 2)
+  expect_match(
+    errors,
+    "Error produced within user-defined harvest function at time step 3 \\(replicate 1\\): bad harvest"
+  )
+  # also written to the simulation log file
+  expect_match(
+    paste(readLines(file.path(results_dir, "simulation_log.txt")), collapse = "\n"),
+    "harvest function at time step 3 \\(replicate 1\\): bad harvest"
+  )
+})
