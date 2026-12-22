@@ -4,6 +4,7 @@ This version contains major improvements to how errors are thrown in `poems`. Er
 
 ## Enhancements
 - There are now checks to user-defined functions for common issues, such as results with bad dimensions that don't fit the number of populations and timesteps, or dispersal matrices that don't have the same number of individuals per stage as the input matrix. The error messages thrown indicate which function, timestep, and replicate failed, and the reason why whenever feasible.
+- `poems` now runs on `testthat` version 3.
 
 ## Bug fixes
 - Simulations with user-defined functions that return `NULL` now fail with informative error messages.
