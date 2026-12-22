@@ -1,3 +1,15 @@
+# version 1.5.0
+
+This version contains major improvements to how errors are thrown in `poems`. Error messages are much more informative about which function, timestep, and replicate failed, with more information as to why. These messages are thrown live in the console, and are also written to log files when run in `SimulationManager`.
+
+## Enhancements
+- There are now checks to user-defined functions for common issues, such as results with bad dimensions that don't fit the number of populations and timesteps, or dispersal matrices that don't have the same number of individuals per stage as the input matrix. The error messages thrown indicate which function, timestep, and replicate failed, and the reason why whenever feasible.
+
+## Bug fixes
+- Simulations with user-defined functions that return `NULL` now fail with informative error messages.
+- Simulations with negative population sizes now fail with informative error messages.
+- Environmental stochasticity now adds environmental variance in vital rates on the link scale, such that the variance is appropriately transformed and then applied to the logit of survival and the link of fecundity. This gets rid of a bug where the fecundity and survival would get erratic at very low rates, because the SD on the natural scale would cause `NA` and negative vital rates. This is a significant change in behavior, because survival is no longer on a beta distribution, but a logit-normal distribution. Along these lines, environmental stochasticity now throws errors if provided values that would result in invalid vital rates.
+
 # version 1.4.1
 
 ## Bug fixes

@@ -53,7 +53,6 @@ Collate:
     'SpatialCorrelation.R'
     'Validator.R'
     'attribute_checks.R'
-    'user_function_checks.R'
     'data.R'
     'poems-package.R'
     'population_density.R'
@@ -63,6 +62,7 @@ Collate:
     'population_transformation.R'
     'population_transitions.R'
     'population_simulator.R'
+    'user_function_checks.R'
 Suggests: 
     knitr,
     rmarkdown,
