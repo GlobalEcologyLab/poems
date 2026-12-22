@@ -888,24 +888,9 @@ results. We need to define functions for calculating summary metrics, as
 well as any matrices (one row of values per simulation) that we may be
 interested in examining.
 
-We can see from above that the `run_output$summary` shows that there
-were a number of simulations that didn't complete successfully:
-
 ```{r}
 run_output$summary
 ```
-
-The `run_output$full_log` shows that some simulations produced NA values
-when calculating population abundances:
-
-`"Warning: Non-finite stage abundances returned by user-defined translocation function"`
-
-These simulations had a range of parameter values that caused the
-simulation to "fall-over". These errors could be fixed by improving the
-`translocation` function, or alternatively the user could discard the
-simulations as being structurally wrong - i.e. that specific combination
-of parameters is simply unsuitable. We're going to treat them as the
-latter.
 
 ### Extract results
 

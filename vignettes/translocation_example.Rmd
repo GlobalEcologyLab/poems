@@ -373,16 +373,26 @@ ibra_rmax <- cbind(tasmania_ibra_data,
   rmax_upper = round(rmax / 0.75, 2)
 )
 ibra_rmax
-#>   index key abbr                        name rmax_lower rmax_mean rmax_upper
-#> 1     1   A  FUR                    Furneaux       2.70       4.5       6.00
-#> 2     2   B  BEN                  Ben Lomond       2.16       3.6       4.80
-#> 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0       2.67
-#> 4     4   D  TSE        Tasmanian South East       1.02       1.7       2.27
-#> 5     5   E   TW              Tasmanian West       1.08       1.8       2.40
-#> 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8       3.73
-#> 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6       3.47
-#> 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6       4.80
-#> 9     9   I  KIN                        King       2.94       4.9       6.53
+#>   index key abbr                        name rmax_lower rmax_mean
+#> 1     1   A  FUR                    Furneaux       2.70       4.5
+#> 2     2   B  BEN                  Ben Lomond       2.16       3.6
+#> 3     3   C  TNM Tasmanian Northern Midlands       1.20       2.0
+#> 4     4   D  TSE        Tasmanian South East       1.02       1.7
+#> 5     5   E   TW              Tasmanian West       1.08       1.8
+#> 6     6   F  TNS   Tasmanian Northern Slopes       1.68       2.8
+#> 7     7   G  TSR   Tasmanian Southern Ranges       1.56       2.6
+#> 8     8   H  TCH Tasmanian Central Highlands       2.16       3.6
+#> 9     9   I  KIN                        King       2.94       4.9
+#>   rmax_upper
+#> 1       6.00
+#> 2       4.80
+#> 3       2.67
+#> 4       2.27
+#> 5       2.40
+#> 6       3.73
+#> 7       3.47
+#> 8       4.80
+#> 9       6.53
 ```
 
 \newpage
@@ -652,10 +662,10 @@ head(dispersal_gen$distance_data$base, 10)
 #> X13         13          1          10              3
 table(dispersal_gen$distance_data$base$distance_class)
 #> 
-#>     2     3     4     5     6     7     8     9    10    11    12    13    14 
-#>  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 28286 
-#>    15 
-#> 26086
+#>     2     3     4     5     6     7     8     9    10    11    12    13 
+#>  5476  7790  9914 18696 15444 20798 19606 22140 29202 22426 26850 23702 
+#>    14    15 
+#> 28286 26086
 ```
 
 Like with the `rmax_gen` defined above, we can test our dispersal
@@ -945,7 +955,7 @@ model$set_attributes(
 # run poems simulator
 results <- population_simulator(model)
 results$all$abundance
-#>  [1]    60   461  1687  4826  6058  9342 10085 17090 13115 18711 12527
+#>  [1]    60   578  1931  5018  5417 10116  9186 17775 12425 19356 12050
 
 # timeseries of total abundance
 plot(1:11, results$all$abundance,
@@ -975,7 +985,7 @@ abund_ras[[c(1, 6, 11)]]
 #> source     : memory
 #> names      : layer.1, layer.6, layer.11 
 #> min values :       0,       0,        0 
-#> max values :      60,     250,      345
+#> max values :      60,     261,      303
 abd_max <- round_any(max(values(abund_ras), na.rm = TRUE), 20, f = ceiling)
 
 # plot of abundances. log(x+1) transformed.
@@ -1009,9 +1019,9 @@ model$set_attributes(
 )
 results_notransn <- population_simulator(model) # run poems simulator
 results_notransn$all$abundance
-#>  [1]    60   386  1614  4651  5532  8984  9672 15588 13801 17901 13641
+#>  [1]    60   503  1869  4258  6989  8268 11442 15485 15271 16206 14474
 results$all$abundance
-#>  [1]    60   461  1687  4826  6058  9342 10085 17090 13115 18711 12527
+#>  [1]    60   578  1931  5018  5417 10116  9186 17775 12425 19356 12050
 abund_ras_notransn <- region$raster_from_values(results_notransn$abundance)
 abund_ras_notransn[[c(1, 6, 11)]]
 #> class      : RasterBrick 
@@ -1022,7 +1032,7 @@ abund_ras_notransn[[c(1, 6, 11)]]
 #> source     : memory
 #> names      : layer.1, layer.6, layer.11 
 #> min values :       0,       0,        0 
-#> max values :      60,     278,      298
+#> max values :      60,     230,      398
 diff_ras <- abund_ras - abund_ras_notransn
 diff_ras[[1:2]]
 #> class      : RasterBrick 
@@ -1131,28 +1141,28 @@ head(sample_data)
 }
 sample_data <- sample_data[, c(9, 1:8)]
 sample_data
-#>    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p dispersal_b
-#> 1  GFUR0745     0.97          0.72               0.31        0.21          15
-#> 2  PEZO0880     0.92          0.33               0.12        0.26           6
-#> 3  NWRT4531     0.95          0.05               0.47        0.32          21
-#> 4  QFAA0197     0.94          0.50               0.61        0.15          10
-#> 5  TDPB8128     0.98          0.85               0.39        0.38          37
-#> 6  ZWCU8467     0.98          0.94               0.67        0.18          32
-#> 7  HQPY9567     0.96          0.17               0.06        0.07          28
-#> 8  LROH7589     0.93          0.21               0.54        0.11          23
-#> 9  CETL2983     0.91          0.58               0.22        0.26          34
-#> 10 ZOXX4201     0.92          0.64               0.19        0.36          16
-#>    dispersal_n_k_threshold max_dens trans_n
-#> 1                     0.84      300      92
-#> 2                     0.94      497      71
-#> 3                     0.95      341      14
-#> 4                     0.70      232      27
-#> 5                     0.74      106      53
-#> 6                     0.77      455      37
-#> 7                     1.00      200      78
-#> 8                     0.88      393      44
-#> 9                     0.85      278      85
-#> 10                    0.79      128      61
+#>    UniqueID q_thresh rmax_quantile standard_deviation dispersal_p
+#> 1  GFUR0745     0.97          0.72               0.31        0.21
+#> 2  PEZO0880     0.92          0.33               0.12        0.26
+#> 3  NWRT4531     0.95          0.05               0.47        0.32
+#> 4  QFAA0197     0.94          0.50               0.61        0.15
+#> 5  TDPB8128     0.98          0.85               0.39        0.38
+#> 6  ZWCU8467     0.98          0.94               0.67        0.18
+#> 7  HQPY9567     0.96          0.17               0.06        0.07
+#> 8  LROH7589     0.93          0.21               0.54        0.11
+#> 9  CETL2983     0.91          0.58               0.22        0.26
+#> 10 ZOXX4201     0.92          0.64               0.19        0.36
+#>    dispersal_b dispersal_n_k_threshold max_dens trans_n
+#> 1           15                    0.84      300      92
+#> 2            6                    0.94      497      71
+#> 3           21                    0.95      341      14
+#> 4           10                    0.70      232      27
+#> 5           37                    0.74      106      53
+#> 6           32                    0.77      455      37
+#> 7           28                    1.00      200      78
+#> 8           23                    0.88      393      44
+#> 9           34                    0.85      278      85
+#> 10          16                    0.79      128      61
 ```
 
 We we can run a simulation for each set (or row) of sampled parameters.
@@ -1189,9 +1199,9 @@ system.time({
   run_output <- sim_manager$run()
 })
 #>    user  system elapsed 
-#>   2.110   0.025   2.171
+#>   1.362   0.068   1.474
 run_output$summary
-#> [1] "10 of 10 sample models ran and saved results successfully with warnings"
+#> [1] "10 of 10 sample models ran and saved results successfully"
 ```
 
 ## Step 6: Extract results from simulations
@@ -1211,7 +1221,7 @@ were a number of simulations that didn't complete successfully:
 
 ``` r
 run_output$summary
-#> [1] "10 of 10 sample models ran and saved results successfully with warnings"
+#> [1] "10 of 10 sample models ran and saved results successfully"
 ```
 
 The `run_output$full_log` shows that some simulations produced NA values
@@ -1261,17 +1271,28 @@ gen_log$summary
 # matrix of total population abundances
 ## each row is a sim, each column a timestep
 res_manager$summary_matrix_list$n
-#>       [,1] [,2]  [,3]  [,4]  [,5]  [,6]   [,7]  [,8]  [,9] [,10] [,11]
-#>  [1,]   92 3323  7026 15041 26668 22664  41992 41696 62850 41843 59052
-#>  [2,]   71 1967  2021  3882  7892 10605  20999 25497 38943 43938 47138
-#>  [3,]   14  264   420  2109  6779 13228  13882 25794 24008 32783 26782
-#>  [4,]   27 1364  1799  3694  7062 12462  17371 29558 24840 34150 27849
-#>  [5,]   53  961  6666  8417  9409 19195  14169 30511 17347 28239    NA
-#>  [6,]   37 7833 45987 31579 88186 55046 128827 97272    NA    NA    NA
-#>  [7,]   78  687   388   707  1804  3405   6199 10775 12983 14604 13386
-#>  [8,]   44 1024   989  3589  7830 14645  17947 29238 28654 36924 32740
-#>  [9,]   85 2270  8646 15371 20338 29326  33191 52467    NA    NA    NA
-#> [10,]   61  875  2541  6666  8545 12917  14238 23607 20734 22180 21780
+#>       [,1]  [,2]  [,3]  [,4]   [,5]  [,6]   [,7]  [,8]   [,9] [,10]
+#>  [1,]   92  5536  8206 15460  23951 35360  36163 59245  49340 70621
+#>  [2,]   71  2420  1830  4059   8668 11056  20319 26042  40208 40893
+#>  [3,]   14   513   859  4420   9907 11629  17434 24615  27346 30763
+#>  [4,]   27  3319  1973  3980   8554 15294  14602 28365  22578 35731
+#>  [5,]   53  1714  8115  5635  15847  9813  23310 20191  28338 23080
+#>  [6,]   37 21013 52373 19193 107777 28968 162374 42472 222813 39511
+#>  [7,]   78   748   457  1137   2115  3702   8184 10907  13306 14374
+#>  [8,]   44  2212  2000  4721  10011 17300  22766 30117  32291 42775
+#>  [9,]   85  3275 10645 13982  23173 24453  37543 44621  53424 42103
+#> [10,]   61  1175  2392  6726   6967 14130  10880 25896  16299 18649
+#>        [,11]
+#>  [1,]  47357
+#>  [2,]  46946
+#>  [3,]  30002
+#>  [4,]  24373
+#>  [5,]  25462
+#>  [6,] 195632
+#>  [7,]  16021
+#>  [8,]  37575
+#>  [9,]  51405
+#> [10,]  26852
 
 # plot
 matplot(
@@ -1327,7 +1348,7 @@ best_abund[[c(1, 6, 11)]]
 #> source     : memory
 #> names      : layer.1, layer.6, layer.11 
 #> min values :       0,       0,        0 
-#> max values :      39,     407,      634
+#> max values :      39,     314,      610
 
 abd_max <- round_any(max(values(best_abund), na.rm = TRUE),
   accuracy = 100, ceiling
