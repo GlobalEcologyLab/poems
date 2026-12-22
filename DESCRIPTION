@@ -53,6 +53,7 @@ Collate:
     'SpatialCorrelation.R'
     'Validator.R'
     'attribute_checks.R'
+    'user_function_checks.R'
     'data.R'
     'poems-package.R'
     'population_density.R'
