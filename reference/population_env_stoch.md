@@ -82,10 +82,10 @@ across populations when `correlation` is given. This represents a
 scenario where a 'good year' elevates all vital rates and a 'bad year'
 tends to depress them. Each rate varies around its current value on a
 link scale (log for fecundities, logit for survivals), so that it stays
-within its limits (\>=0 for fecundity, 0-1 for survival). This follows
-Sæther et al. (2016), who modelled the effects of the environment in a
-given year as multinormally distributed among vital rates at the link
-scale.
+within its limits (\>=0 for fecundity, \[0-1\] for survival). This
+follows Sæther et al. (2016), who modelled the effects of the
+environment in a given year as multinormally distributed among vital
+rates at the link scale.
 
 Standard deviations are given on the natural scale of the rates. They
 are converted once, when the function is set up, to spreads (\\\sigma\\)
